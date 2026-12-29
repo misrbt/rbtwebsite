@@ -13,7 +13,7 @@
 const RBT_CHATBOT_KB = [
   {
     keywords: ["introduction", "intro", "welcome video", "bank video"],
-    answer: "Our homepage opens with a short introduction: as you scroll, the photo of our Main Office in Talisayan opens out, followed by our banners and services. A separate introduction page also shows highlights of our savings, loans, everyday services, and 13 offices and branches. Use Skip intro there to go straight to the homepage, or turn off animation with the motion control.",
+    answer: "We have a separate introduction page with highlights of our savings, loans, everyday services, and branch network. Use Skip intro there to go straight to the homepage.",
     link: { href: "landing.html", label: "See the introduction" },
   },
   /* ── Deposit products ─────────────────────────────────────────────────── */
@@ -146,6 +146,16 @@ const RBT_CHATBOT_KB = [
     link: { href: "contact.html", label: "Contact a Branch" },
   },
 
+  {
+    // Before the catch-all "loan" entry, or "apply for a loan online" gets the
+    // general loan list. "qr" alone, not "qr code": half of a two-word keyword
+    // is enough to match, so "swift code" and "zip code" used to land here.
+    keywords: ["apply online", "loan online", "qr", "goodloan", "loan origination", "online application"],
+    answer:
+      "You can start a loan application anytime online through our digital loan origination partner (goodloan.com.ph) — you'll still need to visit a branch afterward to complete the requirements and release the loan.",
+    link: { href: "index.html#apply-online", label: "Apply for a Loan Online" },
+  },
+
   /* ── General loan / requirements catch-alls ───────────────────────────── */
   {
     keywords: [
@@ -178,12 +188,6 @@ const RBT_CHATBOT_KB = [
       "• Salary Loan — for regular employees\n\n" +
       "Ask me about any one of these for its requirements.",
     link: { href: "loan-products.html", label: "See Loan Products" },
-  },
-  {
-    keywords: ["apply online", "qr code", "goodloan", "loan origination", "online application"],
-    answer:
-      "You can start a loan application anytime online through our digital loan origination partner (goodloan.com.ph) — you'll still need to visit a branch afterward to complete the requirements and release the loan.",
-    link: { href: "index.html#apply-online", label: "Apply for a Loan Online" },
   },
 
   /* ── Special services ─────────────────────────────────────────────────── */
@@ -288,7 +292,10 @@ const RBT_CHATBOT_KB = [
     link: { href: "event-highlights.html", label: "See Event Highlights" },
   },
   {
-    keywords: ["hour", "open", "close", "time", "schedule", "weekend"],
+    // whole:true — "close" would otherwise match inside "foreclosed", and
+    // "time" inside "timeline".
+    whole: true,
+    keywords: ["hour", "hours", "open", "opening", "close", "closed", "closing", "time", "schedule", "weekend", "weekends"],
     answer:
       "Our branches are open 9:00 AM to 3:00 PM, Monday through Friday. We're closed on weekends and public holidays.",
   },
@@ -324,7 +331,7 @@ const RBT_CHATBOT_KB = [
     link: { href: "contact.html#consumer-assistance", label: "Report a Concern" },
   },
   {
-    keywords: ["online bank", "mobile bank", "banking app", "atm", "internet bank"],
+    keywords: ["online banking", "mobile banking", "internet banking", "online bank", "mobile bank", "internet bank", "banking app", "mobile app", "balance", "atm"],
     answer:
       "This website is not an online or mobile banking facility: it cannot access accounts, transfer funds, or authenticate transactions. Loan applications can start through RBT Bank's external digital partner, but deposits, withdrawals, and loan releases are handled through RBT Bank branches.",
   },
@@ -404,7 +411,7 @@ const RBT_CHATBOT_KB = [
   {
     keywords: ["property", "properties", "foreclosed", "real estate", "lot for sale", "acquired asset", "house for sale"],
     answer:
-      "We have acquired properties for sale — agricultural, agri-residential, and residential lots across Misamis Oriental, Bukidnon, and Cagayan de Oro, currently ranging from ₱80,000 to ₱4,000,000. Availability and prices should be confirmed with RBT Bank before making a decision.",
+      "We have acquired properties for sale — agricultural, agri-residential, and residential lots in Misamis Oriental and Bukidnon, currently ranging from ₱80,000 to ₱4,000,000. Availability and prices should be confirmed with RBT Bank before making a decision.",
     link: { href: "properties.html", label: "See Properties for Sale" },
   },
   {
