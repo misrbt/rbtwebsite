@@ -69,11 +69,15 @@
 
 /* Icon-left / copy-right row, chevron pinned to the card's bottom-right —
    matches the source design rather than the icon-on-top card pattern used
-   elsewhere on the site. */
+   elsewhere on the site. A <button> (not an <article>) since clicking it
+   opens the account-opening requirements modal — the extra properties
+   below undo the browser's default button chrome so it still reads as
+   the same plain card. */
 .product-tile {
   position: relative;
   display: flex;
   align-items: center;
+  width: 100%;
   gap: var(--space-6);
   min-height: 9rem;
   background: var(--color-white);
@@ -82,9 +86,22 @@
   padding: var(--space-8) var(--space-6);
   padding-bottom: var(--space-10);
   box-shadow: var(--shadow-sm);
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
   transition:
     box-shadow var(--duration-base) var(--ease-out),
     transform var(--duration-base) var(--ease-out);
+}
+
+.product-tile:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.product-tile:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: 2px;
 }
 
 /* Same 64px footprint as .products-deposit__icon so all three Deposit
@@ -141,6 +158,8 @@
    viewport edges. */
 .products-loans__carousel-inner {
   position: relative;
+  overflow: clip;
+  padding-inline: calc(44px + var(--space-4));
 }
 
 .products-loans__arrow {
@@ -176,11 +195,11 @@
 /* Offset by the button's own size plus a gap so it floats just outside
    the card row instead of overlapping the first/last card. */
 .products-loans__arrow--prev {
-  left: calc((44px + var(--space-4)) * -1);
+  left: 0;
 }
 
 .products-loans__arrow--next {
-  right: calc((44px + var(--space-4)) * -1);
+  right: 0;
 }
 
 .products-loans .swiper {
@@ -219,12 +238,32 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 84px;
-  height: 84px;
-  border-radius: 50%;
-  background: var(--color-section-tint);
-  color: var(--color-blue);
+  width: 88px;
+  height: 88px;
+  border-radius: 24px;
+  border: 1px solid rgba(85, 113, 139, 0.12);
+  background: linear-gradient(145deg, #fcfcfa, #f5f2eb);
+  color: #41576b;
   margin-bottom: var(--space-6);
+  box-shadow: 0 8px 20px rgba(22, 63, 106, 0.08);
+}
+
+.loan-card__icon svg {
+  width: 54px;
+  height: 54px;
+}
+
+.loan-card__icon--agriculture,
+.loan-card__icon--microfinance {
+  background: linear-gradient(145deg, #fdfcfa, #e6f7f3);
+}
+
+.loan-card__icon--pension {
+  background: linear-gradient(145deg, #fffdf5, #f8f6f1);
+}
+
+.loan-card__icon--salary {
+  background: linear-gradient(145deg, #fdfcfa, #f8f6f0);
 }
 
 .loan-card h3 {
@@ -351,46 +390,124 @@
   scroll-margin-top: var(--nav-height);
 }
 
-/* Plain glyph, no colored chip behind it — matches the source design,
-   where these small icons sit directly on the white panel. */
+/* Each service icon is a small 3D app tile: a glossy squircle with a
+   raised edge (the stacked hard shadows), a soft floor shadow, a glass
+   highlight across its top half (::before) and a shine that sweeps across
+   it (::after, driven by --shine — the story scene plays it as the tile
+   arrives, and hovering the service plays it again). The glyph inside is
+   the original icon, drawn in white with a soft fill so it reads as
+   embossed. Every tile keeps the same footprint, so every service's
+   heading starts at the same height. */
 .products-extra__item-icon {
+  --tile-edge: var(--color-navy);
+  --shine: -130%;
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   width: 72px;
   height: 72px;
-  color: var(--color-navy);
-  margin-bottom: var(--space-3);
+  margin-bottom: var(--space-5);
+  border-radius: 22px;
+  overflow: hidden;
+  isolation: isolate;
+  color: var(--color-white);
+  background:
+    radial-gradient(120% 90% at 30% 15%, rgba(255, 255, 255, 0.35) 0%, rgba(255, 255, 255, 0) 55%),
+    linear-gradient(150deg, var(--color-gold) 0%, var(--color-blue) 52%, var(--color-navy) 100%);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.6),
+    inset 0 -3px 6px rgba(16, 44, 75, 0.35),
+    0 1px 0 var(--tile-edge),
+    0 2px 0 var(--tile-edge),
+    0 3px 0 var(--tile-edge),
+    0 4px 0 var(--tile-edge),
+    0 5px 0 var(--tile-edge),
+    0 16px 22px -6px rgba(16, 44, 75, 0.45),
+    0 26px 30px -18px rgba(85, 113, 139, 0.55);
+  transition: transform var(--duration-base) var(--ease-out);
 }
 
-.products-extra__item-icon svg {
+/* Glass: a curved highlight over the top half of the tile. */
+.products-extra__item-icon::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 46%;
+  z-index: 2;
+  border-radius: 22px 22px 50% 50% / 22px 22px 18px 18px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.06) 100%);
+  pointer-events: none;
+}
+
+/* Shine: a bright diagonal band that sweeps across the tile. */
+.products-extra__item-icon::after {
+  content: "";
+  position: absolute;
+  inset: -20% auto -20% 0;
+  z-index: 3;
+  width: 45%;
+  background: linear-gradient(100deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.75) 50%, rgba(255, 255, 255, 0) 100%);
+  transform: translateX(var(--shine)) skewX(-18deg);
+  pointer-events: none;
+}
+
+.products-extra__item:hover .products-extra__item-icon {
+  transform: translateY(-4px);
+}
+
+.products-extra__item:hover .products-extra__item-icon::after {
+  animation: tile-shine 0.9s var(--ease-out);
+}
+
+@keyframes tile-shine {
+  from {
+    transform: translateX(-130%) skewX(-18deg);
+  }
+  to {
+    transform: translateX(260%) skewX(-18deg);
+  }
+}
+
+.products-extra__item-icon:not(.products-extra__item-icon--object) svg {
+  position: relative;
+  z-index: 1;
+  width: 40px;
+  height: 40px;
+  stroke-width: 2.1;
+  filter: drop-shadow(0 2px 2px rgba(16, 44, 75, 0.45));
+}
+
+/* Closed shapes get a soft white fill, so the glyph looks embossed
+   rather than drawn on. */
+.products-extra__item-icon:not(.products-extra__item-icon--object) svg :is(rect, circle, path[d$="Z"]) {
+  fill: rgba(255, 255, 255, 0.18);
+}
+
+/* Loan Origination, Remittances, POS and MORESCO II Payments are shown as
+   the real things (a phone with a loan application, an envelope with a
+   peso note, a payment terminal printing a receipt, a lit bulb in front of
+   an electric bill), drawn as small 3D illustrations in the style of the
+   panels' own illustrations, so they stand on the panel with their own
+   floor shadow instead of sitting on a tile. */
+.products-extra__item-icon--object {
+  width: 92px;
+  height: 88px;
+  border-radius: 0;
+  overflow: visible;
+  background: none;
+  box-shadow: none;
+}
+
+.products-extra__item-icon--object::before,
+.products-extra__item-icon--object::after {
+  content: none;
+}
+
+.products-extra__item-icon--object svg {
   width: 100%;
   height: 100%;
-}
-
-/* GCash/Maya ship as flat-background logo lockups (not transparent PNGs),
-   so they're shown as small badges rather than icon-style glyphs. Sized
-   to sit inside .products-extra__item-icon's box (same box the other
-   items' icons use) so every item's heading starts at the same height,
-   regardless of whether it's an icon or a logo above it. */
-.products-extra__brand-logo {
-  display: block;
-  height: 36px;
-  width: auto;
-  border-radius: var(--radius-sm);
-}
-
-/* Both logos as circular badges. GCash's source is already a square
-   app-icon mark, so it fills the circle edge to edge. Maya's source is a
-   wide wordmark on a black background — object-fit:contain shrinks the
-   whole wordmark to fit inside the circle (no cropped letters), with its
-   own black background naturally filling the rest of the circle. */
-.products-extra__brand-logo--round {
-  height: 68px;
-  width: 68px;
-  object-fit: contain;
-  background: #000;
-  border-radius: 50%;
+  overflow: visible;
+  filter: drop-shadow(0 6px 8px rgba(16, 44, 75, 0.16));
 }
 
 /* Reserves room for two lines so a wrapping heading (e.g. "MORESCO II
@@ -411,7 +528,11 @@
   font-size: var(--font-size-xs);
 }
 
-/* ---- More Than a Financial Services ---- */
+/* ---- More Than a Financial Services ----
+   The page's closing statement, set apart as a deep-navy "seal" card:
+   a survey-line texture and two soft light pools behind, a glossy heart
+   emblem, and the bank's three values struck as metal medallions standing
+   on a glass shelf. */
 
 .products-trust {
   background: var(--color-white);
@@ -419,94 +540,1092 @@
 }
 
 .products-trust__card {
-  display: flex;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
   align-items: center;
-  justify-content: space-between;
   gap: var(--space-12);
-  flex-wrap: wrap;
-  min-height: 12rem;
-  background: var(--color-white);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  padding: var(--space-12);
-  box-shadow: var(--shadow-sm);
+  padding: clamp(2.5rem, 5vw, 4.5rem);
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 28px;
+  color: var(--color-white);
+  background:
+    radial-gradient(55% 80% at 88% 12%, rgba(197, 161, 91, 0.38) 0%, rgba(197, 161, 91, 0) 62%),
+    radial-gradient(50% 70% at 6% 100%, rgba(85, 113, 139, 0.55) 0%, rgba(85, 113, 139, 0) 64%),
+    linear-gradient(135deg, #194778 0%, var(--color-navy) 58%, #0c233b 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 0 0 1px rgba(226, 204, 155, 0.12),
+    0 40px 80px -32px rgba(16, 44, 75, 0.6),
+    0 18px 30px -18px rgba(85, 113, 139, 0.45);
+}
+
+/* Survey lines, the same texture the homepage bands use. */
+.products-trust__card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--color-gold);
+  opacity: 0.1;
+  -webkit-mask: url("../images/shared/backgrounds/contours.svg") no-repeat center / cover;
+  mask: url("../images/shared/backgrounds/contours.svg") no-repeat center / cover;
+  pointer-events: none;
+}
+
+/* A faint glass sheen across the card's upper edge. */
+.products-trust__card::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 55%;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0) 100%);
+  pointer-events: none;
 }
 
 .products-trust__intro {
   display: flex;
   align-items: center;
-  gap: var(--space-6);
-  flex: 1 1 22rem;
+  gap: var(--space-8);
   min-width: 0;
 }
 
+/* The heart emblem: a glossy cyan orb with a halo ring around it. */
 .products-trust__icon {
+  position: relative;
   flex-shrink: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 72px;
-  height: 72px;
+  width: 96px;
+  height: 96px;
   border-radius: 50%;
-  background: var(--color-navy);
   color: var(--color-white);
+  background:
+    radial-gradient(70% 60% at 35% 25%, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 60%),
+    radial-gradient(circle at 50% 60%, var(--color-gold) 0%, var(--color-blue) 70%, #194574 100%);
+  box-shadow:
+    inset 0 -8px 14px rgba(16, 44, 75, 0.45),
+    inset 0 2px 2px rgba(255, 255, 255, 0.6),
+    0 0 0 8px rgba(197, 161, 91, 0.12),
+    0 0 0 9px rgba(226, 204, 155, 0.22),
+    0 18px 36px -10px rgba(197, 161, 91, 0.6);
 }
 
 .products-trust__icon svg {
-  width: 34px;
-  height: 34px;
+  width: 42px;
+  height: 42px;
+  fill: rgba(255, 255, 255, 0.22);
+  filter: drop-shadow(0 2px 3px rgba(16, 44, 75, 0.5));
 }
 
 .products-trust__intro h2 {
+  color: var(--color-white);
   font-size: var(--font-size-2xl);
   text-transform: uppercase;
   letter-spacing: 0.01em;
-  white-space: nowrap;
+  line-height: 1.15;
+}
+
+.products-trust .section-heading__rule {
+  background: linear-gradient(90deg, var(--color-gold), rgba(197, 161, 91, 0));
 }
 
 .products-trust__intro p {
-  color: var(--color-text-muted);
+  color: rgba(255, 255, 255, 0.78);
   font-size: var(--font-size-base);
+  line-height: 1.65;
   margin-top: var(--space-4);
-  max-width: 32rem;
+  max-width: 30rem;
 }
 
+/* The values stand on a glass shelf: a frosted plinth with a bright top
+   edge, so the medallions read as objects resting on it. */
 .products-trust__stats {
-  display: flex;
-  align-items: center;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-4);
+  padding: var(--space-8) var(--space-4) var(--space-6);
+  border-radius: 22px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.03) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 0 0 1px rgba(226, 204, 155, 0.14),
+    0 24px 40px -24px rgba(0, 0, 0, 0.55);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
 }
 
 .products-trust__stat {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--space-3);
+  gap: var(--space-4);
+  min-width: 0;
   text-align: center;
-  padding-inline: var(--space-8);
   font-family: var(--font-heading);
-  font-size: var(--font-size-xs);
+  font-size: var(--font-size-sm);
   font-weight: 600;
-  color: var(--color-navy);
-  max-width: 9rem;
+  letter-spacing: 0.01em;
+  color: var(--color-white);
 }
 
-.products-trust__stat:not(:last-child) {
-  border-right: 1px solid var(--color-border);
-}
-
+/* Each value is struck as a medallion: a bright cyan-silver coin with a
+   raised rim, the icon engraved into its face, and its reflection on the
+   shelf below. */
 .products-trust__stat-icon {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 76px;
-  height: 76px;
+  width: 88px;
+  height: 88px;
   border-radius: 50%;
-  background: var(--color-section-tint);
-  color: var(--color-blue);
+  color: var(--color-navy);
+  background:
+    radial-gradient(60% 50% at 35% 25%, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0) 60%),
+    radial-gradient(circle at 50% 55%, var(--color-light-gray) 0%, #e2cc9b 55%, #c09b50 100%);
+  box-shadow:
+    inset 0 0 0 5px rgba(255, 255, 255, 0.55),
+    inset 0 0 0 6px rgba(85, 113, 139, 0.35),
+    inset 0 -8px 12px rgba(25, 68, 116, 0.4),
+    0 14px 22px -8px rgba(0, 0, 0, 0.55),
+    0 0 26px rgba(197, 161, 91, 0.35);
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.products-trust__stat-icon::after {
+  content: "";
+  position: absolute;
+  left: 18%;
+  right: 18%;
+  bottom: -14px;
+  height: 8px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(226, 204, 155, 0.45), rgba(226, 204, 155, 0));
 }
 
 .products-trust__stat-icon svg {
-  width: 38px;
-  height: 38px;
+  width: 40px;
+  height: 40px;
+  stroke-width: 2.2;
+  filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.8));
+}
+
+/* Hovering a value flips its medallion over like a tossed coin. */
+.products-trust__stat:hover .products-trust__stat-icon {
+  animation: medallion-flip 0.9s var(--ease-out);
+}
+
+@keyframes medallion-flip {
+  from {
+    transform: perspective(500px) rotateY(0deg);
+  }
+  to {
+    transform: perspective(500px) rotateY(360deg);
+  }
+}
+
+/* ---- Account Opening Requirements Modal ----
+   Same shape as .map-modal/.flyer-modal on other pages — this page keeps
+   its own copy rather than cross-loading another page's stylesheet, same
+   pattern those follow. Body is a plain text checklist rather than an
+   iframe/image. */
+
+.requirements-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-6);
+}
+
+.requirements-modal[hidden] {
+  display: none;
+}
+
+.requirements-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(16, 44, 75, 0.6);
+  backdrop-filter: blur(2px);
+}
+
+.requirements-modal__panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 28rem;
+  max-height: 90vh;
+  background: var(--color-white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+
+.requirements-modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-5) var(--space-6);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.requirements-modal__title {
+  font-size: var(--font-size-lg);
+  color: var(--color-navy);
+}
+
+.requirements-modal__close {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--color-navy);
+  transition: background-color var(--duration-fast) var(--ease-out);
+}
+
+.requirements-modal__close:hover {
+  background: var(--color-section-tint);
+}
+
+.requirements-modal__body {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--space-6);
+}
+
+.requirements-modal__list {
+  list-style: none;
+  margin: 0 0 var(--space-6);
+  padding: 0;
+}
+
+.requirements-modal__list li {
+  position: relative;
+  padding-left: var(--space-6);
+  margin-bottom: var(--space-3);
+  color: var(--color-text);
+  font-size: var(--font-size-sm);
+  line-height: 1.5;
+}
+
+/* Ticks rather than dots — each line is a document/detail the applicant
+   either has ready or doesn't, and a checklist reads that way at a
+   glance. Drawn as a CSS mark so no icon markup is needed per line. */
+.requirements-modal__list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.45em;
+  width: 6px;
+  height: 10px;
+  border: solid var(--color-blue);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  border-radius: 1px;
+}
+
+.requirements-modal__label {
+  padding-block: var(--space-2);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: var(--font-size-2xs);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--color-gold-600);
+  margin-bottom: var(--space-3);
+}
+
+.requirements-modal__deposits {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.requirements-modal__deposit {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-section-tint);
+  border-radius: var(--radius-md);
+}
+
+.requirements-modal__label[hidden],
+.requirements-modal__deposits[hidden] {
+  display: none;
+}
+
+.requirements-modal__deposit dt {
+  font-weight: 600;
+  color: var(--color-navy);
+  font-size: var(--font-size-sm);
+}
+
+.requirements-modal__deposit dt span {
+  display: block;
+  font-weight: 400;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-2xs);
+}
+
+.requirements-modal__deposit dd {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: var(--color-blue);
+  font-size: var(--font-size-base);
+  white-space: nowrap;
+}
+
+.requirements-modal__footer {
+  display: flex;
+  justify-content: flex-end;
+  padding: var(--space-4) var(--space-6);
+  border-top: 1px solid var(--color-border);
+}
+
+
+/* ==========================================================================
+   Story mode (built by products-story.js)
+   Each section becomes a scene of a scroll-driven story. A section that
+   fits on screen is held centred, at its natural height, while its scene
+   plays; the rest play as they pass. Story sections use a tighter rhythm
+   than the default 96px section padding, so the page doesn't read as
+   bands of empty colour between scenes. Without the script none of these
+   classes exist.
+   ========================================================================== */
+
+.pstory {
+  padding-block: var(--space-16);
+}
+
+.products-trust.pstory {
+  padding-bottom: var(--space-20);
+}
+
+/* The Loan Products section slides up over this one (40px overlap plus its
+   rounded corners), so leave room below the disclosure note for it to land
+   without covering the text. */
+.products-deposit.pstory {
+  padding-bottom: calc(var(--space-20) + 80px);
+}
+
+/* The hand-over: each section after the first slides up over the one
+   before it like a card laid on a stack (products-story.js sinks the
+   previous section's content underneath). It overlaps the previous
+   section slightly, so its rounded top corners show that section behind
+   them, and casts its shadow upward onto it. */
+.pstory {
+  position: relative;
+  /* A panel tilted toward the reader mid-scene projects wider than the
+     screen; clipping sideways only keeps the page from scrolling
+     horizontally, while things that move up or down (the sinking
+     hand-over, falling coins) still show. */
+  overflow-x: clip;
+}
+
+.pstory.is-stacked {
+  margin-top: -40px;
+  border-radius: 40px 40px 0 0;
+  box-shadow:
+    0 -1px 0 rgba(255, 255, 255, 0.9),
+    0 -30px 50px -28px rgba(16, 44, 75, 0.32);
+}
+
+/* Their own hover transitions would drag the scrubbed motion out. */
+.pstory.is-filming .product-tile,
+.pstory.is-filming .loan-card,
+.pstory.is-filming .products-extra__box,
+.pstory.is-filming .products-extra__item,
+.pstory.is-filming .products-extra__item-icon,
+.pstory.is-filming .products-trust__card,
+.pstory.is-filming .products-trust__stat-icon {
+  transition: none;
+}
+
+/* Scene 1 — coins that stack into the deposit cards. */
+.pstory .products-deposit__layout {
+  position: relative;
+}
+
+.pstory-coins {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.pstory-coin {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: var(--coin);
+  height: var(--coin);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, var(--color-light-gray) 0%, var(--color-gold) 45%, var(--color-blue) 100%);
+  box-shadow:
+    inset 0 0 0 3px rgba(255, 255, 255, 0.55),
+    inset 0 0 0 6px rgba(85, 113, 139, 0.35),
+    0 6px 14px rgba(16, 44, 75, 0.25);
+}
+
+.pstory-coin::after {
+  content: "\20B1";
+  color: var(--color-white);
+  font-family: var(--font-heading);
+  font-size: calc(var(--coin) * 0.45);
+  font-weight: 800;
+  line-height: 1;
+}
+
+/* Scene 2 — the growth line behind the loan cards. */
+.pstory .products-loans__carousel {
+  position: relative;
+}
+
+.pstory-growth {
+  position: absolute;
+  top: 6%;
+  left: 0;
+  width: 100%;
+  height: 88%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.pstory-growth__line {
+  fill: none;
+  stroke: var(--color-gold);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  opacity: 0.6;
+}
+
+.pstory-growth__area {
+  fill: var(--color-gold);
+  fill-opacity: 0.08;
+  stroke: none;
+}
+
+.pstory .products-loans__arrow {
+  filter: opacity(var(--pstory-arrows, 1));
+}
+
+/* Deposit disclosure note — centred under the account cards. */
+.products-deposit .product-disclosure {
+  grid-column: 1 / -1;
+  text-align: center;
+}
+
+
+/* ==========================================================================
+   Homepage palette, as on the About page (2026-12-09, user request: "now
+   the Products & Services page"). Cards are Deep Navy inside a gold-gradient
+   border, names in the bright gold gradient, text white, icons gold; the
+   Loan Products band is the same light Steel Blue as About's Core Values;
+   the trust card's heading is gold like About's Mission & Vision.
+   ========================================================================== */
+body.site-chrome {
+  --ps-navy-card:
+    radial-gradient(80% 120% at 100% 0%, rgba(232, 178, 92, 0.1) 0%, rgba(232, 178, 92, 0) 60%) padding-box,
+    linear-gradient(135deg, #12304f 0%, #102c4b 55%, #0d2541 100%) padding-box;
+  --ps-card-shadow: 0 2px 4px rgba(16, 44, 75, 0.12), 0 12px 28px rgba(16, 44, 75, 0.22);
+}
+
+/* shared: gold-gradient names */
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  body.site-chrome .product-tile h3,
+  body.site-chrome .loan-card h3,
+  body.site-chrome .products-extra__item h4,
+  body.site-chrome .products-trust__intro h2 {
+    width: fit-content;
+    background: var(--gold-grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+  }
+
+  body.site-chrome .loan-card h3,
+  body.site-chrome .products-extra__item h4 {
+    margin-inline: auto;
+  }
+}
+
+/* ---- Deposit Products: navy tiles ---- */
+body.site-chrome .product-tile {
+  border: 2px solid transparent;
+  background: var(--ps-navy-card), var(--gold-grad) border-box;
+  box-shadow: var(--ps-card-shadow);
+}
+
+body.site-chrome .product-tile h3 {
+  color: var(--color-gold);
+}
+
+body.site-chrome .product-tile p {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+body.site-chrome .product-tile__icon {
+  color: var(--color-gold);
+}
+
+body.site-chrome .product-tile__arrow {
+  border-color: rgba(197, 161, 91, 0.6);
+  color: var(--color-gold);
+}
+
+body.site-chrome .product-tile:focus-visible {
+  outline-color: var(--color-gold);
+}
+
+/* ---- Loan Products: light blue band, navy cards ---- */
+body.site-chrome .products-loans {
+  background: linear-gradient(180deg, #e7ecf0 0%, #dce5ec 55%, #d3dee8 100%);
+}
+
+body.site-chrome .loan-card {
+  border: 2px solid transparent;
+  background: var(--ps-navy-card), var(--gold-grad) border-box;
+  box-shadow: var(--ps-card-shadow);
+}
+
+body.site-chrome .loan-card h3 {
+  color: var(--color-gold);
+}
+
+body.site-chrome .loan-card p {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+body.site-chrome .loan-card__icon,
+body.site-chrome .loan-card__icon--agriculture,
+body.site-chrome .loan-card__icon--microfinance,
+body.site-chrome .loan-card__icon--pension,
+body.site-chrome .loan-card__icon--salary {
+  border: 1px solid rgba(197, 161, 91, 0.45);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--color-gold);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* ---- Digital & Payment / Other Services: navy boards ---- */
+body.site-chrome .products-extra__items {
+  border: 2px solid transparent;
+  background: var(--ps-navy-card), var(--gold-grad) border-box;
+  box-shadow: var(--ps-card-shadow);
+}
+
+body.site-chrome .products-extra__item:not(:last-child) {
+  border-right-color: rgba(197, 161, 91, 0.3);
+}
+
+body.site-chrome .products-extra__item h4 {
+  color: var(--color-gold);
+}
+
+body.site-chrome .products-extra__item p {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+/* ---- More Than a Financial Services: gold heading ---- */
+body.site-chrome .products-trust__intro h2 {
+  color: var(--color-gold);
+}
+
+/* ---- "More Than a Financial Services" in the About-page look (2026-12-09,
+   user request): light Steel Blue band; the card Deep Navy inside a 2px
+   gold-gradient border (the old steel-blue glow removed); the heart emblem
+   and the three medallions struck in bright gold with navy icons; value
+   names in gold, the paragraph white. ---- */
+body.site-chrome .products-trust {
+  background: linear-gradient(180deg, #e7ecf0 0%, #dce5ec 55%, #d3dee8 100%);
+}
+
+body.site-chrome .products-trust__card {
+  border: 2px solid transparent;
+  background:
+    radial-gradient(55% 80% at 88% 12%, rgba(232, 178, 92, 0.2) 0%, rgba(232, 178, 92, 0) 62%) padding-box,
+    linear-gradient(135deg, #12304f 0%, #102c4b 55%, #0d2541 100%) padding-box,
+    var(--gold-grad) border-box;
+  box-shadow: 0 2px 4px rgba(16, 44, 75, 0.12), 0 24px 48px -16px rgba(16, 44, 75, 0.45);
+}
+
+body.site-chrome .products-trust__icon {
+  color: var(--color-navy);
+  background:
+    radial-gradient(70% 60% at 35% 25%, rgba(255, 255, 255, 0.6) 0%, rgba(255, 255, 255, 0) 60%),
+    linear-gradient(135deg, #c8923c 0%, #efc771 35%, #ffe5a2 50%, #f0c46a 70%, #b8843a 100%);
+  box-shadow:
+    inset 0 -6px 12px rgba(120, 80, 20, 0.35),
+    inset 0 2px 2px rgba(255, 255, 255, 0.6),
+    0 0 0 8px rgba(197, 161, 91, 0.12),
+    0 0 0 9px rgba(239, 199, 113, 0.3),
+    0 18px 36px -10px rgba(197, 161, 91, 0.55);
+}
+
+body.site-chrome .products-trust__icon svg {
+  fill: rgba(16, 44, 75, 0.15);
+  filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.5));
+}
+
+body.site-chrome .products-trust__intro p {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+body.site-chrome .products-trust__stats {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    inset 0 0 0 1px rgba(197, 161, 91, 0.35),
+    0 24px 40px -24px rgba(0, 0, 0, 0.55);
+}
+
+body.site-chrome .products-trust__stat-icon {
+  color: var(--color-navy);
+  background:
+    radial-gradient(60% 50% at 35% 25%, rgba(255, 255, 255, 0.75) 0%, rgba(255, 255, 255, 0) 60%),
+    linear-gradient(135deg, #c8923c 0%, #efc771 35%, #ffe5a2 50%, #f0c46a 70%, #b8843a 100%);
+  box-shadow:
+    inset 0 0 0 4px rgba(255, 240, 200, 0.55),
+    inset 0 0 0 5px rgba(140, 95, 30, 0.35),
+    inset 0 -8px 12px rgba(120, 80, 20, 0.35),
+    0 14px 22px -8px rgba(0, 0, 0, 0.55),
+    0 0 26px rgba(239, 199, 113, 0.35);
+}
+
+body.site-chrome .products-trust__stat {
+  color: var(--color-gold);
+}
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  body.site-chrome .products-trust__stat {
+    background: var(--gold-grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  body.site-chrome .products-trust__stat-icon {
+    -webkit-text-fill-color: initial;
+  }
+}
+
+/* ---- Deposit Products heading and bank icon in gold (2026-12-09, user
+   request). On the ivory band the heading uses the deep gold gradient (the
+   bright one fades on light backgrounds); the bank icon becomes a gold coin
+   with a navy bank, like the trust card's heart emblem. ---- */
+body.site-chrome .products-deposit__intro h2 {
+  width: fit-content;
+  color: var(--color-gold-600);
+}
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  body.site-chrome .products-deposit__intro h2 {
+    background: var(--gold-grad-deep);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+body.site-chrome .products-deposit__icon {
+  color: var(--color-navy);
+  background:
+    radial-gradient(70% 60% at 35% 25%, rgba(255, 255, 255, 0.6) 0%, rgba(255, 255, 255, 0) 60%),
+    linear-gradient(135deg, #c8923c 0%, #efc771 35%, #ffe5a2 50%, #f0c46a 70%, #b8843a 100%);
+  box-shadow:
+    inset 0 -5px 10px rgba(120, 80, 20, 0.3),
+    inset 0 2px 2px rgba(255, 255, 255, 0.6),
+    0 0 0 5px rgba(197, 161, 91, 0.14),
+    0 10px 22px -8px rgba(197, 161, 91, 0.6);
+}
+
+/* ---- "Digital & Payment Services" and "Other Services" headings in gold
+   (2026-12-09, user request): the deep gold gradient, as on Deposit
+   Products, since both panels are light. ---- */
+body.site-chrome .products-extra__box h2 {
+  width: fit-content;
+  color: var(--color-gold-600);
+}
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  body.site-chrome .products-extra__box h2 {
+    background: var(--gold-grad-deep);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+/* ---- "Loan Products" heading in gold (2026-12-09, user request): deep
+   gold gradient on the light blue band, like About's Board heading. ---- */
+body.site-chrome .products-loans .section-heading h2 {
+  width: fit-content;
+  margin-inline: auto;
+  color: var(--color-gold-600);
+}
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  body.site-chrome .products-loans .section-heading h2 {
+    background: var(--gold-grad-deep);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+/* ---- Service panels flipped (2026-12-09, user request: "the background of
+   that card should be navy blue, then light blue inside the card"). The
+   outer Digital & Payment / Other Services boxes are Deep Navy inside a
+   gold-gradient border, with the heading in the bright gold gradient and the
+   description white; the inner services board is the light Steel Blue, with
+   service names in the deep gold gradient and navy/slate text. Supersedes the
+   navy-board block above. ---- */
+body.site-chrome .products-extra__box,
+body.site-chrome .products-extra__box--digital,
+body.site-chrome .products-extra__box--other {
+  border: 2px solid transparent;
+  background: var(--ps-navy-card), var(--gold-grad) border-box;
+  box-shadow: var(--ps-card-shadow);
+}
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  body.site-chrome .products-extra__box h2 {
+    background: var(--gold-grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+}
+
+body.site-chrome .products-extra__box-head p {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+body.site-chrome .products-extra__items {
+  border: 1px solid rgba(197, 161, 91, 0.5);
+  background: linear-gradient(180deg, #e7ecf0 0%, #dce5ec 100%);
+  box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.45);
+}
+
+body.site-chrome .products-extra__item:not(:last-child) {
+  border-right-color: rgba(16, 44, 75, 0.14);
+}
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  body.site-chrome .products-extra__item h4 {
+    background: var(--gold-grad-deep);
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+}
+
+body.site-chrome .products-extra__item p {
+  color: var(--color-text);
+}
+
+/* ---- Deposit disclosure note in the palette (2026-12-09, user request):
+   a Deep Navy note in a fine gold-gradient frame with a thicker gold edge on
+   the left, soft white text. Wording unchanged (regulatory disclosure). ---- */
+body.site-chrome .products-deposit .product-disclosure {
+  padding: var(--space-5) var(--space-8);
+  border: 1px solid transparent;
+  border-left: 4px solid transparent;
+  border-radius: var(--radius-md);
+  background: var(--ps-navy-card), var(--gold-grad) border-box;
+  box-shadow: var(--ps-card-shadow);
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* ---- "More Than a Financial Services": no background gradients (2026-12-10,
+   user request: the gradients were distracting). Flat light Steel Blue band,
+   a solid Deep Navy card (the corner gold glow, navy fade, contour texture
+   and top sheen removed) and a plain shelf under the values. The gold
+   border, the gold emblem/medallions and gold text stay (brand gold). ---- */
+body.site-chrome .products-trust {
+  background: #e7ecf0;
+}
+
+body.site-chrome .products-trust__card {
+  background:
+    linear-gradient(var(--color-navy), var(--color-navy)) padding-box,
+    var(--gold-grad) border-box;
+}
+
+body.site-chrome .products-trust__card::before,
+body.site-chrome .products-trust__card::after {
+  content: none;
+}
+
+body.site-chrome .products-trust__stats {
+  background: rgba(255, 255, 255, 0.05);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* The three value medallions (2026-12-10, user request): the brand gold
+   gradient (flat solid gold was tried first), with no rim, glow or
+   reflection. */
+body.site-chrome .products-trust__stat-icon {
+  background: var(--gold-grad);
+  box-shadow: none;
+}
+
+body.site-chrome .products-trust__stat-icon::after {
+  content: none;
+}
+
+body.site-chrome .products-trust__stat-icon svg {
+  filter: none;
+}
+
+/* The heart emblem in flat gold too (2026-12-10, user request). */
+body.site-chrome .products-trust__icon {
+  background: var(--color-gold);
+  box-shadow: none;
+}
+
+body.site-chrome .products-trust__icon svg {
+  filter: none;
+}
+
+/* No hover effects in this section (2026-12-10, user request): the medallions
+   no longer flip (the card's cursor spotlight and tilt were also taken out of
+   main.js), the value names stay gold-gradient text. */
+body.site-chrome .products-trust__stat:hover .products-trust__stat-icon {
+  animation: none;
+}
+
+/* The heading and value names keep the gold gradient text (2026-12-10,
+   user asked for it back after trying solid gold). */
+
+/* ==========================================================================
+   Flat backgrounds across the whole page (2026-12-10, user request: the
+   same as the other pages). The shared navy card fill becomes solid Deep
+   Navy with no drop shadow (deposit tiles, loan cards, service boxes, the
+   deposit note); the Loan Products band and the inner services boards are
+   flat light Steel Blue; the services band is flat pale Champagne. Gold
+   gradients stay only on borders, headings and icons.
+   ========================================================================== */
+body.site-chrome {
+  --ps-navy-card: linear-gradient(var(--color-navy), var(--color-navy)) padding-box;
+  --ps-card-shadow: none;
+}
+
+body.site-chrome .products-loans {
+  background: #e7ecf0;
+}
+
+body.site-chrome .products-extra {
+  background: #f6ecd6;
+}
+
+body.site-chrome .products-extra__items {
+  background: #e7ecf0;
+  box-shadow: none;
+}
+
+body.site-chrome .products-trust__card,
+body.site-chrome .products-trust__stats {
+  box-shadow: none;
+}
+
+/* ==========================================================================
+   Loan Products in one row (2026-12-10, user request): from 1024px wide all
+   five loan cards sit side by side (slider.js shows five and locks the
+   slider). With nothing to scroll the arrows are hidden and their side
+   padding is given back to the cards; the cards are a little tighter so
+   names and summaries fit. Tablets and phones keep the swipe row.
+   ========================================================================== */
+.products-loans__carousel.is-all-shown .products-loans__arrow {
+  display: none;
+}
+
+.products-loans__carousel.is-all-shown .products-loans__carousel-inner {
+  padding-inline: var(--space-6);
+}
+
+@media (min-width: 1024px) {
+  body.site-chrome .products-loans .loan-card {
+    padding: var(--space-6) var(--space-4);
+  }
+
+  body.site-chrome .products-loans .loan-card__icon {
+    width: 76px;
+    height: 76px;
+    margin-bottom: var(--space-5);
+  }
+
+  body.site-chrome .products-loans .loan-card__icon svg {
+    width: 46px;
+    height: 46px;
+  }
+}
+
+/* Deposit Products on narrower laptops (901–1279px): the 44px heading made
+   the left column push the deposit tiles past the screen edge at 1024px;
+   both columns may now shrink, so the heading wraps instead. */
+@media (min-width: 901px) and (max-width: 1279px) {
+  body.site-chrome .products-deposit__layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+    gap: var(--space-8);
+  }
+
+  body.site-chrome .products-deposit__grid,
+  body.site-chrome .products-deposit__grid > * {
+    min-width: 0;
+  }
+}
+
+/* ...and below 1180px the heading sits above the two deposit tiles so the
+   tiles get the full width instead of a cramped half */
+@media (min-width: 901px) and (max-width: 1179px) {
+  body.site-chrome .products-deposit__layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-8);
+  }
+}
+
+/* ==========================================================================
+   Products hero: sunset photo with live text (2026-12-23, user request), laid
+   out like the bank's mockup ("pos.png": Times New Roman bold italic, Inter, DM Sans).
+   Same recipe as the About hero: photo untouched and whole at every width,
+   the page ribbon lying exactly on the ribbon drawn in it, and the caption
+   scaled in vw so phones keep the desktop design.
+   ========================================================================== */
+body.site-chrome .products-hero {
+  position: relative;
+  padding: 0;
+  overflow: hidden;
+  background: var(--color-light-gray);
+}
+
+.products-hero__photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2048 / 764; /* just short of 768: hides the drawn ivory's last edge */
+  object-fit: cover;
+  object-position: center top;
+}
+
+.products-hero__media .page-ribbon {
+  margin-top: -8.6%;
+}
+
+.products-hero__content {
+  position: absolute;
+  z-index: 1;
+  top: 7.37vw;
+  left: 7.05vw;
+  width: 41vw;
+  color: var(--color-white);
+}
+
+body.site-chrome .products-hero__title {
+  margin: 0 0 0 0.2vw;
+  color: var(--color-white);
+  font-family: "Times New Roman", "Tinos", Times, serif; /* Tinos: same widths, for Android */
+  font-size: 4.9vw;
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: 0.036em;
+  line-height: 4.12vw;
+  text-shadow: 0.1vw 0.15vw 0.25vw rgba(0, 10, 35, 0.55);
+  white-space: nowrap;
+}
+
+.products-hero__title span {
+  display: block;
+  color: #f7cb5c;
+}
+
+.products-hero__rule {
+  display: block;
+  width: 10.3vw;
+  height: max(1px, 0.28vw);
+  margin-block: 0.65vw 2.2vw;
+  border-radius: var(--radius-full);
+  background: #f7cb5c;
+}
+
+.products-hero__kicker {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1.225vw;
+  font-weight: 400;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.products-hero__body {
+  margin: 0.33vw 0 0;
+  font-family: "DM Sans", var(--font-body);
+  font-size: 0.985vw;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: 1.39;
+}
+
+/* tablets: the small lines a little larger so they stay readable */
+@media (max-width: 1180px) {
+  .products-hero__content {
+    top: 5.8vw;
+  }
+
+  .products-hero__kicker {
+    font-size: 1.75vw;
+  }
+
+  .products-hero__body {
+    font-size: 1.5vw;
+  }
+}
+
+/* phones: same design, lettering as large as the photo allows */
+@media (max-width: 767px) {
+  .products-hero__content {
+    top: 3vw;
+    left: 4vw;
+    width: 47vw;
+  }
+
+  body.site-chrome .products-hero__title {
+    font-size: 6.2vw;
+    line-height: 5.3vw;
+  }
+
+  .products-hero__rule {
+    margin-block: 1vw 1.1vw;
+  }
+
+  .products-hero__kicker {
+    font-size: 2.45vw;
+  }
+
+  .products-hero__body {
+    margin-top: 0.5vw;
+    font-size: 1.98vw;
+    line-height: 1.3;
+  }
 }

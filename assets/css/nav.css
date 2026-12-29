@@ -7,6 +7,10 @@
    homepage hero is a light section directly below it, not a dark
    full-bleed backdrop, so there's no "transparent until scrolled" state
    to manage. It stays a permanent white bar with a hairline border. */
+:root {
+  --rbt-gold-fill: linear-gradient(110deg, #d7a449 0%, #efc771 28%, #ffe5a2 50%, #f0c46a 73%, #d6a047 100%);
+}
+
 .site-header {
   position: sticky;
   top: 0;
@@ -14,13 +18,39 @@
   height: var(--nav-height);
   display: flex;
   align-items: center;
-  background: var(--color-white);
-  border-bottom: 1px solid var(--color-border);
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.99) 0%, rgba(252, 252, 250, 0.97) 100%);
+  backdrop-filter: blur(18px) saturate(1.15);
+  -webkit-backdrop-filter: blur(18px) saturate(1.15);
+  border-bottom: 1px solid rgba(22, 63, 106, 0.11);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.85) inset,
+    0 8px 28px rgba(16, 44, 75, 0.07);
   transition:
     height var(--duration-base) var(--ease-out),
-    background-color var(--duration-base) var(--ease-out),
+    background var(--duration-base) var(--ease-out),
     border-color var(--duration-base) var(--ease-out),
     box-shadow var(--duration-base) var(--ease-out);
+}
+
+/* A quiet brand-colour hairline gives the white bar a crisp finish without
+   taking up layout space or competing with the page content. */
+.site-header::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    rgba(16, 44, 75, 0.9) 0%,
+    rgba(85, 113, 139, 0.82) 54%,
+    rgba(197, 161, 91, 0.74) 100%
+  );
+  opacity: 0.72;
+  pointer-events: none;
+  transition: opacity var(--duration-base) var(--ease-out);
 }
 
 /* Scrolled state — navy fill + white text, the same dark/light pairing
@@ -29,21 +59,24 @@
    than a one-off color choice. */
 .site-header.is-scrolled {
   height: var(--nav-height-shrunk);
-  /* Slightly translucent + blurred rather than flat navy: content passing
-     underneath stays faintly perceptible, which is what makes a sticky bar
-     read as a layer above the page instead of a lid on top of it. Falls
-     back to near-solid navy where backdrop-filter isn't supported. */
-  background: rgba(3, 4, 94, 0.9);
-  backdrop-filter: blur(14px) saturate(1.3);
-  -webkit-backdrop-filter: blur(14px) saturate(1.3);
-  border-bottom-color: transparent;
-  box-shadow: var(--shadow-lg);
+  /* One flat navy fill — same var(--color-navy) as .site-footer's
+     background, so the scrolled header and the footer read as the same
+     surface color instead of the header blending three separate tones. */
+  background: var(--color-navy);
+  border-bottom-color: rgba(255, 255, 255, 0.14);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.1) inset,
+    0 14px 34px rgba(11, 31, 52, 0.24);
 }
 
-@supports not (backdrop-filter: blur(1px)) {
-  .site-header.is-scrolled {
-    background: var(--color-navy);
-  }
+.site-header.is-scrolled::after {
+  background: linear-gradient(
+    90deg,
+    rgba(226, 204, 155, 0.15) 0%,
+    rgba(197, 161, 91, 0.95) 50%,
+    rgba(255, 255, 255, 0.48) 100%
+  );
+  opacity: 0.9;
 }
 
 .site-header.is-scrolled .site-nav__logo-text,
@@ -52,13 +85,15 @@
   color: var(--color-text-inverse);
 }
 
-/* On the navy scrolled bar the blue end of the gradient disappears — run
-   it cyan-to-white instead so both ends stay visible. */
+/* On the navy scrolled bar, solid blue reads as a near-black hairline —
+   swap the underline to the light cyan tint used for inverse text so it
+   stays a plain, visible line rather than a glow. */
 .site-header.is-scrolled .site-nav__links a::after {
-  background: linear-gradient(90deg, var(--color-gold) 0%, var(--color-tint-light) 100%);
+  background: var(--color-tint-light);
 }
 
-.site-header.is-scrolled .site-nav__links a:hover {
+.site-header.is-scrolled .site-nav__links a:hover,
+.site-header.is-scrolled .site-nav__links a[aria-current="page"] {
   color: var(--color-tint-light);
 }
 
@@ -92,13 +127,17 @@
   display: flex;
   align-items: center;
   gap: var(--space-3);
+  border-radius: var(--radius-full);
 }
 
 /* Same seal image and treatment as the footer's .site-footer__seal
-   (assets/images/rbt-logo.png) — square source, plain object-fit: cover,
+   (assets/images/shared/brand/rbt-logo.png) — square source, plain object-fit: cover,
    no special cropping needed. IMPORTANT: to resize this logo, only ever
    change --logo-size below. Do not add a separate width value —
    aspect-ratio keeps the box square structurally. */
+/* Same plain 1px white border as the footer's .site-footer__seal — one
+   consistent logo treatment across the site, just with a soft drop shadow
+   added here for lift on the sticky header. */
 .site-nav__logo img {
   --logo-size: 68px;
   height: var(--logo-size);
@@ -106,13 +145,34 @@
   object-fit: cover;
   border-radius: 50%;
   border: 1px solid var(--color-white);
+  box-shadow: 0 6px 16px rgba(16, 44, 75, 0.18);
+  transition:
+    transform var(--duration-base) var(--ease-out),
+    box-shadow var(--duration-base) var(--ease-out);
+}
+
+.site-nav__logo:hover img,
+.site-nav__logo:focus-visible img {
+  transform: translateY(-1px) scale(1.015);
+  box-shadow: 0 10px 22px rgba(16, 44, 75, 0.24);
+}
+
+.site-header.is-scrolled .site-nav__logo img {
+  box-shadow: 0 8px 20px rgba(11, 31, 52, 0.32);
 }
 
 .site-nav__logo-text {
   font-family: var(--font-heading);
   line-height: 1.2;
   color: var(--color-navy);
-  transition: color var(--duration-base) var(--ease-out);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.76);
+  transition:
+    color var(--duration-base) var(--ease-out),
+    text-shadow var(--duration-base) var(--ease-out);
+}
+
+.site-header.is-scrolled .site-nav__logo-text {
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.22);
 }
 
 .site-nav__logo-text strong {
@@ -137,44 +197,46 @@
 
 .site-nav__links a {
   position: relative;
+  isolation: isolate;
   font-size: var(--font-size-base);
   font-weight: 500;
   color: var(--color-navy);
   padding-block: var(--space-2);
-  transition: color var(--duration-base) var(--ease-out);
+  transition:
+    color var(--duration-base) var(--ease-out),
+    font-weight var(--duration-fast) var(--ease-out);
 }
 
-/* Animating a scaled transform rather than width keeps the indicator on the
-   compositor — width animation relayouts the link on every frame. */
+/* A single, crisp underline communicates position — no glow, no blur, no
+   secondary capsule. It grows outward from the center so it reads as a
+   deliberate mark appearing under the word, not a shape sliding in. */
 .site-nav__links a::after {
   content: "";
   position: absolute;
-  left: 0;
-  bottom: 0;
+  left: 50%;
+  bottom: -2px;
   height: 2px;
   width: 100%;
   border-radius: var(--radius-full);
-  background: linear-gradient(90deg, var(--color-blue) 0%, var(--color-gold) 100%);
-  transform: scaleX(0);
-  transform-origin: 0 50%;
-  transition:
-    transform var(--duration-base) var(--ease-emphasized),
-    background var(--duration-base) var(--ease-out);
+  background: var(--color-blue);
+  transform: translateX(-50%) scaleX(0);
+  transform-origin: 50% 50%;
+  transition: transform var(--duration-base) var(--ease-emphasized);
 }
 
-.site-nav__links a:hover {
+.site-nav__links a:hover,
+.site-nav__links a[aria-current="page"] {
   color: var(--color-blue);
 }
 
-.site-nav__links a:hover::after,
-.site-nav__links a[aria-current="page"]::after {
-  transform: scaleX(1);
+.site-nav__links a[aria-current="page"] {
+  font-weight: 600;
 }
 
-/* Leaving a link retracts the underline toward the right, so it exits the
-   way the pointer left rather than snapping back to where it entered. */
-.site-nav__links a:not(:hover):not([aria-current="page"])::after {
-  transform-origin: 100% 50%;
+.site-nav__links a:hover::after,
+.site-nav__links a[aria-current="page"]::after,
+.site-nav__links a:focus-visible::after {
+  transform: translateX(-50%) scaleX(1);
 }
 
 .site-nav__actions {
@@ -196,18 +258,42 @@
   justify-content: center;
   width: 44px;
   height: 44px;
-  background: transparent;
-  border: none;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(247, 244, 237, 0.92));
+  border: 1px solid rgba(85, 113, 139, 0.16);
   border-radius: var(--radius-full);
   color: var(--color-navy);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.9) inset,
+    0 6px 16px rgba(16, 44, 75, 0.1);
   transition:
-    background-color var(--duration-fast) var(--ease-out),
-    color var(--duration-base) var(--ease-out);
+    background var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    color var(--duration-base) var(--ease-out),
+    box-shadow var(--duration-base) var(--ease-out),
+    transform var(--duration-base) var(--ease-out);
 }
 
 .site-nav__toggle:hover,
 .site-nav__toggle:active {
-  background: var(--color-light-gray);
+  background: linear-gradient(145deg, rgba(247, 244, 237, 1), rgba(236, 229, 214, 0.95));
+  border-color: rgba(85, 113, 139, 0.3);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.9) inset,
+    0 8px 20px rgba(22, 63, 106, 0.16);
+  transform: translateY(-1px);
+}
+
+.site-nav__toggle[aria-expanded="true"] {
+  color: var(--color-white);
+  background: linear-gradient(135deg, var(--color-navy), var(--color-blue));
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow: 0 8px 22px rgba(16, 44, 75, 0.22);
+}
+
+.site-header.is-scrolled .site-nav__toggle {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow: 0 8px 20px rgba(11, 31, 52, 0.22);
 }
 
 .site-nav__toggle-line {
@@ -229,4 +315,153 @@
 
 .site-nav__toggle[aria-expanded="true"] .site-nav__toggle-line--bottom {
   transform: translateY(-6px) rotate(-45deg);
+}
+
+/* Clear, branded keyboard focus without altering the control dimensions. */
+.site-nav__logo:focus-visible,
+.site-nav__links a:focus-visible,
+.site-nav__toggle:focus-visible {
+  outline: 3px solid rgba(197, 161, 91, 0.72);
+  outline-offset: 5px;
+}
+
+@media (max-width: 1180px) {
+  body.nav-menu-open {
+    overflow: hidden;
+  }
+
+  body.nav-menu-open::before {
+    content: "";
+    position: fixed;
+    z-index: 90;
+    inset: 0;
+    background: rgba(6, 18, 31, 0.46);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+  }
+
+  /* Floating controls should not compete with the open navigation panel,
+     especially on short phone screens where they otherwise overlap the
+     last menu item. */
+  body.nav-menu-open .chatbot,
+  body.nav-menu-open .back-to-top {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  /* responsive.css owns the panel position; these rules create a clean,
+     floating navigation surface with comfortable mobile tap targets. */
+  .site-header .site-nav__links {
+    border: 1px solid rgba(22, 63, 106, 0.14);
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.985);
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.96) inset,
+      0 24px 56px rgba(11, 31, 52, 0.24);
+    backdrop-filter: blur(22px) saturate(1.15);
+    -webkit-backdrop-filter: blur(22px) saturate(1.15);
+    scrollbar-width: thin;
+    scrollbar-color: rgba(85, 113, 139, 0.38) transparent;
+  }
+
+  .site-header .site-nav__links::before {
+    content: "Navigation";
+    display: block;
+    width: 100%;
+    padding: 3px 13px 8px;
+    color: #65758b;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .site-header .site-nav__links li {
+    width: 100%;
+  }
+
+  .site-header .site-nav__links a,
+  .site-header.is-scrolled .site-nav__links a {
+    display: flex;
+    align-items: center;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    color: var(--color-navy);
+    font-size: 0.94rem;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+
+  .site-header .site-nav__links a::after,
+  .site-header.is-scrolled .site-nav__links a::after {
+    left: auto;
+    right: 18px;
+    bottom: auto;
+    top: 50%;
+    width: 7px;
+    height: 7px;
+    border-top: 2px solid currentColor;
+    border-right: 2px solid currentColor;
+    background: transparent;
+    opacity: 0.42;
+    transform: translateY(-50%) rotate(45deg);
+    transform-origin: center;
+  }
+
+  .site-header .site-nav__links a:hover,
+  .site-header .site-nav__links a:focus-visible {
+    border-color: rgba(85, 113, 139, 0.13);
+    background: #faf8f4;
+    color: var(--color-blue);
+  }
+
+  .site-header .site-nav__links a:hover::after,
+  .site-header .site-nav__links a:focus-visible::after,
+  .site-header .site-nav__links a[aria-current="page"]::after {
+    opacity: 0.9;
+    transform: translateY(-50%) rotate(45deg);
+  }
+
+  .site-header .site-nav__links a[aria-current="page"] {
+    border-color: rgba(85, 113, 139, 0.16);
+    background: linear-gradient(90deg, rgba(197, 161, 91, 0.14), rgba(247, 244, 237, 0.72));
+    box-shadow: inset 3px 0 0 var(--color-blue);
+    color: var(--color-navy);
+    font-weight: 750;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header,
+  .site-header::after,
+  .site-nav__logo img,
+  .site-nav__logo-text,
+  .site-nav__links a,
+  .site-nav__links a::after,
+  .site-nav__toggle,
+  .site-nav__toggle-line {
+    transition-duration: 0.01ms;
+  }
+}
+
+
+/* Carry the current-page gold through the sticky header and mobile menu. */
+.site-header .site-nav__links > li > a[aria-current="page"],
+.site-header.is-scrolled .site-nav__links > li > a[aria-current="page"] {
+  background: var(--rbt-gold-fill);
+  color: #102844;
+  box-shadow: inset 0 1px 0 rgb(255 247 214 / 60%);
+  font-weight: 700;
+}
+
+@media (min-width: 901px) {
+  .site-header .site-nav__links > li > a[aria-current="page"] {
+    border-radius: 999px;
+    padding: .32em .8em;
+  }
+
+  .site-header .site-nav__links > li > a[aria-current="page"]::after {
+    display: none;
+  }
 }

@@ -10,123 +10,141 @@
    .map-modal — see that file's header comment).
    ========================================================================== */
 
+/* Title band: deep navy with the site's survey-line texture and two soft
+   light pools, so the page opens with the same weight as the bank's other
+   feature panels. */
 .loan-products-title {
-  background: var(--color-section-tint);
-  padding-block: var(--space-16);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-block: var(--space-20) var(--space-16);
   text-align: center;
+  color: var(--color-white);
+  background:
+    radial-gradient(50% 90% at 85% 0%, rgba(197, 161, 91, 0.35) 0%, rgba(197, 161, 91, 0) 60%),
+    radial-gradient(45% 80% at 10% 100%, rgba(85, 113, 139, 0.5) 0%, rgba(85, 113, 139, 0) 62%),
+    linear-gradient(135deg, #194778 0%, var(--color-navy) 60%, #0c233b 100%);
+}
+
+.loan-products-title::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--color-gold);
+  opacity: 0.1;
+  -webkit-mask: url("../images/shared/backgrounds/contours.svg") no-repeat center / cover;
+  mask: url("../images/shared/backgrounds/contours.svg") no-repeat center / cover;
+  pointer-events: none;
 }
 
 .loan-products-title__crumb {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
-  margin-bottom: var(--space-4);
+  margin-bottom: var(--space-5);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 0 0 1px rgba(226, 204, 155, 0.2);
   font-size: var(--font-size-sm);
-  color: var(--color-text-muted);
+  color: rgba(255, 255, 255, 0.7);
 }
 
 .loan-products-title__crumb a {
-  color: var(--color-blue);
+  color: #e2cc9b;
   transition: color var(--duration-fast) var(--ease-out);
 }
 
 .loan-products-title__crumb a:hover {
-  color: var(--color-navy);
+  color: var(--color-white);
 }
 
 .loan-products-title__heading {
   font-size: var(--font-size-4xl);
-  color: var(--color-navy);
+  color: var(--color-white);
+  letter-spacing: -0.01em;
 }
 
 .loan-products-title__meta {
   margin-top: var(--space-3);
-  color: var(--color-text-muted);
+  color: rgba(255, 255, 255, 0.78);
+  font-size: var(--font-size-lg);
 }
 
 /* ---- Intro ---- */
 
 .loan-products-intro {
-  background: var(--color-white);
+  background: var(--color-section-tint);
+  padding-block: var(--space-12) var(--space-8);
 }
 
 .loan-products-intro__text {
-  max-width: 42rem;
+  max-width: 46rem;
   margin-inline: auto;
   text-align: center;
-  color: var(--color-text-muted);
-  line-height: var(--line-height-base);
-}
-
-/* ---- Loan detail cards ---- */
-
-.loan-products-grid {
-  background: var(--color-white);
-}
-
-/* Base 3-col layout comes from the shared .grid.grid--3 utility
-   (style.css); responsive.css collapses .loan-products-grid__layout to 2
-   then 1 column at the project's standard breakpoints. */
-
-.loan-detail-card {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  background: var(--color-white);
-  border-radius: var(--radius-lg);
-  padding: var(--space-8) var(--space-6);
-  box-shadow: var(--ring), var(--shadow-sm);
-  transition:
-    box-shadow var(--duration-base) var(--ease-out),
-    transform var(--duration-base) var(--ease-out);
-}
-
-.loan-detail-card:hover {
-  box-shadow: var(--ring), var(--shadow-md);
-  transform: translateY(-4px);
-}
-
-.loan-detail-card__icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 84px;
-  height: 84px;
-  border-radius: 50%;
-  background: var(--color-section-tint);
-  color: var(--color-blue);
-  margin-bottom: var(--space-6);
-}
-
-.loan-detail-card h3 {
+  color: var(--color-text);
   font-size: var(--font-size-lg);
-  color: var(--color-navy);
-  margin-bottom: var(--space-3);
+  line-height: 1.7;
 }
 
-.loan-detail-card p {
-  color: var(--color-text-muted);
-  font-size: var(--font-size-sm);
-  line-height: var(--line-height-base);
-  margin-bottom: var(--space-6);
+/* Jump menu (built by loan-products.js from the loan headings): a sticky
+   row of pills under the site header that jumps between the loans and
+   marks the one being read. */
+.loan-jump {
+  position: sticky;
+  top: var(--nav-height-shrunk);
+  z-index: 50;
+  padding-block: var(--space-3);
+  background: rgba(249, 248, 244, 0.86);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 1px 0 rgba(85, 113, 139, 0.12);
 }
 
-.loan-detail-card__link {
+.loan-jump__list {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.loan-jump__list::-webkit-scrollbar {
+  display: none;
+}
+
+.loan-jump__link {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-2);
-  margin-top: auto;
-  font-weight: 600;
+  min-height: 40px;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-full);
+  white-space: nowrap;
+  font-family: var(--font-heading);
   font-size: var(--font-size-sm);
-  color: var(--color-blue);
-  transition: gap var(--duration-fast) var(--ease-out);
+  font-weight: 600;
+  color: var(--color-navy);
+  background: var(--color-white);
+  box-shadow: inset 0 0 0 1px rgba(85, 113, 139, 0.16);
+  transition:
+    color var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out);
 }
 
-.loan-detail-card__link:hover {
-  gap: var(--space-3);
-  color: var(--color-navy);
+.loan-jump__link:hover {
+  box-shadow: inset 0 0 0 1px var(--color-blue);
+}
+
+.loan-jump__link[aria-current="true"] {
+  color: var(--color-white);
+  background: linear-gradient(135deg, var(--color-blue), var(--color-navy));
+  box-shadow: 0 6px 14px -6px rgba(16, 44, 75, 0.5);
 }
 
 /* ---- Bottom CTA ---- */
@@ -143,7 +161,7 @@
   margin-inline: auto;
   padding: var(--space-10) var(--space-12);
   border-radius: var(--radius-lg);
-  background: linear-gradient(135deg, var(--color-navy) 0%, #023e6b 100%);
+  background: linear-gradient(135deg, var(--color-navy) 0%, #13355a 100%);
   box-shadow: var(--shadow-lg);
   text-align: center;
 }
@@ -155,8 +173,8 @@
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(26rem 18rem at 15% 12%, rgba(0, 180, 216, 0.26) 0%, transparent 65%),
-    radial-gradient(24rem 16rem at 85% 88%, rgba(0, 119, 182, 0.3) 0%, transparent 65%);
+    radial-gradient(26rem 18rem at 15% 12%, rgba(197, 161, 91, 0.26) 0%, transparent 65%),
+    radial-gradient(24rem 16rem at 85% 88%, rgba(85, 113, 139, 0.3) 0%, transparent 65%);
 }
 
 .loan-products-cta__body h2 {
@@ -188,4 +206,649 @@
 .loan-products-cta__actions .btn--outline:hover {
   background: rgba(255, 255, 255, 0.1);
   border-color: var(--color-text-inverse);
+}
+
+/* ---- Loan Detail Sections (Agricultural, SME, Microfinance,
+   Pensioner's, Salary) ----
+   Each loan is one white document card on the pale band: a cyan-to-blue
+   accent bar along its top, a header (glossy icon tile, name, summary)
+   ruled off from the details below, the details grouped into soft panels,
+   and the Apply button in the card's footer. */
+
+.loan-detail-section {
+  background: var(--color-section-tint);
+  padding-block: var(--space-6);
+  scroll-margin-top: calc(var(--nav-height-shrunk) + 72px);
+}
+
+.loan-detail-section:last-of-type {
+  padding-bottom: var(--space-16);
+}
+
+.loan-detail-section > .container {
+  position: relative;
+  max-width: 74rem;
+  padding: clamp(1.75rem, 4vw, 3.25rem);
+  border-radius: 28px;
+  background: var(--color-white);
+  box-shadow:
+    0 0 0 1px rgba(85, 113, 139, 0.08),
+    0 30px 60px -36px rgba(16, 44, 75, 0.35);
+  overflow: hidden;
+}
+
+.loan-detail-section > .container::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--color-gold), var(--color-blue) 55%, var(--color-navy));
+}
+
+/* Arriving from a loan card (loan-products.html#...): the card glows once
+   so the reader sees where they've landed. */
+@media (prefers-reduced-motion: no-preference) {
+  .loan-detail-section:target > .container {
+    animation: loan-arrive 1.8s var(--ease-out) 0.3s;
+  }
+}
+
+@keyframes loan-arrive {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 1px rgba(85, 113, 139, 0.08),
+      0 30px 60px -36px rgba(16, 44, 75, 0.35);
+  }
+  30% {
+    box-shadow:
+      0 0 0 3px rgba(197, 161, 91, 0.55),
+      0 0 0 12px rgba(197, 161, 91, 0.12),
+      0 30px 60px -36px rgba(16, 44, 75, 0.35);
+  }
+}
+
+.loan-detail-section__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  max-width: none;
+  margin: 0 0 var(--space-10);
+  padding-bottom: var(--space-8);
+  border-bottom: 1px solid rgba(85, 113, 139, 0.12);
+}
+
+/* Glossy icon tile, the same family as the service icons on Products &
+   Services. */
+.loan-detail-section__icon {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 84px;
+  height: 84px;
+  border-radius: 24px;
+  color: var(--color-white);
+  background:
+    radial-gradient(120% 90% at 30% 12%, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0) 55%),
+    linear-gradient(150deg, var(--color-gold) 0%, var(--color-blue) 52%, var(--color-navy) 100%);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.6),
+    inset 0 -3px 6px rgba(16, 44, 75, 0.35),
+    0 4px 0 var(--color-navy),
+    0 18px 26px -10px rgba(16, 44, 75, 0.45);
+}
+
+.loan-detail-section__icon svg {
+  width: 44px;
+  height: 44px;
+  filter: drop-shadow(0 2px 2px rgba(16, 44, 75, 0.4));
+}
+
+.loan-detail-section__head h2 {
+  font-size: var(--font-size-2xl);
+  color: var(--color-navy);
+  margin-bottom: var(--space-2);
+  letter-spacing: -0.01em;
+}
+
+.loan-detail-section__head p {
+  max-width: 44rem;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-base);
+  line-height: 1.6;
+}
+
+.loan-detail-section__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-6);
+}
+
+/* Three panels (Agricultural Loan) sit side by side. */
+.loan-detail-section__grid:has(> :nth-child(3):last-child) {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* Each block of details is a soft panel. */
+.loan-detail-section__section,
+.loan-detail-section__single {
+  padding: var(--space-6) var(--space-6) var(--space-8);
+  border-radius: 20px;
+  background: linear-gradient(180deg, #fcfbf8 0%, #fefdfc 100%);
+  box-shadow: inset 0 0 0 1px rgba(85, 113, 139, 0.1);
+}
+
+.loan-detail-section__single {
+  max-width: none;
+}
+
+/* Section labels: a tracked eyebrow with a short cyan bar before it. */
+.loan-detail-section__label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: var(--font-size-2xs);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-gold-600);
+  margin-bottom: var(--space-4);
+}
+
+.loan-detail-section__label::before {
+  content: "";
+  flex-shrink: 0;
+  width: 18px;
+  height: 3px;
+  border-radius: var(--radius-full);
+  background: linear-gradient(90deg, var(--color-gold), var(--color-blue));
+}
+
+.loan-detail-section__label:not(:first-child) {
+  margin-top: var(--space-8);
+}
+
+.loan-detail-section__about {
+  margin: 0;
+  color: var(--color-text);
+  font-size: var(--font-size-sm);
+  line-height: 1.7;
+}
+
+/* Terms read as figure cards: small label, then the figure in navy. */
+.loan-detail-section__terms {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: var(--space-3);
+  margin: var(--space-5) 0 0;
+}
+
+.loan-detail-section__label + .loan-detail-section__terms {
+  margin-top: 0;
+}
+
+.loan-detail-section__term {
+  position: relative;
+  padding: var(--space-4) var(--space-4) var(--space-4) var(--space-5);
+  border-radius: 14px;
+  background: var(--color-white);
+  box-shadow:
+    inset 0 0 0 1px rgba(85, 113, 139, 0.12),
+    0 8px 16px -12px rgba(16, 44, 75, 0.3);
+}
+
+.loan-detail-section__term::before {
+  content: "";
+  position: absolute;
+  top: var(--space-4);
+  bottom: var(--space-4);
+  left: 0;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: linear-gradient(180deg, var(--color-gold), var(--color-blue));
+}
+
+.loan-detail-section__term dt {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: var(--font-size-2xs);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-1);
+}
+
+.loan-detail-section__term dd {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: var(--color-navy);
+  font-size: var(--font-size-sm);
+  line-height: 1.45;
+}
+
+.loan-detail-section__checklist {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* A requirements list on its own flows into two columns on wide screens. */
+.loan-detail-section__single .loan-detail-section__checklist {
+  columns: 2;
+  column-gap: var(--space-10);
+}
+
+.loan-detail-section__checklist li {
+  position: relative;
+  break-inside: avoid;
+  padding-left: calc(22px + var(--space-3));
+  margin-bottom: var(--space-4);
+  color: var(--color-text);
+  font-size: var(--font-size-sm);
+  line-height: 1.55;
+}
+
+.loan-detail-section__checklist li:last-child {
+  margin-bottom: 0;
+}
+
+/* Ticks in round badges: each line is a document either on hand or not. */
+.loan-detail-section__checklist:not(.loan-detail-section__checklist--numbered) li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.05em;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12.5 4 4 8-9'/%3E%3C/svg%3E") center / 13px no-repeat,
+    linear-gradient(145deg, var(--color-gold), var(--color-blue));
+  box-shadow: 0 3px 8px -3px rgba(85, 113, 139, 0.6);
+}
+
+/* The numbered list keeps its numbers, set in navy circles. */
+.loan-detail-section__checklist--numbered {
+  counter-reset: loan-requirement;
+}
+
+.loan-detail-section__checklist--numbered li::before {
+  counter-increment: loan-requirement;
+  content: counter(loan-requirement);
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--color-navy);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.7rem;
+  color: var(--color-white);
+}
+
+/* The Apply button sits in the card's footer. */
+.loan-detail-section__cta {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: var(--space-10);
+  padding-top: var(--space-8);
+  border-top: 1px solid rgba(85, 113, 139, 0.12);
+}
+
+/* SBLAF (#sblaf): a "Download the Form" panel sits first under the
+   heading, so visitors see the two forms straight away: one card per form
+   (icon, annex code, who it is for, file size, Download button), then three
+   numbered steps. The details grid follows below. */
+.sblaf-downloads {
+  margin-bottom: var(--space-8);
+  padding: var(--space-6);
+  border-radius: 20px;
+  background: linear-gradient(180deg, #eef2f5 0%, #f6f4ef 100%);
+  box-shadow: inset 0 0 0 1px rgba(85, 113, 139, 0.14);
+}
+
+.sblaf-downloads__lead {
+  margin: calc(var(--space-2) * -1) 0 var(--space-5);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.sblaf-downloads__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5);
+}
+
+.sblaf-download {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-areas:
+    "icon body"
+    "btn  btn";
+  grid-template-rows: 1fr auto; /* buttons line up at the foot of both cards */
+  gap: var(--space-4) var(--space-4);
+  padding: var(--space-5);
+  border-radius: 16px;
+  background: var(--color-white);
+  box-shadow: inset 0 0 0 1px rgba(85, 113, 139, 0.14);
+  border-top: 3px solid var(--color-gold);
+}
+
+.sblaf-download__icon {
+  grid-area: icon;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  color: var(--color-white);
+  background: linear-gradient(150deg, var(--color-blue) 0%, var(--color-navy) 100%);
+}
+
+.sblaf-download__body {
+  grid-area: body;
+  min-width: 0;
+}
+
+.sblaf-download__code {
+  margin: 0 0 var(--space-1);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: var(--font-size-2xs);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-gold-600);
+}
+
+.sblaf-download__title {
+  margin: 0 0 var(--space-2);
+  font-size: var(--font-size-lg);
+  color: var(--color-navy);
+  line-height: 1.3;
+}
+
+.sblaf-download__who {
+  margin: 0 0 var(--space-2);
+  color: var(--color-text);
+  font-size: var(--font-size-sm);
+  line-height: 1.6;
+}
+
+.sblaf-download__meta {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-2xs);
+  letter-spacing: 0.04em;
+}
+
+.sblaf-download__btn {
+  grid-area: btn;
+  justify-self: start;
+  align-self: end;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.sblaf-steps {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin: var(--space-6) 0 0;
+  padding: 0;
+}
+
+.sblaf-steps li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  color: var(--color-text);
+  font-size: var(--font-size-sm);
+  line-height: 1.6;
+}
+
+.sblaf-steps strong {
+  color: var(--color-navy);
+}
+
+.sblaf-steps__num {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-full);
+  background: var(--color-navy);
+  color: var(--color-white);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: var(--font-size-2xs);
+}
+
+/* SME loan footer: "Download SBLAF Form" beside "Apply Online". */
+.loan-detail-section__cta--pair {
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.loan-products-intro__sblaf {
+  margin-top: var(--space-4);
+  font-weight: 600;
+}
+
+.loan-products-intro__sblaf a {
+  color: var(--color-blue);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---- Loan disclosure notes in the palette (2026-12-09, user request: "make
+   it the same" as the Products & Services deposit note): Deep Navy note in a
+   fine gold-gradient frame with a thicker gold left edge, soft white text.
+   Wording unchanged (regulatory disclosure). ---- */
+body.site-chrome .product-disclosure {
+  padding: var(--space-5) var(--space-8);
+  border: 1px solid transparent;
+  border-left: 4px solid transparent;
+  border-radius: var(--radius-md);
+  background:
+    radial-gradient(80% 120% at 100% 0%, rgba(232, 178, 92, 0.1) 0%, rgba(232, 178, 92, 0) 60%) padding-box,
+    linear-gradient(135deg, #12304f 0%, #102c4b 55%, #0d2541 100%) padding-box,
+    var(--gold-grad) border-box;
+  box-shadow: 0 2px 4px rgba(16, 44, 75, 0.12), 0 12px 28px rgba(16, 44, 75, 0.22);
+  color: rgba(255, 255, 255, 0.9);
+}
+
+body.site-chrome .product-disclosure a {
+  color: var(--color-gold);
+}
+
+/* ==========================================================================
+   Loan Products in the Products & Services look (2026-12-09, user request:
+   "do the loan products page the same style"). Each loan card is Deep Navy
+   inside a 2px gold-gradient border, its name in the bright gold gradient,
+   summary white, icon a gold coin with a navy glyph; the detail panels
+   inside are the light Steel Blue (as the services board on Products &
+   Services), with gold labels and navy text; ticks are gold badges; the
+   SBLAF download cards keep white with gold icons; the jump menu's current
+   loan is gold. Content unchanged.
+   ========================================================================== */
+body.site-chrome .loan-detail-section > .container {
+  border: 2px solid transparent;
+  background:
+    radial-gradient(60% 50% at 100% 0%, rgba(232, 178, 92, 0.12) 0%, rgba(232, 178, 92, 0) 60%) padding-box,
+    linear-gradient(135deg, #12304f 0%, #102c4b 55%, #0d2541 100%) padding-box,
+    var(--gold-grad) border-box;
+  box-shadow: 0 2px 4px rgba(16, 44, 75, 0.12), 0 24px 48px -20px rgba(16, 44, 75, 0.45);
+}
+
+body.site-chrome .loan-detail-section > .container::before {
+  display: none;
+}
+
+body.site-chrome .loan-detail-section__head,
+body.site-chrome .loan-detail-section__cta {
+  border-color: rgba(197, 161, 91, 0.3);
+}
+
+body.site-chrome .loan-detail-section__head h2 {
+  width: fit-content;
+  color: var(--color-gold);
+}
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  body.site-chrome .loan-detail-section__head h2 {
+    background: var(--gold-grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+body.site-chrome .loan-detail-section__head p {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+body.site-chrome .loan-detail-section__icon,
+body.site-chrome .sblaf-download__icon {
+  color: var(--color-navy);
+  background:
+    radial-gradient(70% 60% at 35% 25%, rgba(255, 255, 255, 0.6) 0%, rgba(255, 255, 255, 0) 60%),
+    linear-gradient(135deg, #c8923c 0%, #efc771 35%, #ffe5a2 50%, #f0c46a 70%, #b8843a 100%);
+  box-shadow:
+    inset 0 -5px 10px rgba(120, 80, 20, 0.3),
+    inset 0 2px 2px rgba(255, 255, 255, 0.6),
+    0 10px 22px -8px rgba(0, 0, 0, 0.5);
+}
+
+body.site-chrome .loan-detail-section__icon svg {
+  filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.45));
+}
+
+/* light blue panels inside the navy card */
+body.site-chrome .loan-detail-section__section,
+body.site-chrome .loan-detail-section__single,
+body.site-chrome .sblaf-downloads {
+  background: linear-gradient(180deg, #e7ecf0 0%, #dce5ec 100%);
+  box-shadow: inset 0 0 0 1px rgba(197, 161, 91, 0.45);
+}
+
+body.site-chrome .loan-detail-section__label::before {
+  background: var(--gold-grad);
+}
+
+body.site-chrome .loan-detail-section__term::before {
+  background: var(--gold-grad);
+}
+
+body.site-chrome .loan-detail-section__checklist:not(.loan-detail-section__checklist--numbered) li::before {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23102c4b' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12.5 4 4 8-9'/%3E%3C/svg%3E") center / 13px no-repeat,
+    linear-gradient(135deg, #c8923c 0%, #efc771 40%, #ffe5a2 55%, #d9a853 100%);
+  box-shadow: 0 3px 8px -3px rgba(120, 80, 20, 0.55);
+}
+
+body.site-chrome .loan-detail-section__checklist--numbered li::before,
+body.site-chrome .sblaf-steps__num {
+  background: var(--color-navy);
+  color: var(--color-gold);
+  box-shadow: inset 0 0 0 1px rgba(197, 161, 91, 0.6);
+}
+
+body.site-chrome .sblaf-download {
+  border-top-color: transparent;
+  background:
+    linear-gradient(var(--color-white), var(--color-white)) padding-box,
+    var(--gold-grad) border-box;
+}
+
+/* the SBLAF note sits on the navy card: keep it apart with a faint glow */
+body.site-chrome .loan-detail-section .product-disclosure {
+  box-shadow: 0 0 0 1px rgba(197, 161, 91, 0.25), 0 12px 28px rgba(0, 0, 0, 0.3);
+}
+
+/* jump menu: the current loan in gold */
+body.site-chrome .loan-jump__link:hover {
+  box-shadow: inset 0 0 0 1px var(--color-gold);
+}
+
+body.site-chrome .loan-jump__link[aria-current="true"] {
+  color: var(--color-navy);
+  background: var(--gold-grad);
+  box-shadow: 0 6px 14px -6px rgba(140, 95, 30, 0.55);
+}
+
+body.site-chrome .loan-products-intro__sblaf a {
+  color: var(--color-gold-600);
+}
+
+/* "Ready to Apply?" panel heading in gold */
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  body.site-chrome .loan-products-cta__body h2 {
+    width: fit-content;
+    margin-inline: auto;
+    background: var(--gold-grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+body.site-chrome .loan-products-cta__body {
+  border: 2px solid transparent;
+  background:
+    linear-gradient(135deg, #12304f 0%, #102c4b 55%, #0d2541 100%) padding-box,
+    var(--gold-grad) border-box;
+}
+
+/* ==========================================================================
+   Flat backgrounds (2026-12-10, user request: the same as Properties,
+   Careers, Events and Contact). Every background is one flat brand colour;
+   gold gradients stay only on borders, headings, the gold-coin icons and
+   tick badges. No drop shadows on the cards and notes.
+   - Bands: ivory, steel and a flat pale Champagne (#f6ecd6) instead of the
+     champagne fade.
+   - Loan cards, disclosure notes and the "Ready to Apply?" panel: flat Deep
+     Navy in the gold-gradient border (corner glows removed).
+   - Detail panels inside the cards: flat light Steel Blue.
+   ========================================================================== */
+body.site-chrome .loan-detail-section:nth-of-type(3n + 4) {
+  background: #f6ecd6;
+}
+
+body.site-chrome .loan-detail-section > .container,
+body.site-chrome .product-disclosure,
+body.site-chrome .loan-products-cta__body {
+  background:
+    linear-gradient(var(--color-navy), var(--color-navy)) padding-box,
+    var(--gold-grad) border-box;
+  box-shadow: none;
+}
+
+body.site-chrome .loan-detail-section .product-disclosure {
+  box-shadow: none;
+}
+
+body.site-chrome .loan-products-cta__body::before {
+  content: none;
+}
+
+body.site-chrome .loan-detail-section__section,
+body.site-chrome .loan-detail-section__single,
+body.site-chrome .sblaf-downloads {
+  background: #e7ecf0;
 }

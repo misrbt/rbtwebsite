@@ -82,6 +82,43 @@
   margin-bottom: var(--space-4);
 }
 
+/* Tap-to-open footer sections on phones (initFooterAccordion in main.js).
+   On wider screens the button is disabled and reads exactly like the
+   plain heading it replaced; its chevron only shows on phones
+   (responsive.css). */
+.site-footer__toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.site-footer__toggle:disabled {
+  cursor: default;
+}
+
+.site-footer__toggle svg {
+  display: none;
+  flex-shrink: 0;
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.site-footer__toggle[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+
+.site-footer__panel {
+  width: 100%;
+}
+
 /* One link per row, full column width — each row carries its own bottom
    divider and a trailing chevron pushed to the right edge (space-between),
    matching the source design's list-row treatment rather than a plain
@@ -198,6 +235,13 @@
   text-decoration: underline;
 }
 
+/* BSP consumer-assistance channels under the regulated-by statement. */
+.site-footer__col .site-footer__bsp-contact {
+  font-size: var(--font-size-xs);
+  line-height: 1.6;
+  color: var(--color-text-inverse-muted);
+}
+
 .site-footer__seal {
   --logo-size: 64px;
   height: var(--logo-size);
@@ -238,15 +282,15 @@
 
 .site-footer__badges figure {
   margin: 0;
-  width: 64px;
+  width: 88px;
   text-align: center;
 }
 
 .site-footer__badges img {
-  height: 52px;
-  width: 52px;
+  height: 76px;
+  width: 76px;
   object-fit: contain;
-  margin-bottom: var(--space-2);
+  margin: 0 auto var(--space-2);
 }
 
 .site-footer__pdic-desc {
@@ -261,18 +305,13 @@
   letter-spacing: 0.02em;
 }
 
-/* The DPO/DPS badge artwork is wider than tall (unlike the roughly-square
-   BSP/PDIC marks) and object-fit: contain scales by the limiting
-   dimension — at the same 52px box it renders visibly smaller/shorter
-   than the other two. Sizing its box up compensates so all three badges
-   read as the same visual weight in the row. */
-.site-footer__badge--dpo {
-  width: 76px;
-}
-
+/* The DPO/DPS badge artwork (dpo-badge.png) is a tall keyhole shape, unlike
+   the roughly-square BSP/PDIC marks — fixing both width and height would
+   squash it. Match height to the other badges and let width follow the
+   image's own aspect ratio so it isn't distorted or letterboxed. */
 .site-footer__badge--dpo img {
-  width: 72px;
-  height: 72px;
+  width: auto;
+  height: 76px;
 }
 
 .site-footer__badges figcaption {

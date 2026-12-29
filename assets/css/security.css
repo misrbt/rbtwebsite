@@ -1,0 +1,111 @@
+/* Keep the security artwork and its live CTA on the same coordinate system. */
+.home-hero__slide--banner:has(.security-hero-button) {
+  aspect-ratio: 2400 / 888;
+  container-type: inline-size;
+}
+
+/* Button colours deliberately NOT in the site palette: they match the button painted into the security banner image. */
+.security-hero-button {
+  position: absolute;
+  left: 3.7%;
+  top: 67%;
+  width: 20%;
+  height: 11.5%;
+  min-width: 150px;
+  min-height: 44px;
+  border: 0;
+  padding: 0 10px 3px;
+  clip-path: polygon(6% 0, 94% 0, 100% 50%, 94% 100%, 6% 100%, 0 50%);
+  background: #00eaff;
+  color: white;
+  font: 500 clamp(11px, 1.35cqw, 28px) / 1.1 var(--font-heading, sans-serif);
+  white-space: nowrap;
+  cursor: pointer;
+  isolation: isolate;
+}
+
+.security-hero-button::before {
+  content: "";
+  position: absolute;
+  inset: 2px 2px 7px;
+  z-index: -1;
+  background: linear-gradient(180deg, #168ef4, #0755a5 65%, #087cd6);
+  clip-path: polygon(6% 0, 94% 0, 100% 50%, 94% 100%, 58% 100%, 56% 115%, 44% 115%, 42% 100%, 6% 100%, 0 50%);
+}
+
+.security-hero-button:hover::before,
+.security-hero-button:focus-visible::before { background: #034780; }
+.security-hero-button:focus-visible { background: #fff600; outline: none; }
+.security-hero-button span { margin-left: .4em; }
+
+html:has(.security-dialog[open]) { overflow: hidden; }
+.security-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  padding: 0;
+  width: min(760px, calc(100% - 32px));
+  max-height: calc(100dvh - 32px);
+  border: 1px solid #e4d4b4;
+  border-radius: 20px;
+  background: #fff;
+  color: #123153;
+  box-shadow: 0 24px 90px #00133166;
+  overscroll-behavior: contain;
+}
+.security-dialog::backdrop { background: #00152cc9; backdrop-filter: blur(5px); }
+.security-dialog__close {
+  position: absolute;
+  right: 16px;
+  top: 16px;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #ffffff66;
+  border-radius: 50%;
+  background: #102e4e;
+  color: white;
+  font-size: 28px;
+  cursor: pointer;
+}
+.security-dialog__header { padding: 38px 40px 30px; background: radial-gradient(at top right, #455c71, #102c4a 70%); color: white; }
+.security-dialog__eyebrow { display: block; padding-right: 44px; color: #ddc89f; font-size: 11px; font-weight: 700; letter-spacing: .14em; }
+.security-dialog__header h2 { margin: 16px 0; font-size: clamp(30px, 5vw, 44px); line-height: 1.1; color: white; }
+.security-dialog__header p { max-width: 560px; color: #eee8db; }
+.security-dialog__body { padding: 28px 40px 32px; }
+.security-dialog__mascot {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin-bottom: 28px;
+  padding: 16px;
+  border: 1px solid #ebe5d6;
+  border-radius: 16px;
+  background: #f9f8f4;
+}
+.security-dialog__mascot img {
+  display: block;
+  width: 112px;
+  height: auto;
+  flex-shrink: 0;
+  border-radius: 12px;
+}
+.security-dialog__speech > span { color: #1a4879; font-size: 10px; font-weight: 800; letter-spacing: .08em; }
+.security-dialog .security-dialog__speech p { margin: 8px 0; font-size: 18px; line-height: 1.4; color: #102e4e; }
+.security-dialog__speech strong { color: #1a4879; }
+.security-dialog__speech small { display: block; font-size: 12px; line-height: 1.5; color: #456174; }
+.security-dialog__steps { display: grid; gap: 22px; }
+.security-dialog__steps section { padding: 0; margin: 0; }
+.security-dialog__steps section > span { color: #1a4879; font-size: 11px; font-weight: 800; letter-spacing: .1em; }
+.security-dialog h3 { margin: 5px 0 7px; font-size: 18px; color: #102e4e; }
+.security-dialog p { margin-bottom: 0; font-size: 15px; line-height: 1.65; }
+.security-dialog__alert { margin-top: 24px; padding: 18px 20px; border-left: 3px solid #8f7033; border-radius: 0 10px 10px 0; background: #f8f6f1; }
+.security-dialog__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 24px; }
+.security-dialog__actions button { min-height: 44px; background: none; border: 0; color: #3a4d5f; font: inherit; cursor: pointer; text-decoration: underline; }
+.security-dialog :focus-visible { outline: 3px solid #a8843d; outline-offset: 3px; }
+@media (max-width: 540px) {
+  .security-dialog__mascot { gap: 14px; padding: 12px; }
+  .security-dialog__mascot img { width: 76px; }
+  .security-dialog .security-dialog__speech p { font-size: 16px; }
+  .security-dialog__header { padding: 28px 24px 24px; }
+  .security-dialog__body { padding: 24px; }
+}

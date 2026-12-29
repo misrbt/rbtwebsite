@@ -1,18 +1,10 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <!-- Google tag (gtag.js) — replace G-XXXXXXXXXX with your real GA4 Measurement ID -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() { dataLayer.push(arguments); }
-      gtag("js", new Date());
-      gtag("config", "G-XXXXXXXXXX");
-    </script>
-
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Terms &amp; Conditions — RBT Bank, Inc.</title>
+    <link rel="icon" type="image/png" href="assets/images/shared/brand/favicon.png" />
     <meta
       name="description"
       content="Terms and conditions for using the RBT Bank Inc. website — acceptable use, intellectual property, illustrative tools, and liability."
@@ -29,7 +21,7 @@
       property="og:description"
       content="Terms and conditions for using the RBT Bank Inc. website — acceptable use, intellectual property, illustrative tools, and liability."
     />
-    <meta property="og:image" content="https://rbtbank.com/assets/images/rbt-logo.png" />
+    <meta property="og:image" content="https://rbtbank.com/assets/images/shared/brand/rbt-logo.png" />
 
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content="Terms &amp; Conditions — RBT Bank, Inc." />
@@ -37,7 +29,7 @@
       name="twitter:description"
       content="Terms and conditions for using the RBT Bank Inc. website — acceptable use, intellectual property, illustrative tools, and liability."
     />
-    <meta name="twitter:image" content="https://rbtbank.com/assets/images/rbt-logo.png" />
+    <meta name="twitter:image" content="https://rbtbank.com/assets/images/shared/brand/rbt-logo.png" />
 
     <script type="application/ld+json">
     {
@@ -52,101 +44,184 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" />
     <link
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;500;600;700;800&family=Inter:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Inter:wght@200;400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=Archivo+Black&family=Charm:wght@400;700&display=swap"
       rel="stylesheet"
     />
 
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css"
-    />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" media="print" onload="this.media='all'" />
 
-    <link rel="stylesheet" href="assets/css/style.css" />
-    <link rel="stylesheet" href="assets/css/nav.css" />
-    <link rel="stylesheet" href="assets/css/legal.css" />
-    <link rel="stylesheet" href="assets/css/footer.css" />
-    <link rel="stylesheet" href="assets/css/chatbot.css" />
-    <link rel="stylesheet" href="assets/css/responsive.css" />
-    <link rel="stylesheet" href="assets/css/animations.css" />
+    <link rel="stylesheet" href="assets/css/style.css?v=20261203-type" />
+    <link rel="stylesheet" href="assets/css/nav.css?v=20261202-gold" />
+    <link rel="stylesheet" href="assets/css/legal.css?v=20261210-brand" />
+    <link rel="stylesheet" href="assets/css/footer.css?v=20261030-footer" />
+    <link rel="stylesheet" href="assets/css/site-chrome.css?v=20261223-lines3" />
+    <link rel="stylesheet" href="assets/css/chatbot.css?v=20261204-deploy" />
+    <link rel="stylesheet" href="assets/css/responsive.css?v=20261223-branches" />
+    <link rel="stylesheet" href="assets/css/animations.css?v=20261209-steady" />
   </head>
-  <body>
+  <body class="site-chrome">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
     <!-- ==================== Header / Navigation ==================== -->
-    <header class="site-header" data-site-header>
-      <nav class="site-nav container" aria-label="Primary">
-        <a href="index.html" class="site-nav__logo">
-          <img
-            src="assets/images/rbt-logo.png"
-            alt="RBT Bank, Inc. — A Rural Bank, est. 1966"
-          />
-          <span class="site-nav__logo-text">
-            <strong>RBT BANK INC.</strong>
-            <span>A Rural Bank</span>
-          </span>
+    <!-- Shared gold gradient for the line icons (all drawn on a 24x24 viewBox).
+       userSpaceOnUse so straight lines (zero-width boxes) still paint. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="hm-gold" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#c8923c" />
+        <stop offset=".45" stop-color="#ffe5a2" />
+        <stop offset=".7" stop-color="#efc771" />
+        <stop offset="1" stop-color="#b8873a" />
+      </linearGradient>
+      <linearGradient id="hm-gold-deep" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#7a5a22" />
+        <stop offset=".5" stop-color="#c39a4e" />
+        <stop offset="1" stop-color="#7a5a22" />
+      </linearGradient>
+    </defs>
+  </svg>
+  <!-- ==================== Top bar + Header ====================
+       Shared site header (2026-12-02), from the homepage redesign; styles in site-chrome.css.
+       All contact details are the real ones (see contact.html). -->
+  <div class="hm-topbar">
+    <div class="container hm-topbar__inner">
+      <p class="hm-topbar__item">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-7.58 7-12A7 7 0 0 0 5 9c0 4.42 7 12 7 12z" /><circle cx="12" cy="9" r="2.5" /></svg>
+        <span>Talisayan, Misamis Oriental<span class="hm-topbar__country">, Philippines</span></span>
+      </p>
+      <div class="hm-topbar__right">
+        <a class="hm-topbar__item" href="tel:+63885575115">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z" /></svg>
+          (088) 557-5115
         </a>
+        <a class="hm-topbar__item hm-topbar__email" href="mailto:headoffice@rbtbank.com">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 6-10 7L2 6" /></svg>
+          headoffice@rbtbank.com
+        </a>
+        <a class="hm-topbar__social" href="https://www.facebook.com/Rbtbankinc" target="_blank" rel="noopener" aria-label="RBT Bank on Facebook">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8.5V6.6c0-.9.6-1.1 1-1.1h2.6V1.6L14 1.6c-4 0-4.9 3-4.9 4.9v2H6.4v4h2.7V22H14v-9.5h3.3l.4-4H14z" /></svg>
+        </a>
+      </div>
+    </div>
+  </div>
 
-        <ul class="site-nav__links" data-nav-links>
-          <li><a href="index.html">Home</a></li>
-          <li><a href="about.html">About Us</a></li>
-          <li><a href="products-services.html">Products &amp; Services</a></li>
-          <li><a href="properties.html">Properties</a></li>
-          <li><a href="careers.html">Careers</a></li>
-          <li><a href="events.html">Events</a></li>
-          <li><a href="contact.html">Contact</a></li>
-        </ul>
+  <header class="site-header hm-header" data-site-header>
+    <nav class="site-nav container" aria-label="Primary">
+      <a href="index.html" class="site-nav__logo hm-logo">
+        <img src="assets/images/shared/brand/rbt-logo.png" srcset="assets/images/sized/shared-brand/rbt-logo-96-d4b1abc4.webp 96w, assets/images/sized/shared-brand/rbt-logo-160-d4b1abc4.webp 160w" sizes="(max-width: 600px) 12vw, (max-width: 1100px) 6vw, 50px" alt="RBT Bank, Inc. — A Rural Bank, est. 1966" />
+        <!-- Lettering styled like the bank's logo artwork: Arial Black name,
+             Monotype Corsiva "A Rural Bank" indented under "BANK". -->
+        <span class="site-nav__logo-text hm-logo__text">
+          <strong>RBT BANK, INC.</strong>
+          <span>A Rural Bank</span>
+        </span>
+      </a>
 
-        <button
-          class="site-nav__toggle"
-          type="button"
-          data-nav-toggle
-          aria-label="Toggle menu"
-          aria-expanded="false"
-        >
-          <svg
-            width="26"
-            height="26"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-          >
-            <line
-              class="site-nav__toggle-line site-nav__toggle-line--top"
-              x1="3"
-              y1="6"
-              x2="21"
-              y2="6"
-            />
-            <line
-              class="site-nav__toggle-line site-nav__toggle-line--mid"
-              x1="3"
-              y1="12"
-              x2="21"
-              y2="12"
-            />
-            <line
-              class="site-nav__toggle-line site-nav__toggle-line--bottom"
-              x1="3"
-              y1="18"
-              x2="21"
-              y2="18"
-            />
-          </svg>
-        </button>
-      </nav>
-    </header>
+      <ul class="site-nav__links" data-nav-links>
+        <li><a href="index.html">Home</a></li>
+        <li class="hm-nav__has-menu">
+          <a href="about.html">About Us
+            <svg class="hm-nav__chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+          </a>
+          <ul class="hm-nav__menu">
+            <li><a href="about.html#our-story">Our Story</a></li>
+            <li><a href="about.html#mission-vision">Mission &amp; Vision</a></li>
+            <li><a href="about.html#core-values">Core Values</a></li>
+            <li><a href="about.html#board">Board of Directors</a></li>
+          </ul>
+        </li>
+        <li class="hm-nav__has-menu">
+          <a href="products-services.html">Products &amp; Services
+            <svg class="hm-nav__chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+          </a>
+          <ul class="hm-nav__menu">
+            <li><a href="products-services.html#deposit-products">Deposit Products</a></li>
+            <li><a href="products-services.html#loan-products">Loan Products</a></li>
+            <li><a href="products-services.html#digital-services">Digital &amp; Payment Services</a></li>
+            <li><a href="products-services.html#other-services">Other Services</a></li>
+          </ul>
+        </li>
+        <li><a href="properties.html">Properties</a></li>
+        <li class="hm-nav__has-menu">
+          <a href="careers.html">Careers
+            <svg class="hm-nav__chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+          </a>
+          <ul class="hm-nav__menu">
+            <li><a href="careers.html#why-join">Why Join RBT Bank</a></li>
+            <li><a href="careers.html#open-positions">Open Positions</a></li>
+            <li><a href="careers.html#apply">How to Apply</a></li>
+          </ul>
+        </li>
+        <li class="hm-nav__has-menu">
+          <a href="events.html">Events
+            <svg class="hm-nav__chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+          </a>
+          <ul class="hm-nav__menu">
+            <li><a href="events.html#highlights">Event Highlights</a></li>
+            <li><a href="events.html#timeline">Timeline of Events</a></li>
+            <li><a href="event-highlights.html">All Highlights</a></li>
+          </ul>
+        </li>
+        <li class="hm-nav__has-menu">
+          <a href="contact.html">Contact
+            <svg class="hm-nav__chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+          </a>
+          <ul class="hm-nav__menu">
+            <li><a href="contact.html#get-in-touch">Get in Touch</a></li>
+            <li><a href="contact.html#consumer-assistance">Customer Assistance</a></li>
+            <li><a href="contact.html#branches">Our Branches</a></li>
+            <li><a href="contact.html#branch-map">Branch Map</a></li>
+          </ul>
+        </li>
+      </ul>
 
-    <main>
+      <button class="site-nav__toggle" type="button" data-nav-toggle aria-label="Open menu" aria-expanded="false">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round">
+          <line class="site-nav__toggle-line site-nav__toggle-line--top" x1="3" y1="6" x2="21" y2="6" />
+          <line class="site-nav__toggle-line site-nav__toggle-line--mid" x1="3" y1="12" x2="21" y2="12" />
+          <line class="site-nav__toggle-line site-nav__toggle-line--bottom" x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+    </nav>
+  </header>
+
+    <main id="main-content" tabindex="-1">
       <!-- ==================== Legal Title ====================
            Plain title band, no hero photo/carousel — matches contact.html's
            .contact-title pattern for utility/text pages. -->
       <section class="legal-title">
         <div class="container">
           <h1 class="legal-title__heading" data-aos="fade-up">Terms &amp; Conditions</h1>
-          <p class="legal-title__meta" data-aos="fade-up">Last updated: July 22, 2026</p>
+          <p class="legal-title__meta" data-aos="fade-up">Last updated: September 18, 2026</p>
         </div>
       </section>
+    <!-- Gold ribbon under the hero, the same as the homepage's (2026-12-09,
+         user request for consistency); styles in site-chrome.css. -->
+    <div class="page-ribbon" aria-hidden="true">
+      <svg class="page-ribbon__art" viewBox="0 0 1440 120" preserveAspectRatio="none" focusable="false">
+        <defs>
+          <linearGradient id="pg-ribbon-gold" x1="0" y1="0" x2="1440" y2="0" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#a97c36" />
+            <stop offset="0.22" stop-color="#e6c983" />
+            <stop offset="0.45" stop-color="#c39a52" />
+            <stop offset="0.7" stop-color="#f3dfa8" />
+            <stop offset="0.88" stop-color="#d1ad66" />
+            <stop offset="1" stop-color="#9f7432" />
+          </linearGradient>
+          <linearGradient id="pg-ribbon-wedge" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#0a1f38" />
+            <stop offset="1" stop-color="#14365c" />
+          </linearGradient>
+        </defs>
+        <path d="M0 78 C120 66 240 56 337 57 C480 58 620 80 741 84 C820 87 870 90 910 90 C1150 88 1330 50 1440 3 L1440 120 L0 120 Z" fill="url(#pg-ribbon-gold)" />
+        <path d="M944 100 C1150 96 1330 60 1440 24 L1440 57 C1300 80 1120 98 944 100 Z" fill="url(#pg-ribbon-wedge)" />
+        <path d="M0 78 C120 66 240 56 337 57 C480 58 620 80 741 84 C820 87 870 90 910 90 C1150 88 1330 50 1440 3" fill="none" stroke="#fff4d2" stroke-opacity="0.8" stroke-width="1.2" vector-effect="non-scaling-stroke" />
+        <path d="M0 108 C120 96 240 80 337 78 C480 76 620 90 741 93 C860 96 940 108 1011 111 C1180 116 1330 92 1440 63 L1440 120 L0 120 Z" fill="#f6f4ef" />
+        <path d="M0 108 C120 96 240 80 337 78 C480 76 620 90 741 93 C860 96 940 108 1011 111 C1180 116 1330 92 1440 63" fill="none" stroke="#8a6526" stroke-opacity="0.35" stroke-width="1" vector-effect="non-scaling-stroke" />
+      </svg>
+    </div>
 
       <section class="legal-content">
         <div class="container">
@@ -159,9 +234,9 @@
               <strong>These terms apply only to your use of this website.</strong> They are not, and do not replace, the separate account opening agreement, loan agreement, disclosure statement, or other product-specific terms and conditions you sign or receive when you open a deposit account, apply for a loan, or use any RBT Bank product or service. Those documents remain the governing terms for your actual banking relationship with us.
             </p>
 
-            <h2>2. No Online or Mobile Banking</h2>
+            <h2>2. No Account Access Through This Website</h2>
             <p>
-              RBT Bank Inc. does not currently offer online or mobile banking, ATM services, or any facility to move money through this website. Nothing on this Site should be used, or can be used, to access accounts, transfer funds, or authenticate a banking transaction. Account opening, deposits, withdrawals, and loan releases are handled in person at our branches during banking hours.
+              This Site is an informational website, not an online or mobile banking facility. It cannot access an account, display a balance, transfer funds, accept a deposit or withdrawal, or authenticate a banking transaction. A loan application may be started through the external application partner linked from this Site, but account opening, deposits, withdrawals, loan approval, and loan release remain subject to RBT Bank's established processes and applicable product terms.
             </p>
 
             <h2>3. Acceptable Use</h2>
@@ -169,7 +244,7 @@
             <ul>
               <li>Use the Site for any unlawful purpose, or in a way that could damage, disable, or impair it;</li>
               <li>Attempt to gain unauthorized access to any part of the Site or its underlying systems;</li>
-              <li>Submit false, misleading, or fraudulent information through the Contact form or chat assistant; or</li>
+              <li>Use the Site or its chat assistant to distribute false, misleading, fraudulent, or harmful content; or</li>
               <li>Copy, reproduce, or redistribute Site content for commercial purposes without our written permission.</li>
             </ul>
 
@@ -190,7 +265,7 @@
 
             <h2>7. Third-Party Links</h2>
             <p>
-              This Site links to third-party resources, including Google Maps and Facebook. We do not control and are not responsible for the content, availability, or privacy practices of third-party sites.
+              This Site links to third-party resources, including GoodLoan, Google Maps, BSP, and Facebook. A link does not mean that the third party's entire website is operated by RBT Bank. Third-party services may apply their own terms and privacy notices. “Apply Online” links display a notice before opening the GoodLoan platform; verify the destination address before submitting personal information.
             </p>
 
             <h2>8. No Warranty</h2>
@@ -215,148 +290,80 @@
 
             <h2>12. Contact Us</h2>
             <p>
-              For questions about these Terms &amp; Conditions, please visit our <a href="contact.html">Contact page</a> for current phone, email, and branch details.
+              For questions about these Terms &amp; Conditions, please visit our <a href="contact.html">Contact page</a>. For complaints, suspected fraud, or an unresolved concern, use the <a href="contact.html#consumer-assistance">Consumer Assistance information</a>.
             </p>
           </div>
         </div>
       </section>
     </main>
 
-    <!-- ==================== Footer ==================== -->
-    <footer class="site-footer">
-      <div class="container site-footer__top">
-        <div class="site-footer__col">
-          <div class="site-footer__brand">
-            <img
-              src="assets/images/rbt-logo.png"
-              alt="RBT Bank, Inc. — A Rural Bank, est. 1966"
-              class="site-footer__seal"
-            />
-            <div>
-              <h4 class="site-footer__brand-name">RBT BANK INC., A Rural Bank</h4>
-              <p class="site-footer__tagline">We are blessed to bless</p>
-            </div>
-          </div>
-          <p>
-            RBT BANK INC., A Rural Bank is regulated by the Bangko Sentral ng
-            Pilipinas.
-            <a href="https://www.bsp.gov.ph" target="_blank" rel="noopener"
-              >https://www.bsp.gov.ph</a
-            >
-          </p>
-          <span class="site-footer__rule" aria-hidden="true"></span>
-          <p>
-            For concerns, please reach us through any of the channels listed in
-            the <a href="contact.html">RBT BANK</a> page
-          </p>
-          <a href="contact.html" class="btn btn--primary site-footer__contact-btn">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M4 13a8 8 0 0 1 16 0" />
-              <rect x="2" y="13" width="5" height="7" rx="1.5" />
-              <rect x="17" y="13" width="5" height="7" rx="1.5" />
-              <path d="M20 20v1a2 2 0 0 1-2 2h-4" />
-            </svg>
-            Contact Us <span aria-hidden="true">&gt;</span>
+    <!-- ==================== Footer ====================
+       Shared site footer (2026-12-02); styles in site-chrome.css. The BSP regulatory statement,
+       BSP consumer-assistance contacts and the PDIC line are required
+       disclosures: keep them visible at every screen size. -->
+  <footer class="hm-footer">
+    <div class="container hm-footer__top">
+      <div class="hm-footer__brand-col">
+        <a href="index.html" class="hm-footer__brand" aria-label="RBT Bank Inc., A Rural Bank, home">
+          <img loading="lazy" decoding="async" width="756" height="215" src="assets/images/shared/brand/logo-footer-white.webp" srcset="assets/images/sized/shared-brand/logo-footer-white-400-ae268bc6.webp 400w, assets/images/sized/shared-brand/logo-footer-white-640-ae268bc6.webp 640w, assets/images/shared/brand/logo-footer-white.webp 756w" sizes="(max-width: 600px) 70vw, (max-width: 1100px) 35vw, 268px" alt="RBT Bank Inc. — A Rural Bank, est. 1966" />
+        </a>
+        <p>RBT BANK INC., A Rural Bank is regulated by the Bangko Sentral ng Pilipinas (<a href="https://www.bsp.gov.ph" target="_blank" rel="noopener">www.bsp.gov.ph</a>). Deposits are insured by PDIC up to ₱1 Million per depositor.</p>
+        <p class="hm-footer__small">BSP Consumer Assistance: <a href="tel:+63253062584">(02) 5306-2584</a> · <a href="mailto:consumeraffairs@bsp.gov.ph">consumeraffairs@bsp.gov.ph</a> · <a href="https://m.me/BangkoSentralngPilipinas/" target="_blank" rel="noopener">BSP Online Buddy (Messenger)</a></p>
+        <p class="hm-footer__office">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-7.58 7-12A7 7 0 0 0 5 9c0 4.42 7 12 7 12z" /><circle cx="12" cy="9" r="2.5" /></svg>
+          <span><strong>Head Office</strong>Rizal St., Poblacion, Talisayan,<br />Misamis Oriental 9012</span>
+        </p>
+        <a href="contact.html" class="btn btn--gold hm-footer__contact">Contact Us <span aria-hidden="true">›</span></a>
+      </div>
+
+      <nav class="hm-footer__col" aria-label="Quick links">
+        <h2 class="hm-footer__heading">Quick Links</h2>
+        <ul class="hm-footer__links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="products-services.html">Products &amp; Services</a></li>
+          <li><a href="properties.html">Properties</a></li>
+          <li><a href="careers.html">Careers</a></li>
+          <li><a href="events.html">Events</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="hm-footer__col">
+        <h2 class="hm-footer__heading">Follow Us</h2>
+        <div class="hm-footer__social">
+          <a class="hm-footer__fb" href="https://www.facebook.com/Rbtbankinc" target="_blank" rel="noopener" aria-label="RBT Bank on Facebook">
+            <svg width="36" height="36" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff" /><path fill="#0866FF" d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z" /></svg>
           </a>
         </div>
-
-        <div class="site-footer__divider" aria-hidden="true"></div>
-
-        <div class="site-footer__col">
-          <h5>Quick Links</h5>
-          <span class="site-footer__rule" aria-hidden="true"></span>
-          <ul class="site-footer__links">
-            <li>
-              <a href="products-services.html">
-                Products &amp; Services
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
-              </a>
-            </li>
-            <li>
-              <a href="properties.html">
-                Properties
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
-              </a>
-            </li>
-            <li>
-              <a href="index.html#apply-online">
-                Apply for a loan online
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
-              </a>
-            </li>
-            <li>
-              <a href="careers.html">
-                Careers
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
-              </a>
-            </li>
-            <li>
-              <a href="events.html">
-                Events
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
-              </a>
-            </li>
-          </ul>
-        </div>
-
-        <div class="site-footer__divider" aria-hidden="true"></div>
-
-        <div class="site-footer__col">
-          <h5>Follow Us</h5>
-          <span class="site-footer__rule" aria-hidden="true"></span>
-          <div class="site-footer__social">
-            <a href="https://www.facebook.com/Rbtbankinc" target="_blank" rel="noopener" aria-label="Facebook">
-              <img
-                src="assets/icons/favebook.webp"
-                alt=""
-                class="site-footer__social-icon"
-              />
-              RBT BANK INC., A Rural Bank
-            </a>
-          </div>
-
-          <span class="site-footer__col-divider" aria-hidden="true"></span>
-
-          <h5>Regulated &amp; Insured By:</h5>
-          <span class="site-footer__rule" aria-hidden="true"></span>
-          <div class="site-footer__badges">
-            <figure>
-              <img
-                src="assets/images/bsp-logonew.png"
-                alt="Bangko Sentral ng Pilipinas"
-              />
-              <figcaption>Bangko Sentral ng Pilipinas</figcaption>
-            </figure>
-            <figure class="site-footer__badge--dpo">
-              <img
-                src="assets/images/dpo%20logo.png"
-                alt="National Privacy Commission — DPO/DPS Registered"
-              />
-              <figcaption>DPO/DPS Registered</figcaption>
-            </figure>
-            <figure>
-              <img
-                src="assets/images/pdic%20logo.png"
-                alt="PDIC — deposits insured up to ₱1 Million per depositor"
-              />
-              <figcaption>Deposits insured by PDIC</figcaption>
-            </figure>
-            <p class="site-footer__pdic-desc">Deposits are insured by PDIC up to ₱1 Million per depositor.</p>
-          </div>
+        <h2 class="hm-footer__heading">Regulated &amp; Insured By</h2>
+        <div class="hm-footer__badges">
+          <figure>
+            <img loading="lazy" decoding="async" width="512" height="511" src="assets/images/shared/badges/bsp-logonew.webp" srcset="assets/images/sized/shared-badges/bsp-logonew-96-86f9b2a3.webp 96w, assets/images/sized/shared-badges/bsp-logonew-160-86f9b2a3.webp 160w, assets/images/sized/shared-badges/bsp-logonew-256-86f9b2a3.webp 256w" sizes="(max-width: 600px) 15vw, (max-width: 1100px) 8vw, 56px" alt="Bangko Sentral ng Pilipinas" />
+            <figcaption>Bangko Sentral ng Pilipinas</figcaption>
+          </figure>
+          <figure>
+            <img loading="lazy" decoding="async" width="1867" height="1998" src="assets/images/shared/badges/pdic%20logo.webp" srcset="assets/images/sized/shared-badges/pdic-logo-96-ff99f911.webp 96w, assets/images/sized/shared-badges/pdic-logo-160-ff99f911.webp 160w, assets/images/sized/shared-badges/pdic-logo-256-ff99f911.webp 256w" sizes="(max-width: 600px) 14vw, (max-width: 1100px) 7vw, 52px" alt="PDIC — deposits insured up to ₱1 Million per depositor" />
+            <figcaption>Philippine Deposit Insurance Corporation</figcaption>
+          </figure>
+          <figure>
+            <img loading="lazy" decoding="async" width="450" height="839" src="assets/images/shared/badges/dpo-badge.webp" srcset="assets/images/sized/shared-badges/dpo-badge-96-c52aa497.webp 96w, assets/images/sized/shared-badges/dpo-badge-160-c52aa497.webp 160w" sizes="(max-width: 600px) 8vw, (max-width: 1100px) 4vw, 30px" alt="National Privacy Commission — DPO/DPS Registered" />
+            <figcaption>DPO/DPS Registered</figcaption>
+          </figure>
         </div>
       </div>
+    </div>
 
-      <div class="container site-footer__bottom">
-        <p>&copy; 2026 RBT Bank Inc. All rights reserved.</p>
-        <div class="site-footer__legal">
-          <a href="privacy-policy.html">Privacy Policy</a>
-          <span aria-hidden="true">|</span>
-          <a href="terms-conditions.html" aria-current="page">Terms &amp; Conditions</a>
-          <span aria-hidden="true">|</span>
-          <a href="sitemap.html">Sitemap</a>
-        </div>
+    <div class="container hm-footer__bottom">
+      <p>&copy; 2026 RBT Bank, Inc. All Rights Reserved.</p>
+      <div class="hm-footer__legal">
+        <a href="contact.html#consumer-assistance">Customer Assistance</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms-conditions.html">Terms &amp; Conditions</a>
+        <a href="sitemap.html">Sitemap</a>
       </div>
-    </footer>
+    </div>
+  </footer>
 
     <button
       type="button"
@@ -430,10 +437,11 @@
       </div>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
-
-    <script src="assets/js/main.js"></script>
-    <script src="assets/js/chatbot.js"></script>
-    <script src="assets/js/animations.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js" defer></script>
+    <script src="assets/js/main.js?v=20261228-blu" defer></script>
+    <script src="assets/js/chatbot.js?v=20261228-surigao" defer></script>
+    <script src="assets/js/animations.js?v=20261209-steady" defer></script>
   </body>
 </html>

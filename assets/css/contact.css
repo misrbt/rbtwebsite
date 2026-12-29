@@ -1,29 +1,13 @@
 /* ==========================================================================
    RBT Bank — Contact page sections
-   Requires style.css to be loaded first (design tokens). Unlike the other
-   marketing pages, this one deliberately has no hero photo/carousel (a
-   plain title band instead) — it's a utility page (info + form +
-   directory), not a banner moment — so hero-carousel.css/Swiper aren't
-   loaded here at all.
+   Requires style.css to be loaded first (design tokens). The hero's styles
+   are the last block of this file.
    ========================================================================== */
 
 /* ==========================================================================
-   Contact Title — plain heading band, no hero image
-   ========================================================================== */
-
-.contact-title {
-  background: var(--color-section-tint);
-  padding-block: var(--space-16);
-}
-
-.contact-title__heading {
-  font-size: var(--font-size-4xl);
-  color: var(--color-navy);
-  text-align: center;
-}
-
-/* ==========================================================================
-   Get in Touch — contact info + form, two columns
+   Get in Touch — contact info (the contact form that used to sit beside
+   this was removed; the channel cards now get the full width instead of
+   sharing it with an empty second column).
    ========================================================================== */
 
 .contact-info {
@@ -31,15 +15,13 @@
 }
 
 .contact-info__layout {
-  display: grid;
-  grid-template-columns: 0.9fr 1.1fr;
-  gap: var(--space-16);
-  align-items: start;
+  max-width: 52rem;
+  margin-inline: auto;
 }
 
 .contact-channels {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: var(--space-6);
 }
 
@@ -88,200 +70,411 @@
   color: var(--color-blue);
 }
 
-/* ---- Form ---- */
+/* ==========================================================================
+   Consumer assistance
+   ========================================================================== */
 
-.contact-form {
-  padding: var(--space-8);
-  background: var(--color-section-tint);
-  border-radius: var(--radius-lg);
+.contact-assistance {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 8% 8%, rgba(226, 204, 155, 0.3), transparent 26rem),
+    radial-gradient(circle at 92% 94%, rgba(85, 113, 139, 0.1), transparent 28rem),
+    linear-gradient(180deg, #fdfcfa 0%, var(--color-section-tint) 100%);
 }
 
-.contact-form__grid {
+.contact-assistance .container {
+  position: relative;
+  z-index: 1;
+}
+
+.contact-assistance .section-heading {
+  max-width: 48rem;
+  margin-inline: auto;
+}
+
+.contact-assistance__grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-6);
+  margin-top: var(--space-10);
+}
+
+.contact-assistance__card {
+  --card-accent: var(--color-blue);
+  --card-icon-bg: rgba(85, 113, 139, 0.1);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 25rem;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  overflow: hidden;
+  border: 1px solid rgba(85, 113, 139, 0.14);
+  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 12px 34px rgba(16, 44, 75, 0.07);
+  transition: transform var(--duration-base) var(--ease-out), box-shadow var(--duration-base) var(--ease-out), border-color var(--duration-base) var(--ease-out);
+}
+
+.contact-assistance__card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 4px;
+  background: var(--card-accent);
+}
+
+.contact-assistance__card::after {
+  content: "";
+  position: absolute;
+  top: -5rem;
+  right: -5rem;
+  width: 11rem;
+  height: 11rem;
+  border-radius: 50%;
+  background: var(--card-icon-bg);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.contact-assistance__card--warning {
+  --card-accent: var(--color-gold);
+  --card-icon-bg: rgba(197, 161, 91, 0.13);
+}
+
+.contact-assistance__card--prepare {
+  --card-accent: var(--color-navy);
+  --card-icon-bg: rgba(16, 44, 75, 0.08);
+}
+
+.contact-assistance__card--escalate {
+  --card-accent: linear-gradient(90deg, var(--color-blue), var(--color-gold));
+  --card-icon-bg: rgba(226, 204, 155, 0.22);
+}
+
+.contact-assistance__card-top {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
   margin-bottom: var(--space-6);
 }
 
-.contact-form__field {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-}
-
-.contact-form__field--full {
-  grid-column: 1 / -1;
-}
-
-.contact-form__field label {
-  font-family: var(--font-heading);
-  font-weight: 700;
-  font-size: var(--font-size-sm);
-  color: var(--color-navy);
-}
-
-.contact-form__field input,
-.contact-form__field textarea {
-  width: 100%;
-  padding: var(--space-3) var(--space-4);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm);
-  background: var(--color-white);
-  font-family: var(--font-body);
-  font-size: var(--font-size-sm);
-  color: var(--color-text);
-  transition: border-color var(--duration-fast) var(--ease-out);
-}
-
-.contact-form__field input {
-  min-height: 48px;
-}
-
-.contact-form__field textarea {
-  min-height: 128px;
-  resize: vertical;
-}
-
-.contact-form__field input::placeholder,
-.contact-form__field textarea::placeholder {
-  color: var(--color-text-muted);
-}
-
-.contact-form__field input:focus-visible,
-.contact-form__field textarea:focus-visible {
-  outline: none;
-  border-color: var(--color-blue);
-}
-
-.contact-form__field.is-invalid input,
-.contact-form__field.is-invalid textarea {
-  border-color: var(--color-danger);
-}
-
-.contact-form__error {
-  display: none;
-  font-size: var(--font-size-xs);
-  color: var(--color-danger);
-}
-
-.contact-form__field.is-invalid .contact-form__error {
-  display: block;
-}
-
-.contact-form__success {
-  display: none;
-  align-items: center;
-  gap: var(--space-2);
-  margin-top: var(--space-4);
-  padding: var(--space-4) var(--space-5);
-  border-radius: var(--radius-sm);
-  background: rgba(21, 122, 74, 0.1);
-  color: var(--color-success);
-  font-size: var(--font-size-sm);
-  font-weight: 600;
-}
-
-.contact-form__success.is-visible {
-  display: flex;
-}
-
-/* ==========================================================================
-   Branch Directory — name + shared head-office line + "View Map"
-   ========================================================================== */
-
-.contact-branches {
-  background: var(--color-section-tint);
-}
-
-.contact-branches__grid {
+.contact-assistance__icon {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: var(--space-6);
-}
-
-.branch-tile {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
-  padding: var(--space-6);
-  background: var(--color-white);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-sm);
-  transition: box-shadow var(--duration-base) var(--ease-out);
-}
-
-.branch-tile[data-hover-lift]:hover {
-  box-shadow: var(--shadow-lg);
-}
-
-.branch-tile__head {
-  display: flex;
-  align-items: center;
-  gap: var(--space-4);
-}
-
-.branch-tile__icon {
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 48px;
-  height: 48px;
-  padding: 3px;
-  border-radius: var(--radius-full);
-  background: var(--color-section-tint);
-}
-
-.branch-tile__icon img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
-.branch-tile__name {
-  font-weight: 700;
-  color: var(--color-navy);
-}
-
-/* padding-left + a floated icon (rather than plain inline) gives wrapped
-   second lines of a multi-line address a proper hanging indent under the
-   text, instead of sliding back under the icon — the classic "icon +
-   paragraph" alignment tell. */
-.branch-tile__address {
-  padding-left: 20px;
-  font-size: var(--font-size-xs);
-  color: var(--color-text-muted);
-  line-height: var(--line-height-base);
-}
-
-.branch-tile__contact {
-  padding-left: 20px;
-  font-size: var(--font-size-xs);
-  color: var(--color-text-muted);
-}
-
-.branch-tile__contact a {
-  color: var(--color-text);
-  font-weight: 600;
-}
-
-.branch-tile__line-icon {
-  float: left;
-  margin-left: -20px;
-  margin-top: 3px;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 1rem;
+  background: var(--card-icon-bg);
   color: var(--color-blue);
 }
 
-/* Full-width, compact size — the default .btn is sized for standalone CTAs
-   (48px min-height, generous inline padding), which reads oversized as a
-   secondary action tucked at the bottom of a narrow card. */
-.branch-tile__map-btn {
-  width: 100%;
-  min-height: 40px;
-  padding-inline: var(--space-5);
-  font-size: var(--font-size-sm);
+.contact-assistance__card--prepare .contact-assistance__icon {
+  color: var(--color-navy);
+}
+
+.contact-assistance__icon svg {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+.contact-assistance__step {
+  color: rgba(16, 44, 75, 0.18);
+  font-family: var(--font-heading);
+  font-size: var(--font-size-2xl);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.contact-assistance__kicker {
+  margin-bottom: var(--space-2);
+  color: var(--color-gold-600) !important;  /* homepage eyebrow colour (2026-12-09) */
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+.contact-assistance__card h3 {
+  max-width: 25rem;
+  margin-bottom: var(--space-4);
+  color: var(--color-navy);
+  font-size: clamp(1.3rem, 2vw, 1.6rem);
+  line-height: 1.25;
+}
+
+.contact-assistance__description {
+  margin-bottom: var(--space-6);
+  line-height: 1.75;
+}
+
+.contact-assistance__card p {
+  color: var(--color-text-muted);
+}
+
+.contact-assistance__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
   margin-top: auto;
+}
+
+.contact-assistance__action,
+.contact-assistance__bsp-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 2.75rem;
+  padding: 0.7rem 1rem;
+  border: 1px solid var(--color-blue);
+  border-radius: var(--radius-full);
+  background: var(--color-blue);
+  color: var(--color-white);
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+.contact-assistance__action svg,
+.contact-assistance__bsp-link svg {
+  flex: 0 0 auto;
+  width: 1rem;
+  height: 1rem;
+}
+
+.contact-assistance__action--secondary {
+  background: var(--color-white);
+  color: var(--color-blue);
+}
+
+.contact-assistance__action:hover,
+.contact-assistance__action:focus-visible,
+.contact-assistance__bsp-link:hover,
+.contact-assistance__bsp-link:focus-visible {
+  border-color: var(--color-navy);
+  background: var(--color-navy);
+  color: var(--color-white);
+}
+
+.contact-assistance__hours {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-5);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
+  font-size: var(--font-size-sm);
+}
+
+.contact-assistance__hours svg {
+  flex: 0 0 auto;
+  width: 1rem;
+  height: 1rem;
+  color: var(--color-blue);
+}
+
+.contact-assistance__safety {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: auto;
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--color-border);
+}
+
+.contact-assistance__safety strong {
+  width: 100%;
+  margin-bottom: var(--space-1);
+  color: var(--color-navy);
+  font-size: var(--font-size-sm);
+}
+
+.contact-assistance__safety span {
+  padding: 0.4rem 0.7rem;
+  border-radius: var(--radius-full);
+  background: rgba(197, 161, 91, 0.1);
+  color: var(--color-navy);  /* homepage palette (2026-12-09) */
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.contact-assistance__checklist {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0 0 var(--space-5);
+  padding: 0;
+  list-style: none;
+}
+
+.contact-assistance__checklist li {
+  position: relative;
+  padding-left: 1.75rem;
+  color: var(--color-text-muted);
+  line-height: 1.55;
+}
+
+.contact-assistance__checklist li::before {
+  content: "✓";
+  position: absolute;
+  top: 0.05rem;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 1.15rem;
+  height: 1.15rem;
+  border-radius: 50%;
+  background: rgba(85, 113, 139, 0.1);
+  color: var(--color-blue);
+  font-size: 0.72rem;
+  font-weight: 900;
+}
+
+.contact-assistance__privacy {
+  margin-top: auto;
+  padding: var(--space-4);
+  border-left: 3px solid var(--color-navy);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: rgba(16, 44, 75, 0.045);
+  font-size: var(--font-size-sm);
+  line-height: 1.55;
+}
+
+.contact-assistance__bsp-link {
+  align-self: flex-start;
+  margin-top: auto;
+}
+
+/* BSP escalation channels (step 04): label + value rows. */
+.contact-assistance__bsp-channels {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-6);
+  padding: 0;
+  list-style: none;
+  font-size: var(--font-size-sm);
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+
+.contact-assistance__bsp-channels li {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  gap: var(--space-3);
+}
+
+.contact-assistance__bsp-channels span {
+  color: var(--color-navy);
+  font-weight: 700;
+}
+
+.contact-assistance__bsp-channels a {
+  color: var(--color-blue);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.contact-assistance__notice p a {
+  color: var(--color-blue);
+  font-weight: 600;
+}
+
+.contact-assistance__notice--verify {
+  margin-top: var(--space-4);
+}
+
+.contact-assistance__notice {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  max-width: 62rem;
+  margin: var(--space-8) auto 0;
+  padding: var(--space-5) var(--space-6);
+  border: 1px solid rgba(85, 113, 139, 0.16);
+  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.8);
+  box-shadow: var(--shadow-sm);
+  color: var(--color-navy);
+  text-align: left;
+}
+
+.contact-assistance__notice-icon {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: var(--radius-full);
+  background: rgba(85, 113, 139, 0.1);
+  color: var(--color-blue);
+}
+
+.contact-assistance__notice-icon svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.contact-assistance__notice strong {
+  display: block;
+  margin-bottom: var(--space-1);
+  font-family: var(--font-heading);
+  font-size: var(--font-size-base);
+}
+
+.contact-assistance__notice p {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  line-height: 1.55;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .contact-assistance__card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(85, 113, 139, 0.25);
+    box-shadow: 0 20px 45px rgba(16, 44, 75, 0.11);
+  }
+}
+
+@media (max-width: 760px) {
+  .contact-assistance__grid {
+    grid-template-columns: 1fr;
+    margin-top: var(--space-8);
+  }
+
+  .contact-assistance__card {
+    min-height: 0;
+  }
+
+  .contact-assistance__notice {
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 480px) {
+  .contact-assistance__actions {
+    flex-direction: column;
+  }
+
+  .contact-assistance__action,
+  .contact-assistance__bsp-link {
+    width: 100%;
+  }
+
+  .contact-assistance__notice {
+    flex-direction: column;
+    padding: var(--space-5);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-assistance__card {
+    transition: none;
+  }
 }
 
 /* ==========================================================================
@@ -393,6 +586,41 @@
 /* Chevron affordance only shown where the panel is actually reachable
    (no real hover input) so desktop mice aren't shown a control that does
    nothing there. */
+/* "All Branches" opens and closes the branch list (initRegionMap in
+   main.js sets data-expanded on the list); its chevron flips when open. */
+.contact-map__list[data-expanded="false"] [data-region-map-entry] {
+  display: none;
+}
+
+/* Beside the map on desktop the list box shrinks to "All Branches" while
+   closed, and when open fills the map's height and scrolls inside it. */
+.contact-map__list[data-expanded] {
+  align-self: start;
+  max-height: 100%;
+}
+
+.contact-map__list[data-expanded] [data-region-map-mode="all"] {
+  position: relative;
+  padding-right: var(--space-8);
+}
+
+.contact-map__list[data-expanded] [data-region-map-mode="all"]::after {
+  content: "";
+  position: absolute;
+  right: var(--space-4);
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid var(--color-navy);
+  border-bottom: 2px solid var(--color-navy);
+  transform: translateY(-70%) rotate(45deg);
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.contact-map__list[data-expanded="true"] [data-region-map-mode="all"]::after {
+  transform: translateY(-30%) rotate(-135deg);
+}
+
 @media (hover: none) {
   .contact-map__list-entry .contact-map__list-item {
     position: relative;
@@ -542,7 +770,7 @@
 .map-modal__backdrop {
   position: absolute;
   inset: 0;
-  background: rgba(3, 4, 94, 0.6);
+  background: rgba(16, 44, 75, 0.6);
   backdrop-filter: blur(2px);
 }
 
@@ -606,4 +834,692 @@
   min-height: 40px;
   padding-inline: var(--space-6);
   font-size: var(--font-size-sm);
+}
+
+/* ==========================================================================
+   Contact in the About / Products / Properties / Careers / Events look
+   (2026-12-10, user request). Flat backgrounds (the user finds background
+   gradients distracting); gold gradients only on borders and headings.
+   No drop shadows. Wording, links and the map are unchanged.
+   - Bands: Get in Touch ivory, Concerns flat pale Champagne, Our Branches
+     flat Steel Blue, map ivory (never navy above the footer).
+   - Headings: deep gold gradient text, gold rule.
+   - Cards (channels, the four concern steps, branch tiles): Deep Navy in a
+     2px gold-gradient border, gold names/labels/icons, white text.
+   - The two notices and the map's branch list: light Steel Blue in a
+     gold-gradient border with navy text.
+   ========================================================================== */
+body.site-chrome .contact-info,
+body.site-chrome .contact-map {
+  background: var(--color-light-gray);
+}
+
+body.site-chrome .contact-assistance {
+  background: #f6ecd6;
+}
+
+/* ---- Headings ---- */
+body.site-chrome :is(.contact-info, .contact-assistance, .contact-map) .section-heading h2 {
+  width: fit-content;
+  margin-inline: auto;
+  color: var(--color-gold-600);
+}
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  body.site-chrome :is(.contact-info, .contact-assistance, .contact-map) .section-heading h2 {
+    background: var(--gold-grad-deep);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+body.site-chrome :is(.contact-info, .contact-assistance, .contact-map) .section-heading__rule {
+  background: var(--gold-grad);
+}
+
+/* ---- Shared navy card ---- */
+body.site-chrome :is(.contact-channel, .contact-assistance__card),
+body.site-chrome .contact-assistance__card:hover {
+  border: 2px solid transparent;
+  background:
+    linear-gradient(var(--color-navy), var(--color-navy)) padding-box,
+    var(--gold-grad) border-box;
+  box-shadow: none;
+}
+
+/* ---- Get in Touch channels ---- */
+body.site-chrome .contact-channel__icon {
+  background: rgba(197, 161, 91, 0.14);
+  box-shadow: inset 0 0 0 1px rgba(197, 161, 91, 0.5);
+  color: var(--color-gold);
+}
+
+body.site-chrome .contact-channel__label {
+  color: var(--color-gold);
+}
+
+body.site-chrome .contact-channel__value {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+body.site-chrome .contact-channel__value a {
+  color: var(--color-white);
+}
+
+body.site-chrome .contact-channel__value a:hover {
+  color: var(--color-gold);
+}
+
+/* ---- Concerns: the four step cards ---- */
+body.site-chrome .contact-assistance__card::before,
+body.site-chrome .contact-assistance__card::after {
+  content: none;
+}
+
+body.site-chrome .contact-assistance__icon,
+body.site-chrome .contact-assistance__card--prepare .contact-assistance__icon {
+  background: rgba(197, 161, 91, 0.14);
+  box-shadow: inset 0 0 0 1px rgba(197, 161, 91, 0.5);
+  color: var(--color-gold);
+}
+
+body.site-chrome .contact-assistance__step {
+  color: rgba(197, 161, 91, 0.45);
+}
+
+body.site-chrome .contact-assistance__kicker {
+  color: var(--color-gold) !important;
+}
+
+body.site-chrome .contact-assistance__card h3 {
+  width: fit-content;
+  color: var(--color-gold);
+}
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  body.site-chrome .contact-assistance__card h3 {
+    background: var(--gold-grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+body.site-chrome .contact-assistance__card p,
+body.site-chrome .contact-assistance__checklist li,
+body.site-chrome .contact-assistance__bsp-channels {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+body.site-chrome .contact-assistance__hours,
+body.site-chrome .contact-assistance__safety {
+  border-top-color: rgba(197, 161, 91, 0.35);
+}
+
+body.site-chrome .contact-assistance__hours svg {
+  color: var(--color-gold);
+}
+
+body.site-chrome .contact-assistance__safety strong,
+body.site-chrome .contact-assistance__bsp-channels span {
+  color: var(--color-gold);
+}
+
+body.site-chrome .contact-assistance__safety span {
+  border: 1px solid rgba(197, 161, 91, 0.5);
+  background: rgba(197, 161, 91, 0.12);
+  color: var(--color-white);
+}
+
+body.site-chrome .contact-assistance__checklist li::before {
+  background: var(--color-gold);
+  color: var(--color-navy);
+}
+
+body.site-chrome .contact-assistance__privacy {
+  border-left-color: var(--color-gold);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+body.site-chrome .contact-assistance__bsp-channels a {
+  color: var(--color-gold);
+}
+
+body.site-chrome .contact-assistance__bsp-channels a:hover {
+  color: #efc771;
+}
+
+/* ---- Concerns: the two notices ---- */
+body.site-chrome .contact-assistance__notice {
+  border: 2px solid transparent;
+  background:
+    linear-gradient(#e7ecf0, #e7ecf0) padding-box,
+    var(--gold-grad) border-box;
+  box-shadow: none;
+}
+
+body.site-chrome .contact-assistance__notice-icon {
+  background: var(--color-navy);
+  color: var(--color-gold);
+}
+
+body.site-chrome .contact-assistance__notice p {
+  color: var(--color-text-muted);
+}
+
+body.site-chrome .contact-assistance__notice p a {
+  color: var(--color-gold-600);
+}
+
+/* ---- Map: branch list panel ---- */
+body.site-chrome .contact-map__list {
+  border: 2px solid transparent;
+  background:
+    linear-gradient(#e7ecf0, #e7ecf0) padding-box,
+    var(--gold-grad) border-box;
+  box-shadow: none;
+}
+
+body.site-chrome .contact-map__list-item {
+  color: var(--color-navy);
+}
+
+body.site-chrome .contact-map__list-panel-row a,
+body.site-chrome .contact-map__list-panel-icon {
+  color: var(--color-gold-600);
+}
+
+body.site-chrome .contact-map__embed {
+  border: 2px solid transparent;
+  background:
+    linear-gradient(#e7ecf0, #e7ecf0) padding-box,
+    var(--gold-grad) border-box;
+  box-shadow: none;
+}
+
+/* ==========================================================================
+   Contact hero: photo with live text (2026-12-23, user request), laid out
+   like the bank's mockup (assets/images/contacts/careers.png). The photo is
+   untouched and whole at every width, with the usual page ribbon over its
+   foot. The caption is scaled in vw so phones keep the desktop design, as on
+   About, Products, Careers and Events. The title is in Cormorant Garamond,
+   the mockup's lettering.
+   ========================================================================== */
+body.site-chrome .contact-hero {
+  position: relative;
+  padding: 0;
+  overflow: hidden;
+  background: var(--color-navy);
+}
+
+.contact-hero__photo {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.contact-hero__content {
+  position: absolute;
+  z-index: 1;
+  top: 8.6vw;
+  left: 4.15vw;
+  color: var(--color-white);
+}
+
+body.site-chrome .contact-hero__title {
+  margin: 0;
+  padding-left: 0.8vw;
+  color: #f8efe6;
+  font-family: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+  font-size: 6.61vw;
+  font-weight: 600;
+  letter-spacing: -0.032em;
+  line-height: 6.13vw;
+  white-space: nowrap;
+}
+
+.contact-hero__title-gold {
+  display: block;
+  color: #f2c764;
+  font-style: italic;
+}
+
+.contact-hero__body {
+  margin: 2.2vw 0 0;
+  color: var(--color-white);
+  font-family: "Public Sans", var(--font-body);
+  font-size: 1.35vw;
+  line-height: 1.3;
+}
+
+/* tablets: the sentence a little larger so it stays readable */
+@media (max-width: 1180px) {
+  .contact-hero__body {
+    font-size: 1.6vw;
+  }
+}
+
+/* phones: same design, the sentence larger and on two lines so it stays clear
+   of the people in the photo */
+@media (max-width: 767px) {
+  .contact-hero__content {
+    top: 5vw;
+  }
+
+  body.site-chrome .contact-hero__title {
+    font-size: 7.4vw;
+    line-height: 6.84vw;
+  }
+
+  .contact-hero__body {
+    max-width: 47vw;
+    margin-top: 2.6vw;
+    font-size: 2.4vw;
+  }
+}
+
+/* ==========================================================================
+   All-Branches Map: centred, list on its left (2026-12-23, user request).
+   On desktop the map is full width and centred under the heading, and the
+   branch list is a panel over its left side, clear of the pins (they sit in
+   the middle). Opened, the list scrolls inside the panel, which stops above
+   Google's zoom buttons. A single branch's map starts beside the panel, so
+   Google's address card is never covered.
+   ========================================================================== */
+@media (min-width: 901px) {
+  .contact-map__layout {
+    position: relative;
+    display: block;
+    height: 32rem;
+  }
+
+  .contact-map__list,
+  .contact-map__list[data-expanded] {
+    position: absolute;
+    z-index: 2;
+    top: var(--space-4);
+    left: var(--space-4);
+    width: 12.5rem;
+    max-height: calc(100% - 8.5rem);
+    gap: var(--space-1);
+    padding: var(--space-2);
+    border-radius: var(--radius-md);
+  }
+
+  /* compact panel (user request) */
+  .contact-map__list-hint {
+    padding: var(--space-1) var(--space-1) var(--space-2);
+    font-size: var(--font-size-2xs);
+    line-height: 1.4;
+  }
+
+  .contact-map__list .contact-map__list-item {
+    gap: var(--space-2);
+    width: 100%;
+    padding: var(--space-2);
+    font-size: var(--font-size-xs);
+  }
+
+  .contact-map__list .contact-map__list-icon {
+    width: 20px;
+    height: 20px;
+  }
+
+  .contact-map__embed iframe:not(.is-mymaps) {
+    width: calc(100% - 12.5rem - 2 * var(--space-4));
+    margin-left: calc(12.5rem + 2 * var(--space-4));
+  }
+}
+
+/* ==========================================================================
+   Branch directory (2026-12-23, user request), laid out like the bank's
+   design: navy-blue title band with gold and blue wave lines, search field,
+   type tabs and white cards with a gold bar, two per row. The gradients and
+   soft shadows here come from that design (an exception to the flat,
+   shadow-free rule, limited to this section).
+   ========================================================================== */
+body.site-chrome .contact-branches {
+  padding-top: 0;
+  background:
+    radial-gradient(circle at 2% 118%, rgba(208, 224, 245, 0.6) 0 34rem, transparent calc(34rem + 1px)),
+    radial-gradient(circle at 112% 62%, rgba(214, 228, 247, 0.55) 0 30rem, transparent calc(30rem + 1px)),
+    #eef3fb;
+}
+
+.branch-dir__band {
+  padding-block: var(--space-8) var(--space-6);
+  background:
+    url("../images/shared/backgrounds/branch-waves.svg?v=2") right center / auto 100% no-repeat,
+    linear-gradient(100deg, #001a40 0%, #00245a 45%, #06408a 78%, #002a63 100%);
+  text-align: center;
+}
+
+.branch-dir__title {
+  color: var(--color-white);
+  font-size: var(--font-size-3xl);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.branch-dir__lead {
+  margin-top: var(--space-1);
+  color: #a9d2fb;
+  font-size: var(--font-size-lg);
+  font-weight: 500;
+}
+
+.branch-dir__rule {
+  display: block;
+  width: 68px;
+  height: 2px;
+  margin: var(--space-4) auto 0;
+  background: #d9a94e;
+}
+
+.branch-dir [hidden] {
+  display: none !important;
+}
+
+.branch-dir {
+  max-width: 1232px;
+  padding-top: var(--space-6);
+}
+
+.branch-dir__search {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 52px;
+  padding-inline: var(--space-6) var(--space-3);
+  border: 1px solid #dbe6f5;
+  border-radius: var(--radius-lg);
+  background: var(--color-white);
+  box-shadow: 0 6px 18px rgba(16, 44, 75, 0.1);
+  color: var(--color-navy);
+}
+
+.branch-dir__search:focus-within {
+  border-color: #1f5fae;
+  box-shadow: 0 0 0 2px #1f5fae;
+}
+
+.branch-dir__search-icon {
+  flex-shrink: 0;
+}
+
+.branch-dir__input {
+  flex: 1;
+  min-width: 0;
+  height: 50px;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--color-navy);
+  font: 400 var(--font-size-base) var(--font-body);
+}
+
+.branch-dir__input::placeholder {
+  color: #44597a;
+  opacity: 1;
+}
+
+.branch-dir__filter {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: var(--color-navy);
+  cursor: pointer;
+}
+
+.branch-dir__filter:hover,
+.branch-dir__filter[aria-expanded="true"] {
+  background: #e3eefc;
+}
+
+.branch-dir__filter.is-filtering {
+  background: #001f4d;
+  color: var(--color-white);
+}
+
+.branch-dir__areas,
+.branch-dir__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+
+.branch-dir__chip,
+.branch-dir__tab {
+  min-height: 44px;
+  padding-inline: var(--space-6);
+  border: 1px solid transparent;
+  border-radius: var(--radius-full);
+  background: none;
+  color: var(--color-navy);
+  font: 500 var(--font-size-base) var(--font-body);
+  cursor: pointer;
+}
+
+.branch-dir__chip {
+  min-height: 40px;
+  padding-inline: var(--space-4);
+  border-color: #c5d7ef;
+  background: var(--color-white);
+  font-size: var(--font-size-sm);
+}
+
+.branch-dir__chip:hover,
+.branch-dir__tab:hover {
+  background: #dbe8fa;
+}
+
+.branch-dir__chip[aria-pressed="true"],
+.branch-dir__tab[aria-pressed="true"] {
+  background: #001f4d;
+  color: var(--color-white);
+  font-weight: 600;
+}
+
+.branch-dir__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5);
+  margin: var(--space-5) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.branch-dir__card {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: 1fr auto;
+  column-gap: var(--space-5);
+  padding: var(--space-4) var(--space-6) var(--space-2) 38px;
+  border: 1px solid #cfdff3;
+  border-radius: 16px;
+  background: var(--color-white);
+  box-shadow: 0 4px 14px rgba(16, 44, 75, 0.08);
+}
+
+/* gold bar beside the branch details */
+.branch-dir__card::before {
+  content: "";
+  position: absolute;
+  top: var(--space-4);
+  bottom: 60px;
+  left: 12px;
+  width: 7px;
+  border-radius: 4px;
+  background: linear-gradient(#c5a15b, #b88a3e);
+}
+
+.branch-dir__icon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 46px;
+  border-radius: 10px;
+  background: #001f4d;
+  color: #f0c46a;
+}
+
+.branch-dir__name {
+  color: #001f4d;
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.branch-dir__line {
+  display: flex;
+  gap: var(--space-2);
+  margin-top: var(--space-1);
+  color: #3c5273;
+  font-size: var(--font-size-sm);
+  line-height: 1.5;
+}
+
+.branch-dir__line-icon {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.branch-dir__line a {
+  color: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.branch-dir__line a:hover {
+  color: #1f5fae;
+  text-decoration: underline;
+}
+
+.branch-dir__go {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 48px;
+  margin-top: var(--space-3);
+  padding: 0;
+  border: 0;
+  border-top: 1px solid #bfd3ec;
+  background: none;
+  font-family: var(--font-body);
+  font-size: var(--font-size-base);
+  text-align: left;
+  cursor: pointer;
+  color: #001f4d;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.branch-dir__arrow {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 32px;
+  border-radius: var(--radius-full);
+  background: #d3e7fd;
+  color: #0a3f86;
+  transition: background-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
+}
+
+.branch-dir__go:hover .branch-dir__arrow {
+  background: #001f4d;
+  color: var(--color-white);
+}
+
+.branch-dir :is(button, a):focus-visible {
+  outline: 2px solid #1f5fae;
+  outline-offset: 2px;
+}
+
+.branch-dir__empty {
+  margin-top: var(--space-6);
+  padding: var(--space-8) var(--space-5);
+  border: 1px solid #cfdff3;
+  border-radius: 16px;
+  background: var(--color-white);
+  color: #3c5273;
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .branch-dir__band {
+    background:
+      url("../images/shared/backgrounds/branch-waves.svg?v=2") right -8rem center / auto 100% no-repeat,
+      linear-gradient(100deg, #001a40 0%, #00245a 45%, #06408a 100%);
+  }
+
+  .branch-dir__title {
+    font-size: var(--font-size-2xl);
+  }
+
+  .branch-dir__lead {
+    font-size: var(--font-size-base);
+  }
+}
+
+@media (max-width: 767px) {
+  .branch-dir__band {
+    background-position: right -17rem center, 0 0;
+  }
+
+  .branch-dir__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+
+  .branch-dir__search {
+    padding-inline: var(--space-4) var(--space-1);
+  }
+
+  .branch-dir__tabs {
+    gap: var(--space-1);
+  }
+
+  .branch-dir__tab {
+    padding-inline: 0.625rem;
+    font-size: var(--font-size-sm);
+    white-space: nowrap;
+  }
+
+  .branch-dir__card {
+    column-gap: var(--space-3);
+    padding-right: var(--space-4);
+    padding-left: 30px;
+  }
+
+  .branch-dir__card::before {
+    left: 10px;
+    width: 6px;
+  }
+
+  .branch-dir__icon {
+    width: 44px;
+    height: 40px;
+  }
+
+  .branch-dir__name {
+    font-size: var(--font-size-lg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .branch-dir__arrow {
+    transition: none;
+  }
 }

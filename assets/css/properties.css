@@ -5,8 +5,8 @@
 
 /* ---- Hero ----
    Not the shared .home-hero carousel (see hero-carousel.css) — this page
-   uses a single pre-composited banner (assets/images/properties/hero.jpg)
-   that already bakes in the pale-tint-to-photo blend and headline, so it
+   uses a single pre-composited banner (the homepage's "Your land" slide,
+   assets/images/home/hero/, since 2026-12-23) with its headline baked in, so it
    just runs edge to edge like the branches.html single-slide banner does. */
 .properties-hero {
   background: var(--color-light-gray);
@@ -24,7 +24,9 @@
 /* ---- Search / Advanced Search ---- */
 
 .properties-listings {
-  background: var(--color-white);
+  background:
+    radial-gradient(circle at 8% 26%, rgba(176, 138, 63, 0.055), transparent 24rem),
+    linear-gradient(180deg, #ffffff 0%, #fbfaf8 34%, #fbfaf8 100%);
   padding-block: var(--space-12) var(--space-16);
 }
 
@@ -171,40 +173,92 @@
 
 .properties-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: var(--space-6);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1.25rem, 2.5vw, 2rem);
   margin-bottom: var(--space-12);
 }
 
 .property-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   background: var(--color-white);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
+  border: 1px solid #000000;
+  border-radius: 20px;
   overflow: hidden;
-  box-shadow: var(--shadow-sm);
-  transition: box-shadow var(--duration-base) var(--ease-out);
+  box-shadow:
+    0 1px 2px rgba(10, 28, 47, 0.03),
+    0 10px 28px rgba(10, 28, 47, 0.075);
 }
 
 .property-card[hidden] {
   display: none;
 }
 
-.property-card[data-hover-lift]:hover {
-  box-shadow: var(--shadow-lg);
-}
-
+/* A <button> (not a plain div) since it's the trigger for the full-size
+   photo gallery modal — see initPropertyGallery() in main.js. */
 .property-card__image {
-  aspect-ratio: 4 / 3;
-  background: var(--color-section-tint);
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid #e3e9f1;
+  background: #f5f1e9;
+  cursor: pointer;
   overflow: hidden;
 }
 
 .property-card__image img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+.property-card__image:focus-visible {
+  outline: 3px solid var(--color-blue);
+  outline-offset: -3px;
+}
+
+/* One-photo listings stay visible on the card but do not pretend to be a
+   gallery. Multi-photo cards retain the pointer and full viewer behavior. */
+.property-card__image--single,
+.property-card__image--single:disabled {
+  cursor: default;
+}
+
+/* Only rendered by JS when a listing has more than one photo, so a
+   single-photo card shows no badge at all. */
+.property-card__photo-count {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  background: rgba(7, 19, 32, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 5px 16px rgba(0, 0, 0, 0.2);
+  color: var(--color-white);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.025em;
+}
+
+.property-card__photo-count::before {
+  content: "";
+  width: 13px;
+  height: 13px;
+  margin-right: 5px;
+  background: currentColor;
+  clip-path: polygon(8% 20%, 36% 20%, 43% 8%, 67% 8%, 74% 20%, 92% 20%, 100% 30%, 100% 87%, 92% 96%, 8% 96%, 0 87%, 0 30%);
+  opacity: 0.9;
 }
 
 /* Listings added without a source photo yet — a plain tinted placeholder
@@ -227,7 +281,7 @@
   display: flex;
   flex-direction: column;
   flex: 1;
-  padding: var(--space-6);
+  padding: clamp(1.15rem, 2vw, 1.5rem);
 }
 
 /* Hanging indent (not flex+gap) — with the pin icon as an inline element
@@ -241,61 +295,201 @@
   width: 100%;
   border: 0;
   background: transparent;
-  padding-left: 18px;
-  text-indent: -18px;
+  min-height: 2.8em;
+  padding: 0 0 0 22px;
+  text-indent: -22px;
   text-align: left;
-  line-height: 1.4;
-  font-size: var(--font-size-2xs);
-  color: var(--color-text-muted);
-  margin-bottom: var(--space-3);
+  font-family: var(--font-heading);
+  font-size: clamp(0.92rem, 1.3vw, 1.05rem);
+  font-weight: 700;
+  line-height: 1.38;
+  color: #102c4a;
+  margin-bottom: var(--space-4);
   transition: color var(--duration-fast) var(--ease-out);
 }
 
 .property-card__location:hover,
 .property-card__location:focus-visible {
   color: var(--color-blue);
-  text-decoration: underline;
+  text-decoration: none;
 }
 
 .property-card__location svg {
   display: inline-block;
-  width: 14px;
-  height: 14px;
-  margin-right: var(--space-1);
-  vertical-align: -2px;
+  width: 16px;
+  height: 16px;
+  margin-right: 6px;
+  vertical-align: -3px;
   color: var(--color-blue);
 }
 
 .property-card__type {
-  font-family: var(--font-heading);
+  align-self: flex-start;
+  margin-bottom: var(--space-3);
+  padding: 5px 9px;
+  border: 1px solid #ece6d8;
+  border-radius: var(--radius-full);
+  background: #f9f8f4;
   font-weight: 700;
-  font-size: var(--font-size-sm);
+  font-size: 0.66rem;
   text-transform: uppercase;
-  letter-spacing: 0.01em;
-  color: var(--color-navy);
+  letter-spacing: 0.07em;
+  line-height: 1;
+  color: var(--color-gold-600);  /* homepage palette (2026-12-09) */
 }
 
 .property-card__lot {
-  font-size: var(--font-size-xs);
-  color: var(--color-text-muted);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid #e8edf3;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--color-text-muted);  /* homepage palette (2026-12-09) */
+}
+
+.property-card__lot::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border: 2px solid #8aa1b7;
+  border-radius: 2px;
 }
 
 .property-card__price {
   font-family: var(--font-heading);
-  font-weight: 700;
-  font-size: var(--font-size-lg);
-  color: var(--color-navy);
-  margin-top: var(--space-2);
-  margin-bottom: var(--space-4);
+  font-weight: 800;
+  font-size: clamp(1.05rem, 1.55vw, 1.35rem);
+  letter-spacing: -0.025em;
+  white-space: nowrap;
+  color: #0e2640;
+  margin-top: var(--space-4);
+  margin-bottom: var(--space-5);
+}
+
+.property-card__price::before {
+  content: "Selling price";
+  display: block;
+  margin-bottom: 2px;
+  font-family: var(--font-body);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8492a6;
 }
 
 .property-card__cta {
   margin-top: auto;
   width: 100%;
-  min-height: 42px;
-  padding-inline: var(--space-4);
-  font-size: var(--font-size-xs);
-  letter-spacing: 0.02em;
+  min-height: 46px;
+  padding-inline: var(--space-5);
+  border: 1px solid #0e2640;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #0e2640 0%, #163e69 100%);
+  box-shadow: 0 7px 16px rgba(14, 38, 64, 0.18);
+  color: var(--color-white);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.035em;
+}
+
+.property-card__cta:hover,
+.property-card__cta:focus-visible {
+  border-color: #3c5062;
+  background: linear-gradient(135deg, #14375d 0%, #3c5062 100%);
+  color: var(--color-white);
+}
+
+.property-card__cta span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  margin-left: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+/* Two Gingoog listings share one set of photos, so this card uses a compact
+   inventory treatment instead of pretending the card represents one lot. */
+.property-card--dual::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 2;
+  height: 4px;
+  background: linear-gradient(90deg, var(--color-blue), #bb9343);
+  pointer-events: none;
+}
+
+.property-card__dual-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+
+.property-card__dual-heading .property-card__type {
+  margin-bottom: 0;
+}
+
+.property-card__dual-count {
+  padding: 4px 8px;
+  border-radius: var(--radius-full);
+  background: #0e2640;
+  color: var(--color-white);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.property-card__units {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 var(--space-4);
+  padding: 0;
+  list-style: none;
+}
+
+.property-card__unit {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "name price"
+    "area price";
+  align-items: center;
+  gap: 2px 8px;
+  padding: 9px 10px;
+  border: 1px solid #dce4ee;
+  border-radius: 10px;
+  background: #fcfbf8;
+}
+
+.property-card__unit-name {
+  grid-area: name;
+  font-size: 0.69rem;
+  font-weight: 800;
+  color: #102c4a;
+}
+
+.property-card__unit-area {
+  grid-area: area;
+  font-size: 0.62rem;
+  color: var(--color-text-muted);  /* homepage palette (2026-12-09) */
+}
+
+.property-card__unit-price {
+  grid-area: price;
+  font-family: var(--font-heading);
+  font-size: clamp(0.72rem, 0.9vw, 0.84rem);
+  color: #0e2640;
+  white-space: nowrap;
 }
 
 /* ---- Pagination ----
@@ -310,7 +504,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: var(--space-2);
+  gap: 8px;
+  min-height: 36px;
+  margin-top: var(--space-8);
   margin-bottom: var(--space-12);
 }
 
@@ -319,27 +515,40 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: 32px;
+  height: 32px;
   padding: 0;
   margin: 0;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--color-border);
+  border-radius: 7px;
+  border: 1px solid #9aa7bc;
   background: var(--color-white);
   color: var(--color-navy);
   font-family: var(--font-heading);
-  font-weight: 600;
-  font-size: var(--font-size-sm);
-  transition: background-color var(--duration-fast) var(--ease-out);
+  font-weight: 700;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
 }
 
 .properties-pagination__arrow {
   border-radius: var(--radius-full);
+  border-color: #000000;
+  background: #000000;
+  color: var(--color-white);
 }
 
 .properties-pagination__page:hover,
-.properties-pagination__arrow:hover {
+.properties-pagination__page:focus-visible {
+  border-color: var(--color-navy);
   background: var(--color-section-tint);
+}
+
+.properties-pagination__arrow:hover,
+.properties-pagination__arrow:focus-visible {
+  border-color: var(--color-navy);
+  background: var(--color-navy);
 }
 
 .properties-pagination__page[aria-current="page"] {
@@ -350,25 +559,29 @@
 
 .properties-pagination__page[aria-disabled="true"],
 .properties-pagination__arrow[aria-disabled="true"] {
-  color: var(--color-text-muted);
+  opacity: 0.35;
   cursor: default;
   pointer-events: none;
 }
 
 .properties-pagination__arrow[aria-disabled="true"]:hover {
-  background: var(--color-white);
+  background: #000000;
 }
 
 .properties-pagination__ellipsis {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: 24px;
+  height: 32px;
   color: var(--color-text-muted);
 }
 
 /* ---- Interested in a Property? ---- */
+.properties-inquire {
+  scroll-margin-top: calc(var(--nav-height) + var(--space-6));
+}
+
 
 /* This is the page's closing call to action — the one thing a visitor
    should do after browsing listings. As a white box with a hairline border
@@ -382,7 +595,7 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-10);
-  background: linear-gradient(135deg, var(--color-navy) 0%, #023e6b 100%);
+  background: linear-gradient(135deg, var(--color-navy) 0%, #13355a 100%);
   border: 0;
   border-radius: var(--radius-lg);
   padding: var(--space-10) var(--space-12);
@@ -398,8 +611,8 @@
   z-index: -2;
   pointer-events: none;
   background:
-    radial-gradient(30rem 20rem at 12% 15%, rgba(0, 180, 216, 0.26) 0%, transparent 65%),
-    radial-gradient(26rem 18rem at 88% 90%, rgba(0, 119, 182, 0.3) 0%, transparent 65%);
+    radial-gradient(30rem 20rem at 12% 15%, rgba(197, 161, 91, 0.26) 0%, transparent 65%),
+    radial-gradient(26rem 18rem at 88% 90%, rgba(85, 113, 139, 0.3) 0%, transparent 65%);
 }
 
 .properties-inquire__heading {
@@ -421,8 +634,7 @@
   gap: var(--space-2);
 }
 
-/* Each row is its own hit area with a hover state, so the whole line reads
-   as actionable rather than just the phone number inside it. */
+/* Contact rows: icon tile + text. No hover highlight (user request). */
 .properties-inquire__contact li {
   display: flex;
   align-items: center;
@@ -432,11 +644,6 @@
   font-size: var(--font-size-sm);
   font-weight: 600;
   color: var(--color-text-inverse);
-  transition: background-color var(--duration-base) var(--ease-out);
-}
-
-.properties-inquire__contact li:hover {
-  background: rgba(255, 255, 255, 0.07);
 }
 
 .properties-inquire__contact a {
@@ -461,17 +668,10 @@
   background: rgba(255, 255, 255, 0.1);
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
   color: var(--color-tint-light);
-  transition:
-    background-color var(--duration-base) var(--ease-out),
-    color var(--duration-base) var(--ease-out),
-    transform var(--duration-base) var(--ease-spring);
 }
 
-.properties-inquire__contact li:hover .properties-inquire__contact-icon {
-  background: var(--color-gold);
-  color: var(--color-navy);
-  transform: translateY(-2px) scale(1.06);
-}
+/* The icons stay steady on hover (2026-12-11, user request): no lift,
+   no zoom, no colour swap. */
 
 .properties-inquire__contact-icon svg {
   width: 18px;
@@ -488,7 +688,7 @@
   z-index: -1;
   width: 15rem;
   height: auto;
-  color: rgba(144, 224, 239, 0.16);
+  color: rgba(226, 204, 155, 0.16);
 }
 
 /* ==========================================================================
@@ -517,7 +717,7 @@
 .map-modal__backdrop {
   position: absolute;
   inset: 0;
-  background: rgba(3, 4, 94, 0.6);
+  background: rgba(16, 44, 75, 0.6);
   backdrop-filter: blur(2px);
 }
 
@@ -581,4 +781,780 @@
   min-height: 40px;
   padding-inline: var(--space-6);
   font-size: var(--font-size-sm);
+}
+
+/* ==========================================================================
+   Full-screen Property Gallery — an edge-to-edge, social-style viewer.
+   The selected image owns the viewport while the header and thumbnail rail
+   float above the dark stage and remain usable on desktop and mobile.
+   ========================================================================== */
+
+.gallery-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  background: #03090f;
+}
+
+.gallery-modal[hidden] {
+  display: none;
+}
+
+.gallery-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(25, 69, 117, 0.24), transparent 54%),
+    rgba(2, 7, 12, 0.98);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.gallery-modal:not([hidden]) .gallery-modal__backdrop {
+  animation: gallery-modal-backdrop-in var(--duration-base) var(--ease-out) both;
+}
+
+.gallery-modal__panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  background: transparent;
+  overflow: hidden;
+}
+
+.gallery-modal:not([hidden]) .gallery-modal__panel {
+  animation: gallery-modal-in var(--duration-base) var(--ease-out) both;
+}
+
+@keyframes gallery-modal-backdrop-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes gallery-modal-in {
+  from {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+}
+
+.gallery-modal__header {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: 88px;
+  padding: max(var(--space-4), env(safe-area-inset-top)) clamp(1rem, 3vw, 3rem) var(--space-4);
+  color: var(--color-white);
+  background: linear-gradient(180deg, rgba(2, 6, 11, 0.9) 0%, rgba(2, 6, 11, 0) 100%);
+  pointer-events: none;
+}
+
+.gallery-modal__heading {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  pointer-events: auto;
+}
+
+.gallery-modal__eyebrow {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.58);
+}
+
+.gallery-modal__title {
+  overflow: hidden;
+  max-width: min(62vw, 48rem);
+  font-size: clamp(0.95rem, 1.7vw, 1.25rem);
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--color-white);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gallery-modal__tools {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  pointer-events: auto;
+}
+
+.gallery-modal__counter {
+  min-width: 3.5rem;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.gallery-modal__hint {
+  padding-left: var(--space-4);
+  border-left: 1px solid rgba(255, 255, 255, 0.2);
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.gallery-modal__close {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--color-white);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
+}
+
+.gallery-modal__close:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: rotate(4deg) scale(1.04);
+}
+
+.gallery-modal__close:focus-visible,
+.gallery-modal__nav:focus-visible,
+.gallery-modal__thumb:focus-visible,
+.gallery-modal__zoom-button:focus-visible,
+.gallery-modal__zoom-level:focus-visible {
+  outline: 3px solid #abbccb;
+  outline-offset: 3px;
+}
+
+.gallery-modal__body {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  min-height: 0;
+  padding: clamp(5.5rem, 10vh, 7rem) clamp(4.75rem, 8vw, 8rem) clamp(10.5rem, 23vh, 13rem);
+  overflow: hidden;
+  background: transparent;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.gallery-modal__body.is-panning {
+  cursor: grabbing;
+}
+
+.gallery-modal__body img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: 4px;
+  filter: drop-shadow(0 24px 48px rgba(0, 0, 0, 0.42));
+  object-fit: contain;
+  transition:
+    opacity 180ms var(--ease-out),
+    transform 260ms var(--ease-out);
+  will-change: transform;
+  pointer-events: none;
+}
+
+.gallery-modal__body.is-panning img {
+  transition: opacity 180ms var(--ease-out);
+}
+
+.gallery-modal__nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 54px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: var(--radius-full);
+  background: rgba(8, 23, 40, 0.62);
+  color: var(--color-white);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition:
+    transform var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out);
+}
+
+.gallery-modal__nav:hover {
+  transform: translateY(-50%) scale(1.08);
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.gallery-modal__nav:active {
+  transform: translateY(-50%) scale(0.96);
+}
+
+.gallery-modal__nav[hidden] {
+  display: none;
+}
+
+.gallery-modal__nav--prev {
+  left: clamp(0.75rem, 2vw, 2rem);
+}
+
+.gallery-modal__nav--next {
+  right: clamp(0.75rem, 2vw, 2rem);
+}
+
+.gallery-modal__footer {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  padding: var(--space-8) clamp(1rem, 4vw, 4rem) max(var(--space-5), env(safe-area-inset-bottom));
+  background: linear-gradient(0deg, rgba(2, 6, 11, 0.92) 0%, rgba(2, 6, 11, 0) 100%);
+  pointer-events: none;
+}
+
+.gallery-modal__zoom-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  min-height: 38px;
+  pointer-events: auto;
+}
+
+.gallery-modal__zoom-help {
+  font-size: 0.72rem;
+  color: rgba(255, 255, 255, 0.52);
+}
+
+.gallery-modal__zoom-controls {
+  display: inline-flex;
+  align-items: center;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  background: rgba(8, 23, 40, 0.72);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.gallery-modal__zoom-button,
+.gallery-modal__zoom-level {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  border: 0;
+  background: transparent;
+  color: var(--color-white);
+  transition: background-color var(--duration-fast) var(--ease-out);
+}
+
+.gallery-modal__zoom-button {
+  width: 38px;
+}
+
+.gallery-modal__zoom-level {
+  min-width: 58px;
+  padding: 0 8px;
+  border-inline: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.gallery-modal__zoom-button:hover,
+.gallery-modal__zoom-level:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.gallery-modal__zoom-button:disabled {
+  color: rgba(255, 255, 255, 0.28);
+  cursor: not-allowed;
+}
+
+.gallery-modal__thumbs {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 100%;
+  padding: 5px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.3) transparent;
+  pointer-events: auto;
+}
+
+.gallery-modal__thumbs:empty {
+  display: none;
+}
+
+.gallery-modal__thumb {
+  position: relative;
+  flex: 0 0 auto;
+  width: 76px;
+  height: 58px;
+  padding: 0;
+  overflow: hidden;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  opacity: 0.55;
+  transition:
+    opacity var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
+}
+
+.gallery-modal__thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gallery-modal__thumb:hover {
+  opacity: 0.85;
+  transform: translateY(-2px);
+}
+
+.gallery-modal__thumb.is-active {
+  border-color: var(--color-white);
+  opacity: 1;
+}
+
+@media (max-width: 640px) {
+  .gallery-modal__header {
+    min-height: 76px;
+    padding-inline: var(--space-4);
+  }
+
+  .gallery-modal__eyebrow,
+  .gallery-modal__hint {
+    display: none;
+  }
+
+  .gallery-modal__title {
+    max-width: 58vw;
+    font-size: 0.9rem;
+  }
+
+  .gallery-modal__tools {
+    gap: var(--space-2);
+  }
+
+  .gallery-modal__counter {
+    min-width: auto;
+    font-size: 0.78rem;
+  }
+
+  .gallery-modal__close {
+    width: 42px;
+    height: 42px;
+  }
+
+  .gallery-modal__body {
+    padding: 4.75rem 0.5rem 9.5rem;
+  }
+
+  .gallery-modal__nav {
+    top: auto;
+    bottom: 9.75rem;
+    width: 44px;
+    height: 44px;
+    transform: none;
+  }
+
+  .gallery-modal__nav:hover,
+  .gallery-modal__nav:active {
+    transform: none;
+  }
+
+  .gallery-modal__footer {
+    gap: var(--space-2);
+    padding: var(--space-7) var(--space-3) max(var(--space-4), env(safe-area-inset-bottom));
+  }
+
+  .gallery-modal__zoom-help {
+    display: none;
+  }
+
+  .gallery-modal__thumb {
+    width: 62px;
+    height: 48px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery-modal:not([hidden]) .gallery-modal__backdrop,
+  .gallery-modal:not([hidden]) .gallery-modal__panel {
+    animation: none;
+  }
+}
+
+/* ==========================================================================
+   Properties in the About / Products look (2026-12-10, user request: the
+   brand palette per section, like About and Products & Services).
+   Backgrounds are flat (the user found background gradients distracting);
+   gold stays a gradient only on borders and headings, per the brand rule.
+   - Band: Warm Ivory (it must match the ivory of the hero ribbon above).
+   - Search panel: light Steel Blue in a 2px gold-gradient border.
+   - Heading: deep gold gradient text, gold rule.
+   - Listing cards: Deep Navy in a 2px gold-gradient border, gold addresses,
+     white text; no drop shadows. Photos are untouched.
+   - Pagination: gold current page.
+   - "Interested in a Property?": flat Deep Navy in a gold-gradient border,
+     gold heading and icons.
+   Buttons are already gold (site-chrome.css "Every button is gold").
+   ========================================================================== */
+body.site-chrome .properties-listings {
+  background: var(--color-light-gray);
+}
+
+/* ---- Search panel ---- */
+body.site-chrome .properties-search {
+  border: 2px solid transparent;
+  background:
+    linear-gradient(#e7ecf0, #e7ecf0) padding-box,
+    var(--gold-grad) border-box;
+  box-shadow: none;
+}
+
+body.site-chrome .properties-search .field__label {
+  color: var(--color-gold-600);
+}
+
+body.site-chrome .properties-search .field input,
+body.site-chrome .properties-search .field select {
+  background-color: var(--color-white);
+  border-color: rgba(16, 44, 75, 0.18);
+  color: var(--color-navy);
+}
+
+body.site-chrome .properties-search .field input:focus-visible,
+body.site-chrome .properties-search .field select:focus-visible {
+  border-color: var(--color-gold);
+}
+
+body.site-chrome .properties-search .field__control-icon,
+body.site-chrome .properties-search .field__control-chevron {
+  color: var(--color-gold-600);
+}
+
+body.site-chrome .properties-search__grid {
+  border-top-color: rgba(197, 161, 91, 0.45);
+}
+
+/* ---- Section heading ---- */
+body.site-chrome .properties-listings .section-heading h2 {
+  width: fit-content;
+  margin-inline: auto;
+  color: var(--color-gold-600);
+}
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  body.site-chrome .properties-listings .section-heading h2 {
+    background: var(--gold-grad-deep);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+body.site-chrome .properties-listings .section-heading__rule {
+  background: var(--gold-grad);
+}
+
+/* ---- Listing cards ---- */
+body.site-chrome .property-card {
+  border: 2px solid transparent;
+  background:
+    linear-gradient(var(--color-navy), var(--color-navy)) padding-box,
+    var(--gold-grad) border-box;
+  box-shadow: none;
+  color: var(--color-white);
+}
+
+body.site-chrome .property-card__image {
+  border-bottom: 1px solid rgba(197, 161, 91, 0.55);
+  background: #0d2541;
+}
+
+body.site-chrome .property-card__location {
+  color: var(--color-gold);
+}
+
+body.site-chrome .property-card__location:hover,
+body.site-chrome .property-card__location:focus-visible {
+  color: #efc771;
+}
+
+body.site-chrome .property-card__location svg {
+  color: var(--color-gold);
+}
+
+body.site-chrome .property-card__type {
+  border-color: rgba(197, 161, 91, 0.55);
+  background: rgba(197, 161, 91, 0.12);
+  color: var(--color-gold);
+}
+
+body.site-chrome .property-card__lot {
+  border-bottom-color: rgba(255, 255, 255, 0.14);
+  color: rgba(255, 255, 255, 0.85);
+}
+
+body.site-chrome .property-card__lot::before {
+  border-color: var(--color-gold);
+}
+
+body.site-chrome .property-card__price {
+  color: var(--color-white);
+}
+
+body.site-chrome .property-card__price::before {
+  color: var(--color-gold);
+}
+
+body.site-chrome .property-card__image--placeholder {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* The two-lot Gingoog card: gold top line, gold count badge, and the two
+   lots as light Steel Blue tiles (like the Products service boards). */
+body.site-chrome .property-card--dual::before {
+  background: var(--gold-grad);
+}
+
+body.site-chrome .property-card__dual-count {
+  background: var(--color-gold);
+  color: var(--color-navy);
+}
+
+body.site-chrome .property-card__unit {
+  border-color: rgba(197, 161, 91, 0.45);
+  background: #e7ecf0;
+}
+
+body.site-chrome .property-card__unit-name,
+body.site-chrome .property-card__unit-price {
+  color: var(--color-navy);
+}
+
+body.site-chrome .property-card__unit-area {
+  color: var(--color-text-muted);
+}
+
+/* ---- Empty state and pagination ---- */
+body.site-chrome .properties-grid__empty {
+  color: var(--color-text-muted);
+}
+
+body.site-chrome .properties-pagination__page {
+  border-color: rgba(197, 161, 91, 0.6);
+  color: var(--color-navy);
+}
+
+body.site-chrome .properties-pagination__page:hover,
+body.site-chrome .properties-pagination__page:focus-visible {
+  border-color: var(--color-gold);
+  background: rgba(197, 161, 91, 0.14);
+}
+
+body.site-chrome .properties-pagination__page[aria-current="page"] {
+  border-color: var(--color-gold);
+  background: var(--color-gold);
+  color: var(--color-navy);
+}
+
+body.site-chrome .properties-pagination__arrow,
+body.site-chrome .properties-pagination__arrow[aria-disabled="true"]:hover {
+  border-color: var(--color-navy);
+  background: var(--color-navy);
+  color: var(--color-gold);
+}
+
+/* ---- Interested in a Property? ---- */
+body.site-chrome .properties-inquire {
+  border: 2px solid transparent;
+  background:
+    linear-gradient(var(--color-navy), var(--color-navy)) padding-box,
+    var(--gold-grad) border-box;
+  box-shadow: none;
+}
+
+body.site-chrome .properties-inquire::before {
+  content: none;
+}
+
+body.site-chrome .properties-inquire__heading {
+  width: fit-content;
+  color: var(--color-gold);
+}
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  body.site-chrome .properties-inquire__heading {
+    background: var(--gold-grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+body.site-chrome .properties-inquire__text {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+body.site-chrome .properties-inquire__contact-icon {
+  background: rgba(197, 161, 91, 0.14);
+  box-shadow: inset 0 0 0 1px rgba(197, 161, 91, 0.5);
+  color: var(--color-gold);
+}
+
+body.site-chrome .properties-inquire__contact a:hover {
+  color: var(--color-gold);
+}
+
+body.site-chrome .properties-inquire__art {
+  color: rgba(197, 161, 91, 0.14);
+}
+
+/* ==========================================================================
+   Listing cards on white (2026-12-16, user request: a background that suits
+   the gold buttons; Light Steel Blue and pale Champagne were tried first and
+   the champagne blended into the gold). Flat white inside the 2px gold-gradient border, navy text, deep gold
+   labels. The Gingoog card's two lot tiles turn white so they still stand
+   apart from the card.
+   ========================================================================== */
+body.site-chrome .property-card {
+  background:
+    linear-gradient(var(--color-white), var(--color-white)) padding-box,
+    var(--gold-grad) border-box;
+  color: var(--color-text);
+}
+
+body.site-chrome .property-card__image {
+  background: var(--color-light-gray);
+}
+
+body.site-chrome .property-card__location,
+body.site-chrome .property-card__location svg {
+  color: var(--color-gold-600);
+}
+
+body.site-chrome .property-card__location:hover,
+body.site-chrome .property-card__location:focus-visible {
+  color: var(--color-navy);
+}
+
+body.site-chrome .property-card__type {
+  border-color: rgba(138, 106, 46, 0.5);
+  background: rgba(197, 161, 91, 0.16);
+  color: var(--color-gold-600);
+}
+
+body.site-chrome .property-card__lot {
+  border-bottom-color: rgba(16, 44, 75, 0.14);
+  color: var(--color-text-muted);
+}
+
+body.site-chrome .property-card__lot::before {
+  border-color: var(--color-gold-600);
+}
+
+body.site-chrome .property-card__price {
+  color: var(--color-navy);
+}
+
+body.site-chrome .property-card__price::before {
+  color: var(--color-gold-600);
+}
+
+body.site-chrome .property-card__image--placeholder {
+  color: var(--color-text-muted);
+}
+
+body.site-chrome .property-card__unit {
+  background: var(--color-light-gray);
+}
+
+/* "Inquire" arrow chip: solid white to match the white cards (2026-12-16,
+   user request); the navy arrow sits on it. */
+body.site-chrome .property-card__cta span {
+  background: var(--color-white);
+  color: var(--color-navy);
+}
+
+/* "Inquire" text a little larger (2026-12-16, user request): 12.5px → 15px,
+   the site scale's --font-size-sm. */
+body.site-chrome .property-card__cta {
+  font-size: var(--font-size-sm);
+}
+
+/* "Inquire" arrow: Word's Bullet Library arrow ➢ (a 3D arrowhead, white
+   outlined top facet over a solid navy bottom facet) in place of the plain ">" (2026-12-16,
+   user request). Navy on the white chip; it
+   nudges right on hover only. */
+body.site-chrome .property-card__cta span {
+  width: 24px;
+  height: 24px;
+  margin-left: 10px;
+}
+
+.property-card__cta-arrow {
+  display: block;
+  width: 14px;
+  height: 14px;
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.property-card__cta:hover .property-card__cta-arrow,
+.property-card__cta:focus-visible .property-card__cta-arrow {
+  transform: translateX(2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .property-card__cta-arrow {
+    transition: none;
+  }
+}
+
+/* "Inquire" arrow without its white circle (2026-12-16, user request): the
+   Bullet Library arrow sits straight on the gold button. */
+body.site-chrome .property-card__cta span {
+  background: none;
+}
+
+.property-card__cta-arrow {
+  width: 18px;
+  height: 18px;
 }

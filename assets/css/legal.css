@@ -113,3 +113,74 @@
 .sitemap-group__links a:hover {
   color: var(--color-blue);
 }
+
+/* ==========================================================================
+   Brand look (2026-12-10, user request: the same as the other pages).
+   Flat Warm Ivory band. Privacy Policy / Terms & Conditions: the text sits
+   on a flat light Steel Blue panel in a 2px gold-gradient border, headings
+   in the deep gold gradient, links deep gold. Sitemap: each group is a flat
+   Deep Navy card in a gold-gradient border with a gold title and white
+   links. Wording unchanged; no drop shadows.
+   ========================================================================== */
+body.site-chrome .legal-content {
+  background: var(--color-light-gray);
+}
+
+body.site-chrome .legal-content__inner {
+  max-width: 48rem;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  border: 2px solid transparent;
+  border-radius: var(--radius-lg);
+  background:
+    linear-gradient(#e7ecf0, #e7ecf0) padding-box,
+    var(--gold-grad) border-box;
+}
+
+body.site-chrome .legal-content__inner h2 {
+  width: fit-content;
+  color: var(--color-gold-600);
+}
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  body.site-chrome .legal-content__inner h2 {
+    background: var(--gold-grad-deep);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+body.site-chrome .legal-content__inner h3,
+body.site-chrome .legal-content__inner strong {
+  color: var(--color-navy);
+}
+
+body.site-chrome .legal-content__inner a {
+  color: var(--color-gold-600);
+}
+
+body.site-chrome .legal-content__inner li::marker {
+  color: var(--color-gold-600);
+}
+
+body.site-chrome .sitemap-group {
+  padding: var(--space-6);
+  border: 2px solid transparent;
+  border-radius: var(--radius-lg);
+  background:
+    linear-gradient(var(--color-navy), var(--color-navy)) padding-box,
+    var(--gold-grad) border-box;
+}
+
+body.site-chrome .sitemap-group__title {
+  color: var(--color-gold);
+}
+
+body.site-chrome .sitemap-group__links a {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+body.site-chrome .sitemap-group__links a:hover {
+  color: var(--color-gold);
+}

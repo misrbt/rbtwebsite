@@ -6,6 +6,31 @@
 
 /* Laptop / small desktop */
 @media (max-width: 1180px) {
+  /* Products & Services: the two service panels stack below 1180px; side
+     by side they overflowed the screen by ~48px at 1024px (tested
+     2026-12-04) */
+  .products-extra__grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Homepage Properties: the Gingoog card's column is too narrow here for
+     its two lots side by side, so they stack again, one line each. */
+  .home-properties__grid .home-property-card__units {
+    grid-template-columns: 1fr;
+  }
+
+  .home-properties__grid .home-property-card__units p {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+
+  /* ...and its subtitle stays on one line beside the button. */
+  .home-properties .section-heading p {
+    font-size: var(--font-size-base);
+  }
+
   .hero__title {
     font-size: var(--font-size-3xl);
   }
@@ -89,18 +114,21 @@
      menu kicked in. */
   .site-nav__links {
     position: fixed;
-    top: var(--nav-height);
-    left: 0;
-    right: 0;
-    max-height: calc(100vh - var(--nav-height));
+    top: calc(var(--nav-height) + 10px);
+    left: auto;
+    right: var(--space-6);
+    width: min(420px, calc(100vw - 48px));
+    max-height: calc(100dvh - var(--nav-height) - 26px);
     overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
     flex-direction: column;
     align-items: flex-start;
-    gap: var(--space-2);
-    padding: var(--space-6);
-    background: var(--color-navy);
-    border-bottom: 1px solid var(--glass-border);
-    transform: translateY(-8px);
+    justify-content: flex-start;
+    gap: 3px;
+    padding: 12px;
+    transform: translateY(-12px) scale(0.985);
+    transform-origin: top center;
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
@@ -110,8 +138,8 @@
   }
 
   .site-header.is-scrolled .site-nav__links {
-    top: var(--nav-height-shrunk);
-    max-height: calc(100vh - var(--nav-height-shrunk));
+    top: calc(var(--nav-height-shrunk) + 10px);
+    max-height: calc(100dvh - var(--nav-height-shrunk) - 26px);
   }
 
   .site-nav__links[data-open="true"] {
@@ -125,9 +153,9 @@
   }
 
   .site-nav__links a {
-    padding-block: var(--space-3);
+    min-height: 52px;
+    padding: 14px 44px 14px 16px;
     width: 100%;
-    color: var(--color-white);
   }
 
   .site-nav__links a:hover {
@@ -165,6 +193,21 @@
 
 /* Tablet */
 @media (max-width: 900px) {
+  /* Event Highlights page: photo above its text, in one column. */
+  .highlight-entry {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-6);
+    padding-block: var(--space-10);
+  }
+
+  .highlight-entry:nth-of-type(even) .highlight-entry__photo {
+    order: 0;
+  }
+
+  .highlight-entry__photo img {
+    max-height: 60svh;
+  }
+
   .digital-banking,
   .security,
   .branch-locator,
@@ -213,19 +256,141 @@
     max-height: 20rem;
   }
 
-  /* Tuned for the older text+portrait slide variant. The banner variant's
-     arrow centering is handled unconditionally in style.css via a
-     viewport-width formula (higher specificity, so it wins here too). */
-  .home-hero__arrow {
-    top: 20%;
+  /* Ease off the peek carousel's crop at tablet width so the banners'
+     baked-in promo text stays readable — hero-carousel.css consumes this
+     fraction for the active slide's width. */
+  .home-hero--carousel {
+    --hero-peek-fraction: 0.94;
   }
+
+  .home-hero--showcase .swiper-slide {
+    border-radius: 12px;
+  }
+
 
   .home-services__grid {
     grid-template-columns: 1fr 1fr;
   }
 
+  /* Properties: back to the normal stacked flow — the one-screen layout
+     (home.css, "Properties: one screen") is for laptops and desktops only. */
+  .home-properties {
+    display: block;
+    min-height: 0;
+    padding-block: var(--space-16) calc(clamp(2.5rem, 5vw, 4.5rem) + var(--space-8));
+  }
+
+  .home-properties .section-heading {
+    margin-bottom: var(--space-8);
+  }
+
+  .home-properties__grid .home-property-card__units {
+    grid-template-columns: 1fr;
+    margin-bottom: var(--space-2);
+  }
+
+  /* Once stacked, every property card is the same width, so they share
+     one set of type sizes (the featured card's 2xl price and the compact
+     rows' smaller text made the cards look inconsistent on phones).
+     :nth-child(n) matches the featured/compact rules' specificity. */
+  .home-properties__grid > .home-property-card:nth-child(n) .home-property-card__body {
+    padding: var(--space-5);
+  }
+
+  .home-properties__grid > .home-property-card:nth-child(n) .home-property-card__location {
+    margin-bottom: var(--space-2);
+    font-size: var(--font-size-sm);
+    line-height: 1.4;
+  }
+
+  .home-properties__grid > .home-property-card:nth-child(n) .home-property-card__lot {
+    margin-bottom: var(--space-1);
+    font-size: var(--font-size-sm);
+    line-height: 1.4;
+  }
+
+  .home-properties__grid > .home-property-card:nth-child(n) .home-property-card__price {
+    font-size: var(--font-size-xl);
+    line-height: 1.3;
+  }
+
+  .home-properties__grid > .home-property-card:nth-child(n) .home-property-card__link {
+    margin-top: var(--space-3);
+    padding-top: var(--space-3);
+  }
+
+  .home-properties__grid .home-property-card__units p {
+    font-size: var(--font-size-sm);
+  }
+
+  .home-properties__grid .home-property-card__units p {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding: 7px 9px;
+  }
+
+  .home-properties__grid {
+    gap: var(--space-5);
+  }
+
+  .home-properties .container {
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+  }
+
+  .home-properties__cta {
+    grid-column: 1;
+    grid-row: auto;
+    justify-content: center;
+    margin: var(--space-8) 0 0;
+  }
+
+  /* Properties: plain two-column cards again. */
   .home-properties__grid {
     grid-template-columns: 1fr 1fr;
+    grid-template-rows: none;
+  }
+
+  .home-properties__grid > .home-property-card:nth-child(1) {
+    grid-row: auto;
+  }
+
+  .home-properties__grid > .home-property-card:nth-child(1) .home-property-card__image {
+    flex: none;
+    aspect-ratio: 4 / 3;
+    min-height: 0;
+  }
+
+  .home-properties__grid > .home-property-card:not(:nth-child(1)) {
+    flex-direction: column;
+  }
+
+  .home-properties__grid > .home-property-card:not(:nth-child(1)) .home-property-card__image {
+    flex: none;
+    aspect-ratio: 4 / 3;
+    min-height: 0;
+    border-right: 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .home-properties__grid > .home-property-card:not(:nth-child(1)) .home-property-card__body {
+    padding: var(--space-5);
+  }
+
+  .home-branch-map .container {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "head"
+      "map"
+      "note";
+    grid-template-rows: none;
+  }
+
+  .home-branch-map__note {
+    max-width: none;
+    margin-top: var(--space-6);
   }
 
   .careers-why__grid,
@@ -233,30 +398,80 @@
     grid-template-columns: 1fr 1fr;
   }
 
-  .loan-products-grid__layout {
-    grid-template-columns: 1fr 1fr;
+  .careers-apply__checklist {
+    grid-template-columns: 1fr;
+  }
+
+  /* The long all-caps heading cannot share one row with two rules at tablet
+     width without widening the document. Stack the rules and allow wrapping. */
+  .careers-jobs__heading {
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .careers-jobs__heading h2 {
+    flex-shrink: 1;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .careers-jobs__rule {
+    flex: none;
+    width: 3rem;
+  }
+
+  .loan-detail-section__head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-4);
+  }
+
+  .loan-detail-section__grid,
+  .loan-detail-section__grid:has(> :nth-child(3):last-child) {
+    grid-template-columns: 1fr;
+  }
+
+  /* SBLAF download cards and steps stack in one column (900px and below). */
+  .sblaf-downloads__grid,
+  .sblaf-steps {
+    grid-template-columns: 1fr;
+  }
+
+  .loan-detail-section__single .loan-detail-section__checklist {
+    columns: 1;
+  }
+
+  .loan-jump__list {
+    justify-content: flex-start;
+    padding-inline: var(--space-4);
   }
 
   .home-about__layout {
     grid-template-columns: 1fr;
   }
 
-  .contact-info__layout {
-    grid-template-columns: 1fr;
+  /* minmax(0, 1fr): with a plain 1fr the unbreakable phone numbers kept
+     the column 2px wider than a 320px screen (tested 2026-12-04) */
+  .contact-channels {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .contact-form__grid {
-    grid-template-columns: 1fr;
+  .contact-channel > * {
+    min-width: 0;
+    overflow-wrap: anywhere;
   }
 
+  /* Stacked: the branch list (a dropdown here, closed by default) sits
+     above the map and shows every branch at full height when opened,
+     instead of in a small scrolling box. */
   .contact-map__layout {
     grid-template-columns: 1fr;
-    grid-template-rows: 12rem 20rem;
+    grid-template-rows: auto 20rem;
     height: auto;
   }
 
-  .contact-branches__grid {
-    grid-template-columns: 1fr;
+  .contact-map__list {
+    overflow: visible;
   }
 
   .home-about__stats {
@@ -267,11 +482,43 @@
   .home-about__stat:not(:last-child) {
     border-right: none;
     padding-bottom: var(--space-6);
-    border-bottom: 1px solid var(--color-border);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  }
+
+  /* Events: back to the normal stacked flow — the one-screen layout
+     (home.css, "Events: one screen") is for laptops and desktops only. */
+  .home-events {
+    display: block;
+    min-height: 0;
+    padding-block: var(--space-16) calc(clamp(2.5rem, 5vw, 4.5rem) + var(--space-8));
+  }
+
+  .home-events > .container {
+    display: block;
+  }
+
+  .home-events .section-heading {
+    margin-bottom: var(--space-8);
   }
 
   .home-events__grid {
-    grid-template-columns: 1fr 1fr;
+    margin-bottom: var(--space-8);
+  }
+
+  .home-events__more {
+    max-width: none;
+    padding: var(--space-6);
+  }
+
+  /* Events: the featured story on top, the dated list below it. */
+  .home-events__grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+  }
+
+  .home-events__grid > .event-card:nth-child(1) {
+    grid-row: auto;
+    min-height: 26rem;
   }
 
   .home-events__more {
@@ -365,20 +612,23 @@
   }
 
   .products-trust__card {
-    justify-content: center;
+    grid-template-columns: minmax(0, 1fr);
     text-align: center;
   }
 
   .products-trust__intro {
+    flex-direction: column;
     justify-content: center;
     text-align: center;
   }
 
-  .products-trust__stats {
-    width: 100%;
-    justify-content: center;
-    flex-wrap: wrap;
-    row-gap: var(--space-6);
+  .products-trust__intro p {
+    margin-inline: auto;
+  }
+
+  .products-trust .section-heading__rule {
+    margin-inline: auto;
+    background: linear-gradient(90deg, rgba(197, 161, 91, 0), var(--color-gold), rgba(197, 161, 91, 0));
   }
 
   .properties-search__grid {
@@ -408,34 +658,23 @@
   }
 
   /* Events hero: collapse to single-column on tablet, image on top */
-  .events-hero__inner {
-    grid-template-columns: 1fr;
-    gap: var(--space-8);
+  /* Keep the original banner artwork proportional on smaller screens. */
+  .properties-hero img {
+    height: auto;
+    object-fit: contain;
+    object-position: center;
   }
 
-  .events-hero__media {
-    order: -1;
-  }
-
-  .events-hero__content {
-    align-items: center;
+  /* Once the QR code wraps under the text, the band stacks: centre the
+     heading, text, button and QR code on one axis. */
+  .home-apply-online__inner {
+    flex-direction: column;
+    justify-content: center;
     text-align: center;
   }
 
-  .events-hero__desc {
-    max-width: 100%;
-  }
-
-  /* The hero banner's headline/copy is baked into the image itself — at
-     full aspect ratio (2.7:1) it scales down with the viewport just like
-     any other image, and past this width that shrinks the baked-in text
-     to the point of being unreadable. Capping the height and switching to
-     object-fit:cover (object-position already set to "left center" in
-     properties.css) crops in on just the text panel instead of shrinking
-     the whole banner, keeping the headline legible. */
-  .properties-hero img {
-    height: 380px;
-    object-fit: cover;
+  .home-apply-online__inner p {
+    margin-inline: auto;
   }
 }
 
@@ -489,8 +728,17 @@
 
   .site-nav__links,
   .site-header.is-scrolled .site-nav__links {
-    top: 72px;
-    max-height: calc(100vh - 72px);
+    top: 82px;
+    left: 10px;
+    right: 10px;
+    width: auto;
+    max-height: calc(100dvh - 94px);
+  }
+
+  /* Barely any crop left at phone width — see the 900px breakpoint's
+     matching rule for how this fraction is consumed. */
+  .home-hero--carousel {
+    --hero-peek-fraction: 1;
   }
 
   .hero__title {
@@ -541,10 +789,6 @@
     border-bottom: 1px solid var(--color-border);
   }
 
-  .home-apply-online__inner {
-    justify-content: center;
-    text-align: center;
-  }
 
   .site-footer__cta {
     justify-content: center;
@@ -583,11 +827,8 @@
     grid-template-columns: 1fr;
   }
 
-  .home-properties__grid {
-    grid-template-columns: 1fr;
-  }
 
-  .contact-branches__grid {
+  .home-properties__grid {
     grid-template-columns: 1fr;
   }
 
@@ -601,8 +842,72 @@
     grid-template-columns: 1fr;
   }
 
-  .loan-products-grid__layout {
-    grid-template-columns: 1fr;
+  /* Careers "Why Join RBT Bank?": compact rows on phones (user request,
+     2026-10-30) — a small icon tile on the left, title and text beside it —
+     instead of four tall centred blocks with large gaps. Flat border, no
+     shadow, like the rest of this page. */
+  .careers-why {
+    padding-block: var(--space-12);
+  }
+
+  .careers-why .section-heading {
+    margin-bottom: var(--space-6);
+  }
+
+  .careers-why .section-heading h2 {
+    font-size: var(--font-size-2xl);
+  }
+
+  .careers-why__grid {
+    gap: var(--space-3);
+  }
+
+  .careers-why__item {
+    display: grid;
+    grid-template-columns: 52px minmax(0, 1fr);
+    column-gap: var(--space-4);
+    align-items: start;
+    padding: var(--space-4);
+    text-align: left;
+    background: var(--color-white);
+    border-color: var(--color-border);
+  }
+
+  .careers-why__icon {
+    grid-row: span 2;
+    width: 52px;
+    height: 52px;
+    margin: 0;
+    border-radius: var(--radius-md);
+  }
+
+  .careers-why__icon svg {
+    width: 26px;
+    height: 26px;
+  }
+
+  .careers-why__item h3 {
+    margin-bottom: var(--space-1);
+    font-size: var(--font-size-base);
+  }
+
+  .careers-why__item p {
+    max-width: none;
+    margin: 0;
+    font-size: var(--font-size-sm);
+    line-height: 1.5;
+  }
+
+  .careers-apply__body {
+    padding: var(--space-8) var(--space-5);
+  }
+
+  .careers-apply__lead {
+    font-size: var(--font-size-base);
+  }
+
+  .careers-apply__contacts li {
+    align-items: flex-start;
   }
 
   .careers-jobs__heading {
@@ -657,8 +962,56 @@
     align-items: stretch;
   }
 
+  .contact-title,
+  .legal-title,
+  .loan-products-title {
+    padding-block: var(--space-10);
+  }
+
+  .loan-detail-section > .container {
+    margin-inline: var(--space-3);
+    padding: var(--space-6) var(--space-4) var(--space-6);
+    border-radius: 22px;
+  }
+
+  .loan-detail-section__section,
+  .loan-detail-section__single {
+    padding: var(--space-5) var(--space-4) var(--space-6);
+    border-radius: 16px;
+  }
+
+  .loan-detail-section__head {
+    margin-bottom: var(--space-6);
+    padding-bottom: var(--space-6);
+  }
+
+  .loan-detail-section__cta .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .contact-title__heading,
+  .legal-title__heading,
+  .loan-products-title__heading {
+    font-size: clamp(2rem, 10vw, 2.75rem);
+    overflow-wrap: anywhere;
+  }
+
+  .loan-products-title__crumb {
+    flex-wrap: wrap;
+  }
+
   .home-events__grid {
     grid-template-columns: 1fr;
+  }
+
+  .home-events__grid > .event-card:not(:nth-child(1)) .event-card__visual {
+    flex-basis: 34%;
+    min-height: 8rem;
+  }
+
+  .home-events__grid > .event-card:nth-child(1) .event-card__body {
+    padding: var(--space-6);
   }
 
   .events-section-heading {
@@ -762,7 +1115,53 @@
   }
 
   .products-deposit__grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    min-width: 0;
+  }
+
+  .products-deposit__layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-8);
+    min-width: 0;
+  }
+
+  .products-deposit__intro {
+    align-items: flex-start;
+    gap: var(--space-4);
+    min-width: 0;
+  }
+
+  .products-deposit__intro > div,
+  .product-tile__body {
+    min-width: 0;
+  }
+
+  .products-deposit__intro h2 {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    font-size: var(--font-size-xl);
+  }
+
+  .products-deposit__icon,
+  .product-tile__icon {
+    width: 56px;
+    height: 56px;
+  }
+
+  .product-tile {
+    gap: var(--space-4);
+    min-width: 0;
+    min-height: 8rem;
+    padding: var(--space-6) var(--space-4) var(--space-8);
+  }
+
+  .product-tile__body {
+    padding-right: var(--space-8);
+  }
+
+  .product-tile__arrow {
+    right: var(--space-4);
+    bottom: var(--space-4);
   }
 
   .products-loans__arrow {
@@ -770,51 +1169,98 @@
     height: 36px;
   }
 
+  .products-loans__carousel-inner {
+    padding-inline: 0;
+    overflow: hidden;
+  }
+
+  .products-loans__arrow--prev {
+    left: var(--space-1);
+  }
+
+  .products-loans__arrow--next {
+    right: var(--space-1);
+  }
+
   .products-extra__box {
     padding: var(--space-6);
   }
 
   .products-extra__box-head {
-    flex-direction: column;
-    align-items: flex-start;
+    align-items: center;
+    gap: var(--space-4);
+    padding-top: 0;
+    margin-bottom: var(--space-6);
   }
 
   .products-extra__box-illustration {
-    width: 96px;
+    width: 72px;
   }
 
   .products-extra__items {
     grid-template-columns: 1fr;
+    gap: 0;
+    min-width: 0;
+    padding: var(--space-4);
+  }
+
+  .products-extra__item {
+    padding: var(--space-5) var(--space-2);
+  }
+
+  .products-extra__item:not(:last-child) {
+    border-right: 0;
+    border-bottom: 1px solid var(--color-border);
   }
 
   .products-trust__card {
-    flex-direction: column;
-    align-items: stretch;
-    padding: var(--space-6);
+    gap: var(--space-8);
+    padding: var(--space-8) var(--space-5);
+    border-radius: 22px;
   }
 
   .products-trust__intro {
-    flex-direction: column;
-    align-items: center;
+    gap: var(--space-6);
+  }
+
+  .products-trust__intro > div {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .products-trust__intro h2 {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    font-size: var(--font-size-xl);
+  }
+
+  .products-trust__icon {
+    width: 80px;
+    height: 80px;
   }
 
   .products-trust__stats {
-    justify-content: space-between;
+    gap: var(--space-2);
+    padding: var(--space-6) var(--space-2) var(--space-5);
   }
 
   .products-trust__stat {
-    border-right: none !important;
-    max-width: none;
+    gap: var(--space-3);
+    font-size: 0.72rem;
+  }
+
+  .products-trust__stat-icon {
+    width: 62px;
+    height: 62px;
+  }
+
+  .products-trust__stat-icon svg {
+    width: 30px;
+    height: 30px;
   }
 
   .properties-grid {
     grid-template-columns: 1fr;
-  }
-
-  /* Shorter crop than the 900px breakpoint — see the comment on this rule
-     there for why the hero switches to object-fit:cover at all. */
-  .properties-hero img {
-    height: 260px;
   }
 
   .properties-search {
@@ -857,5 +1303,204 @@
      overflow a narrow card — let them wrap instead. */
   .properties-inquire__contact li {
     flex-wrap: wrap;
+  }
+}
+
+/* Homepage Events and Properties on short laptop screens (720–820px
+   tall): the small cards drop their secondary lines and the featured
+   cards' text shortens, so each band still fits one screen. The full
+   details are on the Events and Properties pages. */
+@media (min-width: 901px) and (max-height: 820px) {
+  .home-events__grid > .event-card:not(:nth-child(1)) .event-card__desc {
+    display: none;
+  }
+
+  .home-events__grid > .event-card:not(:nth-child(1)) .event-card__date {
+    margin-bottom: var(--space-1);
+  }
+
+  .home-events__grid > .event-card:not(:nth-child(1)) .event-card__title {
+    margin-bottom: var(--space-2);
+  }
+
+  .home-events__grid > .event-card:nth-child(1) .event-card__desc {
+    -webkit-line-clamp: 2;
+  }
+
+  /* Properties: the small cards are links already, so their "View listing"
+     line goes and the heading drops its decorative rule. */
+  .home-properties__grid > .home-property-card:not(:nth-child(1)) .home-property-card__link {
+    display: none;
+  }
+
+  .home-properties__grid > .home-property-card:not(:nth-child(1)) .home-property-card__lot {
+    margin-bottom: var(--space-1);
+  }
+
+  .home-properties .section-heading__rule {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   Footer on phones (≤600px) — fits about one screen (user request,
+   2026-10-30). Brand row inline and left-aligned, regulatory text compact
+   but always visible, "Quick Links" and "Follow Us" folded into
+   tap-to-open rows (initFooterAccordion in main.js), the BSP/DPO/PDIC
+   badges in one row, decorative rules and dividers hidden. The "For
+   concerns…" sentence is hidden here only because the Contact Us button
+   right under it says the same thing.
+   ========================================================================== */
+@media (max-width: 600px) {
+  .site-footer {
+    padding-block: var(--space-8) var(--space-6);
+  }
+
+  .site-footer .container {
+    padding-left: var(--space-5);
+    padding-right: var(--space-5);
+  }
+
+  .site-footer__top {
+    align-items: stretch;
+    gap: 0;
+    padding-bottom: var(--space-4);
+    text-align: left;
+  }
+
+  /* The first column's desktop sizing (flex: 0 1 380px) would become a
+     380px height once the columns stack, so it is reset explicitly. */
+  .site-footer__col,
+  .site-footer__top > .site-footer__col:first-child {
+    align-items: stretch;
+    flex: none;
+  }
+
+  .site-footer__divider,
+  .site-footer__col-divider,
+  .site-footer__rule {
+    display: none;
+  }
+
+  .site-footer__brand {
+    flex-direction: row;
+    gap: var(--space-3);
+    margin-bottom: var(--space-3);
+  }
+
+  .site-footer__seal {
+    --logo-size: 48px;
+  }
+
+  .site-footer__brand-name {
+    font-size: var(--font-size-base);
+    line-height: 1.25;
+  }
+
+  .site-footer__tagline {
+    font-size: var(--font-size-xs);
+  }
+
+  .site-footer__col p {
+    font-size: var(--font-size-xs);
+    line-height: 1.55;
+    margin-bottom: var(--space-2);
+  }
+
+  .site-footer__top > .site-footer__col:first-child .site-footer__rule + p {
+    display: none;
+  }
+
+  .site-footer__contact-btn {
+    align-self: flex-start;
+    margin: var(--space-2) 0 var(--space-4);
+  }
+
+  /* Section rows: Quick Links, Follow Us, Regulated & Insured By. */
+  .site-footer h5 {
+    margin: 0;
+    padding-block: var(--space-4);
+    border-top: 1px solid var(--color-border-inverse);
+    font-size: var(--font-size-base);
+  }
+
+  .site-footer__toggle svg {
+    display: block;
+  }
+
+  .site-footer__panel {
+    padding-bottom: var(--space-4);
+  }
+
+  .site-footer__links a,
+  .site-footer__social a {
+    justify-content: space-between;
+  }
+
+  .site-footer__social a {
+    justify-content: flex-start;
+  }
+
+  /* The three logos share one row; the PDIC sentence wraps under them. */
+  .site-footer__badges {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: var(--space-2);
+  }
+
+  .site-footer__badges figure {
+    flex: 1 1 0;
+    min-width: 0;
+    width: auto;
+  }
+
+  .site-footer__badges img,
+  .site-footer__badge--dpo img {
+    height: 48px;
+  }
+
+  .site-footer__badges img {
+    width: 48px;
+  }
+
+  .site-footer__badges figcaption {
+    font-size: 10px;
+  }
+
+  .site-footer__pdic-desc {
+    flex-basis: 100%;
+  }
+
+  /* Room on the right for the fixed back-to-top and chat buttons, which
+     otherwise sit on top of the legal links at the end of the page. */
+  .site-footer__bottom {
+    gap: var(--space-2);
+    padding-top: var(--space-4);
+    padding-right: 64px;
+  }
+
+  /* The "|" separators dangle at line ends once the links wrap, so on
+     phones the links are spaced by the gap alone. */
+  .site-footer__legal {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-1) var(--space-5);
+  }
+
+  .site-footer__legal span {
+    display: none;
+  }
+}
+
+/* SBLAF download panel on phones: tighter padding, full-width buttons. */
+@media (max-width: 600px) {
+  .sblaf-downloads {
+    padding: var(--space-4);
+  }
+
+  .sblaf-download__btn {
+    justify-self: stretch;
+    justify-content: center;
   }
 }

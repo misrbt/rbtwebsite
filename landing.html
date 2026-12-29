@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <script>
+    // The introduction plays once per tab's browsing session, then returns
+    // to the homepage at the site root. Runs before rendering so a repeat
+    // visit (reload, back button) does not flash the introduction.
+    (() => {
+      const playedKey = "rbt-intro-played";
+      let navigating = false;
+      // Relative so subfolder deployments also work. On a web server "./"
+      // is the homepage; opened as a local file it would be a folder
+      // listing, so name index.html explicitly there.
+      const home = new URL(window.location.protocol === "file:" ? "index.html" : "./", window.location.href);
+      const goHome = () => {
+        if (navigating) return;
+        navigating = true;
+        window.location.replace(home.href);
+      };
+      window.rbtEnterHome = goHome;
+      try {
+        // The homepage must not send the visitor back here this session.
+        sessionStorage.setItem("rbt-intro-seen", "1");
+        if (sessionStorage.getItem(playedKey) === "1") {
+          goHome();
+        } else {
+          sessionStorage.setItem(playedKey, "1");
+        }
+      } catch (_) { /* The intro remains usable when storage is blocked. */ }
+      window.addEventListener("pageshow", (event) => {
+        if (event.persisted) goHome();
+      });
+      document.addEventListener("click", (event) => {
+        const link = event.target.closest("a");
+        if (!link || !link.matches(".intro-skip, .intro-brand, .skip-link")) return;
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+        event.preventDefault();
+        goHome();
+      });
+    })();
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Step inside RBT Bank — Open doors. New possibilities.</title>
+  <meta name="description" content="Step inside RBT Bank, Inc. Discover savings and time deposits, loans for farms and businesses, everyday services, and 13 offices and branches across the region." />
+  <link rel="canonical" href="https://rbtbank.com/landing" />
+  <link rel="icon" type="image/png" href="assets/images/shared/brand/favicon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="RBT Bank, Inc." />
+  <meta property="og:locale" content="en_PH" />
+  <meta property="og:url" content="https://rbtbank.com/landing" />
+  <meta property="og:title" content="Step inside RBT Bank — Open doors. New possibilities." />
+  <meta property="og:description" content="Savings, loans, everyday services, and a branch near you — from a rural bank serving our communities since 1966." />
+  <meta property="og:image" content="https://rbtbank.com/assets/images/shared/backgrounds/rbtbuilding.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Step inside RBT Bank — Open doors. New possibilities." />
+  <meta name="twitter:description" content="Savings, loans, everyday services, and a branch near you." />
+  <meta name="twitter:image" content="https://rbtbank.com/assets/images/shared/backgrounds/rbtbuilding.webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="preload" as="image" type="image/webp" href="assets/images/landing/rbtbuilding-2048.webp"
+    imagesrcset="assets/images/landing/rbtbuilding-800.webp 800w, assets/images/landing/rbtbuilding-1400.webp 1400w, assets/images/landing/rbtbuilding-2048.webp 2048w"
+    imagesizes="(max-width: 900px) 100vw, 80vw" />
+  <link rel="stylesheet" href="assets/css/style.css?v=20261203-type" />
+  <link rel="stylesheet" href="assets/css/intro.css?v=20261022-apple3" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js" defer></script>
+  <script src="assets/js/intro.js?v=20261022-apple2" defer></script>
+</head>
+<body class="intro-page">
+  <a class="skip-link" href="index.html">Skip introduction and enter the website</a>
+  <svg class="intro-icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+    <symbol id="intro-arrow" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6" /></g></symbol>
+    <symbol id="intro-northeast" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12" /></g></symbol>
+    <symbol id="intro-down" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-6-6 6 6 6-6" /></g></symbol>
+    <symbol id="intro-prev" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7" /></g></symbol>
+    <symbol id="intro-next" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7" /></g></symbol>
+    <symbol id="intro-pause" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M8 5v14M16 5v14" /></g></symbol>
+    <symbol id="intro-play" viewBox="0 0 24 24"><path d="m8 4 12 8-12 8Z" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linejoin="round" /></symbol>
+  </defs></svg>
+
+  <header class="intro-header">
+    <a class="intro-brand" href="index.html" aria-label="RBT Bank — enter the website"><img src="assets/images/landing/rbt-logo-256.webp" alt="" width="256" height="256" /><span><strong>RBT BANK INC.</strong><small>A Rural Bank</small></span></a>
+    <div class="intro-header__actions"><a class="intro-skip" href="index.html">Skip intro <svg aria-hidden="true"><use href="#intro-northeast" /></svg></a><button class="intro-motion" type="button" data-intro-motion aria-label="Turn off animation" aria-pressed="false"><svg class="intro-motion__pause" aria-hidden="true"><use href="#intro-pause" /></svg><svg class="intro-motion__play" aria-hidden="true"><use href="#intro-play" /></svg></button></div>
+  </header>
+
+  <!-- Modelled on Apple's product pages (at the user's request): a hero
+       whose photograph tilts up and opens out as you scroll, then a
+       "Get the highlights" gallery of large panels. Everything shown is
+       the website's own content. Without JavaScript, with reduced motion,
+       or with the motion toggle off, it is one ordinary readable page. -->
+  <main id="main-content" class="intro">
+
+    <!-- Hero: the real Main Office building, revealed by scrolling. -->
+    <section class="intro-hero" id="welcome" aria-labelledby="intro-title">
+      <div class="intro-hero__pin">
+        <div class="intro-hero__copy">
+          <p class="intro-hero__eyebrow">RBT Bank, Inc. · Since 1966</p>
+          <h1 id="intro-title" class="intro-hero__title"><span>Open doors.</span> <span>New possibilities.</span></h1>
+          <p class="intro-hero__sub">Savings, loans, and everyday banking from a rural bank that grew up with our communities.</p>
+          <div class="intro-hero__actions">
+            <a class="intro-open" href="products-services.html#deposit-products">Open an Account Now <svg aria-hidden="true"><use href="#intro-arrow" /></svg></a>
+            <a class="intro-hero__hint" href="#highlights"><span><svg aria-hidden="true"><use href="#intro-down" /></svg></span>Scroll to explore</a>
+          </div>
+        </div>
+        <figure class="intro-hero__stage">
+          <div class="intro-hero__frame">
+            <img src="assets/images/landing/rbtbuilding-2048.webp"
+              srcset="assets/images/landing/rbtbuilding-800.webp 800w, assets/images/landing/rbtbuilding-1400.webp 1400w, assets/images/landing/rbtbuilding-2048.webp 2048w"
+              sizes="(max-width: 900px) 100vw, 80vw"
+              width="2048" height="1536" alt="RBT Bank’s Main Office building on Rizal Street, Talisayan, Misamis Oriental" fetchpriority="high" />
+          </div>
+          <figcaption class="intro-hero__caption"><strong>Main Office</strong><span>Rizal Street, Talisayan, Misamis Oriental</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Highlights gallery -->
+    <section class="intro-highlights" id="highlights" aria-labelledby="highlights-title">
+      <div class="intro-highlights__head">
+        <h2 id="highlights-title">Get the highlights.</h2>
+      </div>
+
+      <div class="intro-gallery" data-gallery>
+        <ul class="intro-gallery__track" data-gallery-track aria-label="Highlights">
+          <li class="intro-gallery__item" id="save" aria-label="1 of 5: Savings and deposits">
+            <article class="intro-card">
+              <div class="intro-card__body">
+                <p class="intro-card__eyebrow">Savings &amp; deposits</p>
+                <h3 class="intro-card__title">Small beginnings.<br />Bigger tomorrows.</h3>
+                <ul class="intro-card__list intro-card__list--two">
+                  <li><strong>Savings Deposit</strong><span>Safe and convenient savings for your future.</span></li>
+                  <li><strong>Time Deposit</strong><span>Higher returns for your long-term savings.</span></li>
+                </ul>
+                <p class="intro-card__note">Visit a branch to open a <b>Regular Savings</b> or <b>Basic Deposit Account</b>.</p>
+              </div>
+              <div class="intro-card__media"><img src="assets/images/home/deposit-coin-jar.jpg" width="677" height="1180" alt="A coin being dropped into a glass savings jar" loading="lazy" decoding="async" /></div>
+            </article>
+          </li>
+
+          <li class="intro-gallery__item" id="grow" aria-label="2 of 5: Loans">
+            <article class="intro-card">
+              <div class="intro-card__body">
+                <p class="intro-card__eyebrow">Loans</p>
+                <h3 class="intro-card__title">Big plans.<br />Local support.</h3>
+                <ul class="intro-card__list">
+                  <li><strong>Agricultural Loan</strong><span>For farming, aquaculture, and animal raising.</span></li>
+                  <li><strong>SME / Commercial Loan</strong><span>Working capital to start, sustain, or grow.</span></li>
+                  <li><strong>Microfinance Loan</strong><span>Small, accessible loans for microentrepreneurs.</span></li>
+                  <li><strong>Salary &amp; Pensioner’s Loans</strong><span>Convenient access to funds for employees and senior clients.</span></li>
+                </ul>
+              </div>
+              <div class="intro-card__media"><img src="assets/images/home/product-loans-agricultural.webp?v=20260904-farm-only" width="1000" height="1250" alt="A productive Philippine farm with healthy rice and vegetable crops, irrigation, and agricultural equipment" loading="lazy" decoding="async" /></div>
+            </article>
+          </li>
+
+          <li class="intro-gallery__item" id="services" aria-label="3 of 5: Everyday services">
+            <article class="intro-card">
+              <div class="intro-card__body">
+                <p class="intro-card__eyebrow">Everyday services</p>
+                <h3 class="intro-card__title">Life moves.<br />Move with it.</h3>
+                <ul class="intro-card__list intro-card__list--two">
+                  <li><strong>Remittances</strong><span>Receive money from your loved ones.</span></li>
+                  <li><strong>GCash &amp; Maya</strong><span>Cash in and cash out.</span></li>
+                  <li><strong>POS services</strong><span>Pay bills, cash in, cash out, and more.</span></li>
+                  <li><strong>MORESCO II payments</strong><span>At our Main Office and Salay Branch.</span></li>
+                  <li><strong>Loan Origination</strong><span>Apply through our digital channels.</span></li>
+                </ul>
+              </div>
+              <div class="intro-card__media"><img src="assets/images/landing/REMITTANCE.display.webp" width="900" height="1200" alt="An RBT Bank staff member showing PESONet on a phone" loading="lazy" decoding="async" /></div>
+            </article>
+          </li>
+
+          <li class="intro-gallery__item" id="branches" aria-label="4 of 5: Branch network">
+            <article class="intro-card intro-card--stat">
+              <div class="intro-card__body">
+                <p class="intro-card__eyebrow">Branch network</p>
+                <h3 class="intro-card__title">Always local.<br />Closer to you.</h3>
+                <p class="intro-card__stat"><strong data-count="13">13</strong><span>offices &amp; branches,<br />one familiar welcome.</span></p>
+              </div>
+              <div class="intro-card__directory">
+                <div>
+                  <h4>Branches</h4>
+                  <ul><li>Main Office, Talisayan</li><li>Jasaan</li><li>Salay</li><li>Cagayan de Oro</li><li>Maramag</li></ul>
+                </div>
+                <div>
+                  <h4>BLUs</h4>
+                  <ul><li>Gingoog</li><li>Camiguin</li><li>Butuan</li><li>Manolo Fortich</li><li>Claveria</li><li>Cagayan de Oro</li><li>Iligan</li><li>Kibawe</li><li>Surigao</li></ul>
+                </div>
+              </div>
+            </article>
+          </li>
+
+          <li class="intro-gallery__item" id="trust" aria-label="5 of 5: Regulated and insured">
+            <article class="intro-card intro-card--trust">
+              <div class="intro-card__body">
+                <p class="intro-card__eyebrow">Regulated &amp; insured</p>
+                <h3 class="intro-card__title">Banking you<br />can trust.</h3>
+                <p class="intro-card__text">Regulated by the Bangko Sentral ng Pilipinas. Deposits insured by PDIC up to &#8369;1 Million per depositor.</p>
+              </div>
+              <div class="intro-card__seals">
+                <img src="assets/images/shared/badges/bsp-logonew.webp" width="1424" height="1420" alt="Bangko Sentral ng Pilipinas" loading="lazy" decoding="async" />
+                <img src="assets/images/shared/badges/pdic%20logo.webp" width="1867" height="1998" alt="Philippine Deposit Insurance Corporation" loading="lazy" decoding="async" />
+              </div>
+            </article>
+          </li>
+        </ul>
+
+        <div class="intro-gallery__controls" data-gallery-controls hidden>
+          <div class="intro-gallery__dots" data-gallery-dots></div>
+          <div class="intro-gallery__arrows">
+            <button type="button" class="intro-gallery__arrow" data-gallery-prev aria-label="Previous highlight"><svg aria-hidden="true"><use href="#intro-prev" /></svg></button>
+            <button type="button" class="intro-gallery__arrow" data-gallery-next aria-label="Next highlight"><svg aria-hidden="true"><use href="#intro-next" /></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing: settling here continues to the homepage (intro.js). -->
+    <section class="intro-closing" id="enter" aria-labelledby="enter-title">
+      <p class="intro-closing__eyebrow">Your community. Your bank.</p>
+      <h2 id="enter-title" class="intro-closing__title">Your next chapter<br />starts here.</h2>
+      <p class="intro-closing__status" data-enter-status aria-live="polite"></p>
+      <p class="intro-closing__legal"><span>Regulated by the Bangko Sentral ng Pilipinas. Deposits insured by PDIC.</span><a href="privacy-policy.html">Privacy</a><a href="contact.html#consumer-assistance">Consumer assistance</a></p>
+    </section>
+  </main>
+</body>
+</html>

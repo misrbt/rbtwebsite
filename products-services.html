@@ -1,18 +1,10 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <!-- Google tag (gtag.js) — replace G-XXXXXXXXXX with your real GA4 Measurement ID -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() { dataLayer.push(arguments); }
-      gtag("js", new Date());
-      gtag("config", "G-XXXXXXXXXX");
-    </script>
-
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Products &amp; Services — RBT Bank, Inc.</title>
+    <link rel="icon" type="image/png" href="assets/images/shared/brand/favicon.png" />
     <meta
       name="description"
       content="Explore RBT Bank Inc.'s deposit products, loan products, and digital services — savings and time deposits, agricultural, SME, microfinance, pensioner's and salary loans, GCash and Maya cash in/out, remittances, POS, and MORESCO II bill payments."
@@ -29,7 +21,7 @@
       property="og:description"
       content="Explore RBT Bank Inc.'s deposit products, loan products, and digital services — savings and time deposits, agricultural, SME, microfinance, pensioner's and salary loans, GCash and Maya cash in/out, remittances, POS, and MORESCO II bill payments."
     />
-    <meta property="og:image" content="https://rbtbank.com/assets/images/rbt-logo.png" />
+    <meta property="og:image" content="https://rbtbank.com/assets/images/shared/brand/rbt-logo.png" />
 
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content="Products &amp; Services — RBT Bank, Inc." />
@@ -37,7 +29,7 @@
       name="twitter:description"
       content="Explore RBT Bank Inc.'s deposit products, loan products, and digital services — savings and time deposits, agricultural, SME, microfinance, pensioner's and salary loans, GCash and Maya cash in/out, remittances, POS, and MORESCO II bill payments."
     />
-    <meta name="twitter:image" content="https://rbtbank.com/assets/images/rbt-logo.png" />
+    <meta name="twitter:image" content="https://rbtbank.com/assets/images/shared/brand/rbt-logo.png" />
 
     <script type="application/ld+json">
     {
@@ -52,140 +44,198 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" />
     <link
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;500;600;700;800&family=Inter:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Inter:wght@200;400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=DM+Sans&family=Tinos:ital,wght@1,700&family=Archivo+Black&family=Charm:wght@400;700&display=swap"
       rel="stylesheet"
     />
 
     <link
       rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css"
-    />
+      href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" media="print" onload="this.media='all'" />
     <link
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
     />
 
-    <link rel="stylesheet" href="assets/css/style.css" />
-    <link rel="stylesheet" href="assets/css/nav.css" />
-    <link rel="stylesheet" href="assets/css/hero-carousel.css" />
-    <link rel="stylesheet" href="assets/css/products-services.css" />
-    <link rel="stylesheet" href="assets/css/footer.css" />
-    <link rel="stylesheet" href="assets/css/chatbot.css" />
-    <link rel="stylesheet" href="assets/css/responsive.css" />
-    <link rel="stylesheet" href="assets/css/animations.css" />
+    <link rel="stylesheet" href="assets/css/style.css?v=20261203-type" />
+    <link rel="stylesheet" href="assets/css/nav.css?v=20261202-gold" />
+    <link rel="stylesheet" href="assets/css/hero-carousel.css?v=20261022-smooth" />
+    <link rel="stylesheet" href="assets/css/products-services.css?v=20261223-times" />
+    <link rel="stylesheet" href="assets/css/footer.css?v=20261030-footer" />
+    <link rel="stylesheet" href="assets/css/site-chrome.css?v=20261223-lines3" />
+    <link rel="stylesheet" href="assets/css/chatbot.css?v=20261204-deploy" />
+    <link rel="stylesheet" href="assets/css/responsive.css?v=20261223-branches" />
+    <link rel="stylesheet" href="assets/css/animations.css?v=20261209-steady" />
   </head>
-  <body>
+  <body class="site-chrome">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
     <!-- ==================== Header / Navigation ==================== -->
-    <header class="site-header" data-site-header>
-      <nav class="site-nav container" aria-label="Primary">
-        <a href="index.html" class="site-nav__logo">
-          <img
-            src="assets/images/rbt-logo.png"
-            alt="RBT Bank, Inc. — A Rural Bank, est. 1966"
-          />
-          <span class="site-nav__logo-text">
-            <strong>RBT BANK INC.</strong>
-            <span>A Rural Bank</span>
-          </span>
+    <!-- Shared gold gradient for the line icons (all drawn on a 24x24 viewBox).
+       userSpaceOnUse so straight lines (zero-width boxes) still paint. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="hm-gold" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#c8923c" />
+        <stop offset=".45" stop-color="#ffe5a2" />
+        <stop offset=".7" stop-color="#efc771" />
+        <stop offset="1" stop-color="#b8873a" />
+      </linearGradient>
+      <linearGradient id="hm-gold-deep" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#7a5a22" />
+        <stop offset=".5" stop-color="#c39a4e" />
+        <stop offset="1" stop-color="#7a5a22" />
+      </linearGradient>
+    </defs>
+  </svg>
+  <!-- ==================== Top bar + Header ====================
+       Shared site header (2026-12-02), from the homepage redesign; styles in site-chrome.css.
+       All contact details are the real ones (see contact.html). -->
+  <div class="hm-topbar">
+    <div class="container hm-topbar__inner">
+      <p class="hm-topbar__item">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-7.58 7-12A7 7 0 0 0 5 9c0 4.42 7 12 7 12z" /><circle cx="12" cy="9" r="2.5" /></svg>
+        <span>Talisayan, Misamis Oriental<span class="hm-topbar__country">, Philippines</span></span>
+      </p>
+      <div class="hm-topbar__right">
+        <a class="hm-topbar__item" href="tel:+63885575115">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z" /></svg>
+          (088) 557-5115
         </a>
+        <a class="hm-topbar__item hm-topbar__email" href="mailto:headoffice@rbtbank.com">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 6-10 7L2 6" /></svg>
+          headoffice@rbtbank.com
+        </a>
+        <a class="hm-topbar__social" href="https://www.facebook.com/Rbtbankinc" target="_blank" rel="noopener" aria-label="RBT Bank on Facebook">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8.5V6.6c0-.9.6-1.1 1-1.1h2.6V1.6L14 1.6c-4 0-4.9 3-4.9 4.9v2H6.4v4h2.7V22H14v-9.5h3.3l.4-4H14z" /></svg>
+        </a>
+      </div>
+    </div>
+  </div>
 
-        <ul class="site-nav__links" data-nav-links>
-          <li><a href="index.html">Home</a></li>
-          <li><a href="about.html">About Us</a></li>
-          <li>
-            <a href="products-services.html" aria-current="page"
-              >Products &amp; Services</a
-            >
-          </li>
-          <li><a href="properties.html">Properties</a></li>
-          <li><a href="careers.html">Careers</a></li>
-          <li><a href="events.html">Events</a></li>
-          <li><a href="contact.html">Contact</a></li>
-        </ul>
+  <header class="site-header hm-header" data-site-header>
+    <nav class="site-nav container" aria-label="Primary">
+      <a href="index.html" class="site-nav__logo hm-logo">
+        <img src="assets/images/shared/brand/rbt-logo.png" srcset="assets/images/sized/shared-brand/rbt-logo-96-d4b1abc4.webp 96w, assets/images/sized/shared-brand/rbt-logo-160-d4b1abc4.webp 160w" sizes="(max-width: 600px) 12vw, (max-width: 1100px) 6vw, 50px" alt="RBT Bank, Inc. — A Rural Bank, est. 1966" />
+        <!-- Lettering styled like the bank's logo artwork: Arial Black name,
+             Monotype Corsiva "A Rural Bank" indented under "BANK". -->
+        <span class="site-nav__logo-text hm-logo__text">
+          <strong>RBT BANK, INC.</strong>
+          <span>A Rural Bank</span>
+        </span>
+      </a>
 
-        <button
-          class="site-nav__toggle"
-          type="button"
-          data-nav-toggle
-          aria-label="Toggle menu"
-          aria-expanded="false"
-        >
-          <svg
-            width="26"
-            height="26"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-          >
-            <line
-              class="site-nav__toggle-line site-nav__toggle-line--top"
-              x1="3"
-              y1="6"
-              x2="21"
-              y2="6"
-            />
-            <line
-              class="site-nav__toggle-line site-nav__toggle-line--mid"
-              x1="3"
-              y1="12"
-              x2="21"
-              y2="12"
-            />
-            <line
-              class="site-nav__toggle-line site-nav__toggle-line--bottom"
-              x1="3"
-              y1="18"
-              x2="21"
-              y2="18"
-            />
-          </svg>
-        </button>
-      </nav>
-    </header>
+      <ul class="site-nav__links" data-nav-links>
+        <li><a href="index.html">Home</a></li>
+        <li class="hm-nav__has-menu">
+          <a href="about.html">About Us
+            <svg class="hm-nav__chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+          </a>
+          <ul class="hm-nav__menu">
+            <li><a href="about.html#our-story">Our Story</a></li>
+            <li><a href="about.html#mission-vision">Mission &amp; Vision</a></li>
+            <li><a href="about.html#core-values">Core Values</a></li>
+            <li><a href="about.html#board">Board of Directors</a></li>
+          </ul>
+        </li>
+        <li class="hm-nav__has-menu">
+          <a href="products-services.html" aria-current="page">Products &amp; Services
+            <svg class="hm-nav__chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+          </a>
+          <ul class="hm-nav__menu">
+            <li><a href="products-services.html#deposit-products">Deposit Products</a></li>
+            <li><a href="products-services.html#loan-products">Loan Products</a></li>
+            <li><a href="products-services.html#digital-services">Digital &amp; Payment Services</a></li>
+            <li><a href="products-services.html#other-services">Other Services</a></li>
+          </ul>
+        </li>
+        <li><a href="properties.html">Properties</a></li>
+        <li class="hm-nav__has-menu">
+          <a href="careers.html">Careers
+            <svg class="hm-nav__chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+          </a>
+          <ul class="hm-nav__menu">
+            <li><a href="careers.html#why-join">Why Join RBT Bank</a></li>
+            <li><a href="careers.html#open-positions">Open Positions</a></li>
+            <li><a href="careers.html#apply">How to Apply</a></li>
+          </ul>
+        </li>
+        <li class="hm-nav__has-menu">
+          <a href="events.html">Events
+            <svg class="hm-nav__chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+          </a>
+          <ul class="hm-nav__menu">
+            <li><a href="events.html#highlights">Event Highlights</a></li>
+            <li><a href="events.html#timeline">Timeline of Events</a></li>
+            <li><a href="event-highlights.html">All Highlights</a></li>
+          </ul>
+        </li>
+        <li class="hm-nav__has-menu">
+          <a href="contact.html">Contact
+            <svg class="hm-nav__chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+          </a>
+          <ul class="hm-nav__menu">
+            <li><a href="contact.html#get-in-touch">Get in Touch</a></li>
+            <li><a href="contact.html#consumer-assistance">Customer Assistance</a></li>
+            <li><a href="contact.html#branches">Our Branches</a></li>
+            <li><a href="contact.html#branch-map">Branch Map</a></li>
+          </ul>
+        </li>
+      </ul>
 
-    <main>
+      <button class="site-nav__toggle" type="button" data-nav-toggle aria-label="Open menu" aria-expanded="false">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round">
+          <line class="site-nav__toggle-line site-nav__toggle-line--top" x1="3" y1="6" x2="21" y2="6" />
+          <line class="site-nav__toggle-line site-nav__toggle-line--mid" x1="3" y1="12" x2="21" y2="12" />
+          <line class="site-nav__toggle-line site-nav__toggle-line--bottom" x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+    </nav>
+  </header>
+
+    <main id="main-content" tabindex="-1">
       <!-- ==================== Products Hero ==================== -->
-      <section class="home-hero">
-        <button
-          type="button"
-          class="home-hero__arrow home-hero__arrow--prev"
-          data-hero-prev
-          aria-label="Previous slide"
-        >
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M15 18l-6-6 6-6" />
-          </svg>
-        </button>
-        <button
-          type="button"
-          class="home-hero__arrow home-hero__arrow--next"
-          data-hero-next
-          aria-label="Next slide"
-        >
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M9 6l6 6-6 6" />
-          </svg>
-        </button>
-
-        <div class="container">
-          <div class="swiper" data-hero-slider>
-            <div class="swiper-wrapper">
-              <div class="swiper-slide">
-                <div class="home-hero__slide home-hero__slide--banner">
-                  <img
-                    src="assets/images/products%20%26%20services/hero%201.webp"
-                    alt="Products &amp; Services — Banking solutions for every need. We provide a wide range of financial products and services designed to help you save, grow, borrow, and manage your money with ease and confidence."
-                    width="5100"
-                    height="1887"
-                  />
-                </div>
-              </div>
-            </div>
-            <div class="swiper-pagination"></div>
+      <!-- Photo with live text laid out like the bank's mockup; the page ribbon
+           lies on the one drawn in the photo. Styles: end of products-services.css. -->
+      <section class="products-hero" aria-labelledby="products-page-title">
+        <div class="products-hero__media">
+          <img fetchpriority="high"
+            src="assets/images/products-services/Sunset%20banking%20banner%20with%20clean%20left%20space.png" srcset="assets/images/sized/products-services/sunset-banking-banner-with-clean-left-space-640-46a04e13.jpg 640w, assets/images/sized/products-services/sunset-banking-banner-with-clean-left-space-900-46a04e13.jpg 900w, assets/images/sized/products-services/sunset-banking-banner-with-clean-left-space-1200-46a04e13.jpg 1200w, assets/images/sized/products-services/sunset-banking-banner-with-clean-left-space-1600-46a04e13.jpg 1600w, assets/images/sized/products-services/sunset-banking-banner-with-clean-left-space-2048-46a04e13.jpg 2048w" sizes="100vw"
+            alt="A smiling RBT Bank representative holding up a phone in front of the main building at sunset"
+            class="products-hero__photo"
+            width="2048"
+            height="768"
+          />
+          <div class="page-ribbon" aria-hidden="true">
+            <svg class="page-ribbon__art" viewBox="0 0 1440 120" preserveAspectRatio="none" focusable="false">
+              <defs>
+                <linearGradient id="pg-ribbon-gold" x1="0" y1="0" x2="1440" y2="0" gradientUnits="userSpaceOnUse">
+                  <stop offset="0" stop-color="#a97c36" />
+                  <stop offset="0.22" stop-color="#e6c983" />
+                  <stop offset="0.45" stop-color="#c39a52" />
+                  <stop offset="0.7" stop-color="#f3dfa8" />
+                  <stop offset="0.88" stop-color="#d1ad66" />
+                  <stop offset="1" stop-color="#9f7432" />
+                </linearGradient>
+                <linearGradient id="pg-ribbon-wedge" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#0a1f38" />
+                  <stop offset="1" stop-color="#14365c" />
+                </linearGradient>
+              </defs>
+              <path d="M0 78 C120 66 240 56 337 57 C480 58 620 80 741 84 C820 87 870 90 910 90 C1150 88 1330 50 1440 3 L1440 120 L0 120 Z" fill="url(#pg-ribbon-gold)" />
+              <path d="M944 100 C1150 96 1330 60 1440 24 L1440 57 C1300 80 1120 98 944 100 Z" fill="url(#pg-ribbon-wedge)" />
+              <path d="M0 78 C120 66 240 56 337 57 C480 58 620 80 741 84 C820 87 870 90 910 90 C1150 88 1330 50 1440 3" fill="none" stroke="#fff4d2" stroke-opacity="0.8" stroke-width="1.2" vector-effect="non-scaling-stroke" />
+              <path d="M0 108 C120 96 240 80 337 78 C480 76 620 90 741 93 C860 96 940 108 1011 111 C1180 116 1330 92 1440 63 L1440 120 L0 120 Z" fill="#f6f4ef" />
+              <path d="M0 108 C120 96 240 80 337 78 C480 76 620 90 741 93 C860 96 940 108 1011 111 C1180 116 1330 92 1440 63" fill="none" stroke="#8a6526" stroke-opacity="0.35" stroke-width="1" vector-effect="non-scaling-stroke" />
+            </svg>
           </div>
+        </div>
+        <div class="products-hero__content">
+          <h1 id="products-page-title" class="products-hero__title">Products &amp; <span>Services</span></h1>
+          <span class="products-hero__rule" aria-hidden="true"></span>
+          <p class="products-hero__kicker">Banking solutions for every need</p>
+          <p class="products-hero__body">We provide a wide range of financial products and services designed to help you save, grow, borrow, and manage your money with ease and confidence.</p>
         </div>
       </section>
 
@@ -213,7 +263,10 @@
           </div>
 
           <div class="products-deposit__grid" data-aos="fade-left">
-            <article class="product-tile" data-hover-lift>
+            <button type="button" class="product-tile" data-hover-lift data-requirements-toggle
+              data-requirements-title="Savings Deposit — Requirements to Open an Account"
+              data-requirements-kind="savings"
+              aria-haspopup="dialog">
               <span class="product-tile__icon" aria-hidden="true">
                 <svg width="64" height="64" viewBox="0 0 24 24">
                   <ellipse cx="10.5" cy="14.5" rx="8" ry="5.8" fill="currentColor" />
@@ -222,7 +275,7 @@
                   <rect x="5.5" y="19.5" width="2" height="3" rx="1" fill="currentColor" />
                   <rect x="13.5" y="19.5" width="2" height="3" rx="1" fill="currentColor" />
                   <circle cx="17" cy="9" r="4" fill="currentColor" stroke="var(--color-white)" stroke-width="1" />
-                  <text x="17" y="10.7" font-family="Poppins, sans-serif" font-size="5" font-weight="700" fill="var(--color-white)" text-anchor="middle">$</text>
+                  <text x="17" y="10.7" font-family="Inter, sans-serif" font-size="5" font-weight="700" fill="var(--color-white)" text-anchor="middle">$</text>
                 </svg>
               </span>
               <div class="product-tile__body">
@@ -232,9 +285,12 @@
               <span class="product-tile__arrow" aria-hidden="true">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6" /></svg>
               </span>
-            </article>
+            </button>
 
-            <article class="product-tile" data-hover-lift>
+            <button type="button" class="product-tile" data-hover-lift data-requirements-toggle
+              data-requirements-title="Time Deposit — Requirements to Open an Account"
+              data-requirements-kind="time"
+              aria-haspopup="dialog">
               <span class="product-tile__icon" aria-hidden="true">
                 <svg width="64" height="64" viewBox="0 0 24 24">
                   <circle cx="10" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2" />
@@ -252,8 +308,11 @@
               <span class="product-tile__arrow" aria-hidden="true">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6" /></svg>
               </span>
-            </article>
+            </button>
           </div>
+          <p class="product-disclosure" role="note">
+            Opening amounts, interest rates, fees, product availability, and documentary requirements may change. Please request the current product disclosure and terms from an RBT Bank branch before opening an account. Deposits are insured by PDIC up to ₱1 Million per depositor. Loans, remittances, and other non-deposit services are not deposits and are not covered by deposit insurance.
+          </p>
         </div>
       </section>
 
@@ -290,12 +349,13 @@
               <div class="swiper-wrapper">
                 <div class="swiper-slide">
                   <a class="loan-card" href="loan-products.html#agricultural-loan" data-aos="fade-up" aria-label="Agricultural Loan — view details">
-                    <span class="loan-card__icon" aria-hidden="true">
-                      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M12 20v-7" />
-                        <path d="M12 13C7.5 13 5 10 5 6c3.5 0 6 2 7 5" />
-                        <path d="M12 13c4.5 0 7-3 7-7-3.5 0-6 2-7 5" />
-                        <path d="M4 17c0 2.5 3.6 4.5 8 4.5s8-2 8-4.5" />
+                    <span class="loan-card__icon loan-card__icon--agriculture" aria-hidden="true">
+                      <svg width="50" height="50" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M26 27V13" />
+                        <path d="M26 20c-7 0-11-4.3-11-10 6.1 0 10.1 3.2 11 8.5" />
+                        <path d="M26 17c6.3 0 10-3.7 10-8.5-5.4 0-9.1 2.7-10 7.1" />
+                        <path d="M5 29.5h7.5c2.3 0 4.4.8 6.1 2.3l2.1 1.8h8.8c1.7 0 3 1.3 3 3H19.8" />
+                        <path d="m5 28-2.5 11 7 1.5 1.2-3.8 13.1 4.1c2.2.7 4.5.3 6.4-1l13.3-9.2c-1.8-2-4.8-2.4-7-.9l-5.6 3.8" />
                       </svg>
                     </span>
                     <h3>Agricultural Loan</h3>
@@ -306,12 +366,14 @@
 
                 <div class="swiper-slide">
                   <a class="loan-card" href="loan-products.html#sme-commercial-loan" data-aos="fade-up" data-aos-delay="50" aria-label="SME / Commercial Loan — view details">
-                    <span class="loan-card__icon" aria-hidden="true">
-                      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M4 8 5 4h14l1 4" />
-                        <path d="M4 8a2 2 0 0 0 4 0 2 2 0 0 0 4 0 2 2 0 0 0 4 0 2 2 0 0 0 4 0" />
-                        <path d="M5 8v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8" />
-                        <path d="M9 19v-5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v5" />
+                    <span class="loan-card__icon loan-card__icon--business" aria-hidden="true">
+                      <svg width="50" height="50" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M7 17 10 8h28l3 9" />
+                        <path d="M7 17c0 3 2.2 5 5 5s5-2 5-5c0 3 2.2 5 5 5s5-2 5-5c0 3 2.2 5 5 5s5-2 5-5c0 3 2.2 5 5 5" />
+                        <path d="M9 22v18h30V22" />
+                        <path d="M19 40V28h10v12" />
+                        <path d="M13 28h3M32 28h3" />
+                        <path d="M5 40h38" />
                       </svg>
                     </span>
                     <h3>SME / Commercial Loan</h3>
@@ -322,13 +384,15 @@
 
                 <div class="swiper-slide">
                   <a class="loan-card" href="loan-products.html#microfinance-loan" data-aos="fade-up" data-aos-delay="100" aria-label="Microfinance Loan — view details">
-                    <span class="loan-card__icon" aria-hidden="true">
-                      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                        <circle cx="12" cy="15" r="6.5" />
-                        <path d="M9.5 15h5" />
-                        <path d="M12 8.5V4" />
-                        <path d="M12 4c-1.8 0-3 1.3-3 3 1.8 0 3-1.3 3-3Z" fill="currentColor" stroke="none" />
-                        <path d="M12 4c1.8 0 3 1.3 3 3-1.8 0-3-1.3-3-3Z" fill="currentColor" stroke="none" />
+                    <span class="loan-card__icon loan-card__icon--microfinance" aria-hidden="true">
+                      <svg width="50" height="50" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="34" cy="15" r="8" />
+                        <path d="M34 10.5v9M37 12.2c-.8-1.1-5-1.2-5 .9 0 2.6 5 1.1 5 3.7 0 2.1-4.2 2-5 .9" />
+                        <path d="M20 30V18" />
+                        <path d="M20 24c-5.8 0-9-3.6-9-8.4 5 0 8.2 2.7 9 7" />
+                        <path d="M20 22c4.7 0 7.5-2.9 7.5-6.7-4 0-6.8 2.2-7.5 5.6" />
+                        <path d="M4 31h8c2 0 3.8.7 5.3 2l2 1.7h8.2c1.5 0 2.7 1.2 2.7 2.7H18.8" />
+                        <path d="m4 30-2 10 6 1.3 1-3.1 12.2 3.7c2 .6 4 .3 5.7-.8L42 31c-1.7-2-4.5-2.3-6.5-.9l-5.3 3.6" />
                       </svg>
                     </span>
                     <h3>Microfinance Loan</h3>
@@ -339,14 +403,15 @@
 
                 <div class="swiper-slide">
                   <a class="loan-card" href="loan-products.html#pensioners-loan" data-aos="fade-up" data-aos-delay="150" aria-label="Pensioner's Loan — view details">
-                    <span class="loan-card__icon" aria-hidden="true">
-                      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M9 3v8" />
-                        <path d="M9 3c2-1 4-1 6 0" />
-                        <path d="M15 3v8" />
-                        <path d="M7 11h10" />
-                        <path d="M8 11v3.5M16 11v3.5" />
-                        <path d="M4 17c2.5-2.5 13.5-2.5 16 0" />
+                    <span class="loan-card__icon loan-card__icon--pension" aria-hidden="true">
+                      <svg width="50" height="50" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 18h21l-2 24H11L9 18Z" />
+                        <path d="M12 18v-5h15v5" />
+                        <path d="M15 13V9h9v4" />
+                        <circle cx="19.5" cy="29" r="5.5" />
+                        <path d="M19.5 25.5v7M22 27c-.7-1-4-.9-4 .7 0 2 4 .9 4 2.8 0 1.6-3.3 1.6-4 .7" />
+                        <path d="M38 42V15.5a5 5 0 0 0-10 0" />
+                        <path d="M34 42h8" />
                       </svg>
                     </span>
                     <h3>Pensioner's Loan</h3>
@@ -357,11 +422,13 @@
 
                 <div class="swiper-slide">
                   <a class="loan-card" href="loan-products.html#salary-loan" data-aos="fade-up" data-aos-delay="200" aria-label="Salary Loan — view details">
-                    <span class="loan-card__icon" aria-hidden="true">
-                      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M3 16c2.5-1.3 5-1.3 6.5-.3l2 1.3c1 .6 2 .6 3 0l3.5-2.3" />
-                        <circle cx="12" cy="7" r="4" />
-                        <path d="M10.3 7h3.4" />
+                    <span class="loan-card__icon loan-card__icon--salary" aria-hidden="true">
+                      <svg width="50" height="50" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="17" y="8" width="25" height="18" rx="2" />
+                        <path d="M21 13h17M21 21h7" />
+                        <circle cx="34.5" cy="20" r="3" />
+                        <path d="M4 29h8c2 0 3.8.7 5.3 2l2.2 1.8h8.2c1.6 0 2.8 1.2 2.8 2.8H18.8" />
+                        <path d="m4 28-2 11 6.5 1.3 1.1-3.5 12.8 4c2.1.7 4.4.3 6.2-.9L44 29.5c-1.7-2-4.8-2.4-6.9-.9l-6.7 4.6" />
                       </svg>
                     </span>
                     <h3>Salary Loan</h3>
@@ -382,27 +449,43 @@
             <div class="products-extra__box-head">
               <img
                 class="products-extra__box-illustration"
-                src="assets/images/products%20%26%20services/digital-services-illustration.png"
-                alt="Hands typing on a mobile banking app"
+                src="assets/images/products-services/digital-services-illustration.webp"
+                alt="A person using a mobile device for digital financial services"
                 width="490"
                 height="505"
                 loading="lazy"
               />
               <div>
-                <h2>Digital Services</h2>
+                <h2>Digital &amp; Payment Services</h2>
                 <span class="section-heading__rule section-heading__rule--left" aria-hidden="true"></span>
-                <p>Simple, secure, and within your reach.</p>
+                <p>In-branch services and an external online loan-application channel.</p>
               </div>
             </div>
 
             <div class="products-extra__items">
               <div class="products-extra__item">
-                <span class="products-extra__item-icon" aria-hidden="true">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="5" y="3" width="12" height="16" rx="2" />
-                    <path d="M8 8h6M8 11h6M8 14h4" />
-                    <circle cx="17" cy="17" r="4" />
-                    <path d="M17 15.5V17l1 1" />
+                <span class="products-extra__item-icon products-extra__item-icon--object" aria-hidden="true">
+                  <svg width="64" height="64" viewBox="0 0 64 64">
+                    <defs>
+                      <linearGradient id="lo-body" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f4aa0" /><stop offset="1" stop-color="#102c4b" /></linearGradient>
+                      <linearGradient id="lo-screen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" /><stop offset="1" stop-color="#e3f3fa" /></linearGradient>
+                      <linearGradient id="lo-badge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c5a15b" /><stop offset="1" stop-color="#55718b" /></linearGradient>
+                    </defs>
+                    <ellipse cx="31" cy="59.5" rx="16" ry="2.6" fill="#102c4b" opacity="0.16" />
+                    <rect x="18" y="5" width="28" height="52" rx="6" fill="#02033f" />
+                    <rect x="16" y="3.5" width="28" height="52" rx="6" fill="url(#lo-body)" />
+                    <rect x="18.5" y="8" width="23" height="42" rx="2.5" fill="url(#lo-screen)" />
+                    <rect x="26.5" y="5.2" width="7" height="1.4" rx="0.7" fill="#010230" />
+                    <rect x="21" y="11" width="18" height="5" rx="1.2" fill="#55718b" />
+                    <path d="M23 13.5h9" fill="none" stroke="#ffffff" stroke-width="1.3" stroke-linecap="round" />
+                    <rect x="21" y="19" width="18" height="3.6" rx="1" fill="#ffffff" stroke="#b9dbea" stroke-width="0.6" />
+                    <rect x="21" y="24.6" width="18" height="3.6" rx="1" fill="#ffffff" stroke="#b9dbea" stroke-width="0.6" />
+                    <rect x="21" y="30.2" width="12" height="3.6" rx="1" fill="#ffffff" stroke="#b9dbea" stroke-width="0.6" />
+                    <rect x="21" y="38" width="18" height="5" rx="2.5" fill="#c5a15b" />
+                    <path d="M26.5 40.5h7" fill="none" stroke="#ffffff" stroke-width="1.3" stroke-linecap="round" />
+                    <rect x="16.5" y="4" width="11" height="50" rx="5.5" fill="#ffffff" opacity="0.08" />
+                    <circle cx="46" cy="44" r="9" fill="url(#lo-badge)" stroke="#ffffff" stroke-width="1.6" />
+                    <path d="M42 44.2l2.8 2.8 5.4-5.6" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
                   </svg>
                 </span>
                 <h4>Loan Origination</h4>
@@ -410,30 +493,50 @@
               </div>
 
               <div class="products-extra__item">
-                <span class="products-extra__item-icon" aria-hidden="true">
-                  <img
-                    class="products-extra__brand-logo products-extra__brand-logo--round"
-                    src="assets/images/products%20%26%20services/GCASH.jpg"
-                    alt="GCash"
-                    width="1200"
-                    height="1200"
-                    loading="lazy"
-                  />
+                <span class="products-extra__item-icon products-extra__item-icon--object" aria-hidden="true">
+                  <svg width="64" height="64" viewBox="0 0 64 64">
+                    <defs>
+                      <linearGradient id="gc-body" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f4aa0" /><stop offset="1" stop-color="#102c4b" /></linearGradient>
+                      <linearGradient id="gc-badge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c5a15b" /><stop offset="1" stop-color="#55718b" /></linearGradient>
+                      <clipPath id="gc-logo"><rect x="19.5" y="12" width="21" height="21" rx="5" /></clipPath>
+                    </defs>
+                    <ellipse cx="31" cy="59.5" rx="16" ry="2.6" fill="#102c4b" opacity="0.16" />
+                    <rect x="18" y="5" width="28" height="52" rx="6" fill="#02033f" />
+                    <rect x="16" y="3.5" width="28" height="52" rx="6" fill="url(#gc-body)" />
+                    <rect x="18.5" y="8" width="23" height="42" rx="2.5" fill="#0a5bd6" />
+                    <rect x="26.5" y="5.2" width="7" height="1.4" rx="0.7" fill="#010230" />
+                    <image href="assets/images/products-services/GCASH.jpg" x="19.5" y="12" width="21" height="21" preserveAspectRatio="xMidYMid slice" clip-path="url(#gc-logo)" />
+                    <rect x="21" y="35" width="18" height="2.4" rx="1.2" fill="#ffffff" opacity="0.55" />
+                    <rect x="23.5" y="39.5" width="13" height="2.4" rx="1.2" fill="#ffffff" opacity="0.35" />
+                    <rect x="16.5" y="4" width="11" height="50" rx="5.5" fill="#ffffff" opacity="0.08" />
+                    <circle cx="46" cy="44" r="9" fill="url(#gc-badge)" stroke="#ffffff" stroke-width="1.6" />
+                    <path d="M43.2 47.5v-7m0 0-2.2 2.2m2.2-2.2 2.2 2.2M48.8 40.5v7m0 0-2.2-2.2m2.2 2.2 2.2-2.2" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
                 </span>
                 <h4>GCash</h4>
                 <p>Cash in and cash out for your convenience.</p>
               </div>
 
               <div class="products-extra__item">
-                <span class="products-extra__item-icon" aria-hidden="true">
-                  <img
-                    class="products-extra__brand-logo products-extra__brand-logo--round"
-                    src="assets/images/products%20%26%20services/maya.jpg"
-                    alt="Maya"
-                    width="600"
-                    height="338"
-                    loading="lazy"
-                  />
+                <span class="products-extra__item-icon products-extra__item-icon--object" aria-hidden="true">
+                  <svg width="64" height="64" viewBox="0 0 64 64">
+                    <defs>
+                      <linearGradient id="maya-body" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f4aa0" /><stop offset="1" stop-color="#102c4b" /></linearGradient>
+                      <linearGradient id="maya-badge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c5a15b" /><stop offset="1" stop-color="#55718b" /></linearGradient>
+                      <clipPath id="maya-logo"><rect x="19" y="15" width="22" height="13" rx="2" /></clipPath>
+                    </defs>
+                    <ellipse cx="31" cy="59.5" rx="16" ry="2.6" fill="#102c4b" opacity="0.16" />
+                    <rect x="18" y="5" width="28" height="52" rx="6" fill="#02033f" />
+                    <rect x="16" y="3.5" width="28" height="52" rx="6" fill="url(#maya-body)" />
+                    <rect x="18.5" y="8" width="23" height="42" rx="2.5" fill="#0b0b0b" />
+                    <rect x="26.5" y="5.2" width="7" height="1.4" rx="0.7" fill="#010230" />
+                    <image href="assets/images/products-services/maya.jpg" x="19" y="15" width="22" height="13" preserveAspectRatio="xMidYMid meet" clip-path="url(#maya-logo)" />
+                    <rect x="21" y="35" width="18" height="2.4" rx="1.2" fill="#ffffff" opacity="0.55" />
+                    <rect x="23.5" y="39.5" width="13" height="2.4" rx="1.2" fill="#ffffff" opacity="0.35" />
+                    <rect x="16.5" y="4" width="11" height="50" rx="5.5" fill="#ffffff" opacity="0.08" />
+                    <circle cx="46" cy="44" r="9" fill="url(#maya-badge)" stroke="#ffffff" stroke-width="1.6" />
+                    <path d="M43.2 47.5v-7m0 0-2.2 2.2m2.2-2.2 2.2 2.2M48.8 40.5v7m0 0-2.2-2.2m2.2 2.2 2.2-2.2" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
                 </span>
                 <h4>Maya</h4>
                 <p>Cash in and cash out for your convenience.</p>
@@ -445,7 +548,7 @@
             <div class="products-extra__box-head">
               <img
                 class="products-extra__box-illustration"
-                src="assets/images/products%20%26%20services/other-services-illustration.png"
+                src="assets/images/products-services/other-services-illustration.jpg" srcset="assets/images/sized/products-services/other-services-illustration-160-ca815403.jpg 160w, assets/images/sized/products-services/other-services-illustration-256-ca815403.jpg 256w, assets/images/sized/products-services/other-services-illustration-400-ca815403.jpg 400w" sizes="(max-width: 600px) 20vw, (max-width: 1100px) 16vw, 124px"
                 alt="POS payment terminal with an approved transaction receipt"
                 width="500"
                 height="505"
@@ -461,11 +564,28 @@
             <div class="products-extra__items">
               <div class="products-extra__item">
                 <span id="remittance" class="products-extra__anchor" aria-hidden="true"></span>
-                <span class="products-extra__item-icon" aria-hidden="true">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M2 12h9" />
-                    <path d="M8 7l5 5-5 5" />
-                    <circle cx="19" cy="12" r="3" />
+                <span class="products-extra__item-icon products-extra__item-icon--object" aria-hidden="true">
+                  <svg width="64" height="64" viewBox="0 0 64 64">
+                    <defs>
+                      <linearGradient id="rem-note" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c5a15b" /><stop offset="1" stop-color="#55718b" /></linearGradient>
+                      <linearGradient id="rem-note-back" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e2cc9b" /><stop offset="1" stop-color="#3fa3d1" /></linearGradient>
+                      <linearGradient id="rem-env" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" /><stop offset="1" stop-color="#d7e6f3" /></linearGradient>
+                      <linearGradient id="rem-badge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c5a15b" /><stop offset="1" stop-color="#102c4b" /></linearGradient>
+                    </defs>
+                    <ellipse cx="32" cy="59.5" rx="20" ry="2.6" fill="#102c4b" opacity="0.16" />
+                    <rect x="8" y="27" width="48" height="29" rx="4" fill="#b7cde4" />
+                    <rect x="15" y="12" width="34" height="21" rx="2.5" fill="url(#rem-note-back)" transform="rotate(7 32 24)" />
+                    <g transform="rotate(-8 32 24)">
+                      <rect x="13" y="11" width="36" height="22" rx="2.5" fill="url(#rem-note)" />
+                      <rect x="15.5" y="13.5" width="31" height="17" rx="1.5" fill="none" stroke="#f6f4ef" stroke-width="0.8" opacity="0.8" />
+                      <circle cx="31" cy="22" r="5.2" fill="#f6f4ef" />
+                      <text x="31" y="25" font-family="Inter, sans-serif" font-size="8" font-weight="800" fill="#102c4b" text-anchor="middle">&#8369;</text>
+                    </g>
+                    <path d="M8 33 32 46l24-13v19a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4Z" fill="url(#rem-env)" />
+                    <path d="M8.5 54.5 25.5 42M55.5 54.5 38.5 42" fill="none" stroke="#c2d5e8" stroke-width="1" />
+                    <path d="M8 33 32 46l24-13" fill="none" stroke="#ffffff" stroke-width="1.2" opacity="0.9" />
+                    <circle cx="51" cy="12" r="8" fill="url(#rem-badge)" />
+                    <path d="M47.5 8.5l6 6M53.5 9.5v5h-5" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
                   </svg>
                 </span>
                 <h4>Remittances</h4>
@@ -473,11 +593,33 @@
               </div>
 
               <div class="products-extra__item">
-                <span class="products-extra__item-icon" aria-hidden="true">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="6" y="3" width="12" height="18" rx="2" />
-                    <rect x="8" y="5" width="8" height="5" rx="1" />
-                    <path d="M8 13h.01M12 13h.01M16 13h.01M8 16h.01M12 16h.01M16 16h.01" />
+                <span class="products-extra__item-icon products-extra__item-icon--object" aria-hidden="true">
+                  <svg width="64" height="64" viewBox="0 0 64 64">
+                    <defs>
+                      <linearGradient id="pos-body" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f4aa0" /><stop offset="0.55" stop-color="#0b1f6b" /><stop offset="1" stop-color="#102c4b" /></linearGradient>
+                      <linearGradient id="pos-screen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6f4ef" /><stop offset="1" stop-color="#c5a15b" /></linearGradient>
+                      <linearGradient id="pos-key" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" /><stop offset="1" stop-color="#c9d8ea" /></linearGradient>
+                      <linearGradient id="pos-paper" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" /><stop offset="1" stop-color="#e2ecf6" /></linearGradient>
+                    </defs>
+                    <ellipse cx="33" cy="59.5" rx="17" ry="2.6" fill="#102c4b" opacity="0.18" />
+                    <path d="M22 6.5 24.5 4.5 27 6.5 29.5 4.5 32 6.5 34.5 4.5 37 6.5 39.5 4.5 42 6.5V21H22Z" fill="url(#pos-paper)" stroke="#c9d8e8" stroke-width="0.6" />
+                    <path d="M25.5 10.5h13M25.5 13.5h9M25.5 16.5h13" fill="none" stroke="#e2cc9b" stroke-width="1.2" stroke-linecap="round" />
+                    <rect x="16" y="17.5" width="34" height="41" rx="7" fill="#02033f" />
+                    <rect x="14" y="15.5" width="34" height="41" rx="7" fill="url(#pos-body)" />
+                    <rect x="15.5" y="17" width="31" height="9" rx="5" fill="#ffffff" opacity="0.1" />
+                    <rect x="20" y="17.5" width="22" height="2" rx="1" fill="#010230" />
+                    <rect x="19" y="22" width="24" height="13" rx="2.5" fill="url(#pos-screen)" />
+                    <path d="M21.5 22h9l-5.5 13h-3.5a2.5 2.5 0 0 1-2.5-2.5v-8a2.5 2.5 0 0 1 2.5-2.5Z" fill="#ffffff" opacity="0.28" />
+                    <path d="M26.5 28.5l3 3 6-6" fill="none" stroke="#102c4b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    <rect x="19.5" y="38" width="6" height="3.4" rx="1.2" fill="url(#pos-key)" />
+                    <rect x="28" y="38" width="6" height="3.4" rx="1.2" fill="url(#pos-key)" />
+                    <rect x="36.5" y="38" width="6" height="3.4" rx="1.2" fill="url(#pos-key)" />
+                    <rect x="19.5" y="43" width="6" height="3.4" rx="1.2" fill="url(#pos-key)" />
+                    <rect x="28" y="43" width="6" height="3.4" rx="1.2" fill="url(#pos-key)" />
+                    <rect x="36.5" y="43" width="6" height="3.4" rx="1.2" fill="url(#pos-key)" />
+                    <rect x="19.5" y="48" width="6" height="3.4" rx="1.2" fill="#e5484d" />
+                    <rect x="28" y="48" width="6" height="3.4" rx="1.2" fill="#e2cc9b" />
+                    <rect x="36.5" y="48" width="6" height="3.4" rx="1.2" fill="#2fb36d" />
                   </svg>
                 </span>
                 <h4>POS</h4>
@@ -485,9 +627,28 @@
               </div>
 
               <div class="products-extra__item">
-                <span class="products-extra__item-icon" aria-hidden="true">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M13 3 4 14h6l-1 7 9-11h-6l1-7Z" />
+                <span class="products-extra__item-icon products-extra__item-icon--object" aria-hidden="true">
+                  <svg width="64" height="64" viewBox="0 0 64 64">
+                    <defs>
+                      <linearGradient id="mor-paper" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" /><stop offset="1" stop-color="#e2ecf6" /></linearGradient>
+                      <radialGradient id="mor-glow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#c5a15b" stop-opacity="0.5" /><stop offset="1" stop-color="#c5a15b" stop-opacity="0" /></radialGradient>
+                      <radialGradient id="mor-glass" cx="0.4" cy="0.35" r="0.7"><stop offset="0" stop-color="#ffffff" /><stop offset="0.55" stop-color="#f6f4ef" /><stop offset="1" stop-color="#7fd3ea" /></radialGradient>
+                      <linearGradient id="mor-metal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8fa3b8" /><stop offset="0.4" stop-color="#eef3f8" /><stop offset="1" stop-color="#7a8ea4" /></linearGradient>
+                    </defs>
+                    <ellipse cx="32" cy="59.5" rx="19" ry="2.6" fill="#102c4b" opacity="0.16" />
+                    <g transform="rotate(-10 22 36)">
+                      <rect x="7" y="16" width="27" height="38" rx="3" fill="url(#mor-paper)" stroke="#d0deeb" stroke-width="0.6" />
+                      <rect x="10.5" y="20" width="12" height="3.2" rx="1" fill="#55718b" />
+                      <path d="M10.5 27h19M10.5 31h14M10.5 35h19M10.5 39h10" fill="none" stroke="#e2cc9b" stroke-width="1.4" stroke-linecap="round" />
+                      <rect x="10.5" y="44.5" width="20" height="5" rx="1.2" fill="#f6f4ef" />
+                    </g>
+                    <circle cx="41" cy="24" r="21" fill="url(#mor-glow)" />
+                    <path d="M41 7a13 13 0 0 1 13 13c0 5-3 8-5.5 11-1.3 1.6-1.8 3-1.8 4.5H35.3c0-1.5-.5-2.9-1.8-4.5C31 28 28 25 28 20A13 13 0 0 1 41 7Z" fill="url(#mor-glass)" stroke="#7fd3ea" stroke-width="0.8" />
+                    <path d="M42.6 12.5 36.8 22h4.6l-2.1 8.5 6.9-10.6h-4.7l2.1-7.4Z" fill="#55718b" />
+                    <path d="M33.5 15.5a9 9 0 0 1 5-4.2" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.95" />
+                    <rect x="35" y="35.5" width="12" height="9.5" rx="1.6" fill="url(#mor-metal)" />
+                    <path d="M35 38.6h12M35 41.8h12" fill="none" stroke="#6f8399" stroke-width="0.8" />
+                    <path d="M37.5 45h7l-1.6 3.2h-3.8Z" fill="#102c4b" />
                   </svg>
                 </span>
                 <h4>MORESCO II Payments</h4>
@@ -556,141 +717,113 @@
       </section>
     </main>
 
-    <!-- ==================== Footer ==================== -->
-    <footer class="site-footer">
-      <div class="container site-footer__top">
-        <div class="site-footer__col">
-          <div class="site-footer__brand">
-            <img
-              src="assets/images/rbt-logo.png"
-              alt="RBT Bank, Inc. — A Rural Bank, est. 1966"
-              class="site-footer__seal"
-            />
-            <div>
-              <h4 class="site-footer__brand-name">RBT BANK INC., A Rural Bank</h4>
-              <p class="site-footer__tagline">We are blessed to bless</p>
-            </div>
-          </div>
-          <p>
-            RBT BANK INC., A Rural Bank is regulated by the Bangko Sentral ng
-            Pilipinas.
-            <a href="https://www.bsp.gov.ph" target="_blank" rel="noopener"
-              >https://www.bsp.gov.ph</a
-            >
-          </p>
-          <span class="site-footer__rule" aria-hidden="true"></span>
-          <p>
-            For concerns, please reach us through any of the channels listed in
-            the <a href="contact.html">RBT BANK</a> page
-          </p>
-          <a href="contact.html" class="btn btn--primary site-footer__contact-btn">
+    <!-- ==================== Account Opening Requirements Modal ====================
+           Opened by [data-requirements-toggle]. initRequirementsModal() in
+           main.js adjusts the initial-deposit rows for the selected account. -->
+    <div class="requirements-modal" data-requirements-modal hidden>
+      <div class="requirements-modal__backdrop" data-requirements-modal-close></div>
+      <div class="requirements-modal__panel" role="dialog" aria-modal="true" aria-label="Account opening requirements">
+        <div class="requirements-modal__header">
+          <span class="requirements-modal__title" data-requirements-modal-title>Requirements to Open an Account</span>
+          <button type="button" class="requirements-modal__close" data-requirements-modal-close aria-label="Close">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M4 13a8 8 0 0 1 16 0" />
-              <rect x="2" y="13" width="5" height="7" rx="1.5" />
-              <rect x="17" y="13" width="5" height="7" rx="1.5" />
-              <path d="M20 20v1a2 2 0 0 1-2 2h-4" />
+              <path d="M6 6l12 12M18 6L6 18" />
             </svg>
-            Contact Us <span aria-hidden="true">&gt;</span>
+          </button>
+        </div>
+        <div class="requirements-modal__body">
+          <ul class="requirements-modal__list">
+            <li>2 pcs. 1&times;1 ID picture</li>
+            <li>2 valid IDs (photocopy) with specimen signature</li>
+            <li>TIN / GSIS / SSS No.</li>
+          </ul>
+          <p class="requirements-modal__label" data-requirements-deposit-label>Initial Deposit</p>
+          <dl class="requirements-modal__deposits" data-requirements-deposits>
+            <div class="requirements-modal__deposit">
+              <dt>Regular Savings</dt>
+              <dd>&#8369;500.00</dd>
+            </div>
+            <div class="requirements-modal__deposit">
+              <dt>BDA <span>(Basic Deposit Account)</span></dt>
+              <dd>&#8369;100.00</dd>
+            </div>
+          </dl>
+        </div>
+        <div class="requirements-modal__footer">
+          <a href="contact.html#branches" class="btn btn--navy">
+            Visit a Branch to Open <span aria-hidden="true">&gt;</span>
           </a>
         </div>
+      </div>
+    </div>
 
-        <div class="site-footer__divider" aria-hidden="true"></div>
-
-        <div class="site-footer__col">
-          <h5>Quick Links</h5>
-          <span class="site-footer__rule" aria-hidden="true"></span>
-          <ul class="site-footer__links">
-            <li>
-              <a href="products-services.html">
-                Products &amp; Services
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
-              </a>
-            </li>
-            <li>
-              <a href="properties.html">
-                Properties
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
-              </a>
-            </li>
-            <li>
-              <a href="index.html#apply-online">
-                Apply for a loan online
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
-              </a>
-            </li>
-            <li>
-              <a href="careers.html">
-                Careers
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
-              </a>
-            </li>
-            <li>
-              <a href="events.html">
-                Events
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
-              </a>
-            </li>
-          </ul>
-        </div>
-
-        <div class="site-footer__divider" aria-hidden="true"></div>
-
-        <div class="site-footer__col">
-          <h5>Follow Us</h5>
-          <span class="site-footer__rule" aria-hidden="true"></span>
-          <div class="site-footer__social">
-            <a href="https://www.facebook.com/Rbtbankinc" target="_blank" rel="noopener" aria-label="Facebook">
-              <img
-                src="assets/icons/favebook.webp"
-                alt=""
-                class="site-footer__social-icon"
-              />
-              RBT BANK INC., A Rural Bank
-            </a>
-          </div>
-
-          <span class="site-footer__col-divider" aria-hidden="true"></span>
-
-          <h5>Regulated &amp; Insured By:</h5>
-          <span class="site-footer__rule" aria-hidden="true"></span>
-          <div class="site-footer__badges">
-            <figure>
-              <img
-                src="assets/images/bsp-logonew.png"
-                alt="Bangko Sentral ng Pilipinas"
-              />
-              <figcaption>Bangko Sentral ng Pilipinas</figcaption>
-            </figure>
-            <figure class="site-footer__badge--dpo">
-              <img
-                src="assets/images/dpo%20logo.png"
-                alt="National Privacy Commission — DPO/DPS Registered"
-              />
-              <figcaption>DPO/DPS Registered</figcaption>
-            </figure>
-            <figure>
-              <img
-                src="assets/images/pdic%20logo.png"
-                alt="PDIC — deposits insured up to ₱1 Million per depositor"
-              />
-              <figcaption>Deposits insured by PDIC</figcaption>
-            </figure>
-            <p class="site-footer__pdic-desc">Deposits are insured by PDIC up to ₱1 Million per depositor.</p>
-          </div>
-        </div>
+    <!-- ==================== Footer ====================
+       Shared site footer (2026-12-02); styles in site-chrome.css. The BSP regulatory statement,
+       BSP consumer-assistance contacts and the PDIC line are required
+       disclosures: keep them visible at every screen size. -->
+  <footer class="hm-footer">
+    <div class="container hm-footer__top">
+      <div class="hm-footer__brand-col">
+        <a href="index.html" class="hm-footer__brand" aria-label="RBT Bank Inc., A Rural Bank, home">
+          <img loading="lazy" decoding="async" width="756" height="215" src="assets/images/shared/brand/logo-footer-white.webp" srcset="assets/images/sized/shared-brand/logo-footer-white-400-ae268bc6.webp 400w, assets/images/sized/shared-brand/logo-footer-white-640-ae268bc6.webp 640w, assets/images/shared/brand/logo-footer-white.webp 756w" sizes="(max-width: 600px) 70vw, (max-width: 1100px) 35vw, 268px" alt="RBT Bank Inc. — A Rural Bank, est. 1966" />
+        </a>
+        <p>RBT BANK INC., A Rural Bank is regulated by the Bangko Sentral ng Pilipinas (<a href="https://www.bsp.gov.ph" target="_blank" rel="noopener">www.bsp.gov.ph</a>). Deposits are insured by PDIC up to ₱1 Million per depositor.</p>
+        <p class="hm-footer__small">BSP Consumer Assistance: <a href="tel:+63253062584">(02) 5306-2584</a> · <a href="mailto:consumeraffairs@bsp.gov.ph">consumeraffairs@bsp.gov.ph</a> · <a href="https://m.me/BangkoSentralngPilipinas/" target="_blank" rel="noopener">BSP Online Buddy (Messenger)</a></p>
+        <p class="hm-footer__office">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-7.58 7-12A7 7 0 0 0 5 9c0 4.42 7 12 7 12z" /><circle cx="12" cy="9" r="2.5" /></svg>
+          <span><strong>Head Office</strong>Rizal St., Poblacion, Talisayan,<br />Misamis Oriental 9012</span>
+        </p>
+        <a href="contact.html" class="btn btn--gold hm-footer__contact">Contact Us <span aria-hidden="true">›</span></a>
       </div>
 
-      <div class="container site-footer__bottom">
-        <p>&copy; 2026 RBT Bank Inc. All rights reserved.</p>
-        <div class="site-footer__legal">
-          <a href="privacy-policy.html">Privacy Policy</a>
-          <span aria-hidden="true">|</span>
-          <a href="terms-conditions.html">Terms &amp; Conditions</a>
-          <span aria-hidden="true">|</span>
-          <a href="sitemap.html">Sitemap</a>
+      <nav class="hm-footer__col" aria-label="Quick links">
+        <h2 class="hm-footer__heading">Quick Links</h2>
+        <ul class="hm-footer__links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="products-services.html">Products &amp; Services</a></li>
+          <li><a href="properties.html">Properties</a></li>
+          <li><a href="careers.html">Careers</a></li>
+          <li><a href="events.html">Events</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="hm-footer__col">
+        <h2 class="hm-footer__heading">Follow Us</h2>
+        <div class="hm-footer__social">
+          <a class="hm-footer__fb" href="https://www.facebook.com/Rbtbankinc" target="_blank" rel="noopener" aria-label="RBT Bank on Facebook">
+            <svg width="36" height="36" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff" /><path fill="#0866FF" d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z" /></svg>
+          </a>
+        </div>
+        <h2 class="hm-footer__heading">Regulated &amp; Insured By</h2>
+        <div class="hm-footer__badges">
+          <figure>
+            <img loading="lazy" decoding="async" width="512" height="511" src="assets/images/shared/badges/bsp-logonew.webp" srcset="assets/images/sized/shared-badges/bsp-logonew-96-86f9b2a3.webp 96w, assets/images/sized/shared-badges/bsp-logonew-160-86f9b2a3.webp 160w, assets/images/sized/shared-badges/bsp-logonew-256-86f9b2a3.webp 256w" sizes="(max-width: 600px) 15vw, (max-width: 1100px) 8vw, 56px" alt="Bangko Sentral ng Pilipinas" />
+            <figcaption>Bangko Sentral ng Pilipinas</figcaption>
+          </figure>
+          <figure>
+            <img loading="lazy" decoding="async" width="1867" height="1998" src="assets/images/shared/badges/pdic%20logo.webp" srcset="assets/images/sized/shared-badges/pdic-logo-96-ff99f911.webp 96w, assets/images/sized/shared-badges/pdic-logo-160-ff99f911.webp 160w, assets/images/sized/shared-badges/pdic-logo-256-ff99f911.webp 256w" sizes="(max-width: 600px) 14vw, (max-width: 1100px) 7vw, 52px" alt="PDIC — deposits insured up to ₱1 Million per depositor" />
+            <figcaption>Philippine Deposit Insurance Corporation</figcaption>
+          </figure>
+          <figure>
+            <img loading="lazy" decoding="async" width="450" height="839" src="assets/images/shared/badges/dpo-badge.webp" srcset="assets/images/sized/shared-badges/dpo-badge-96-c52aa497.webp 96w, assets/images/sized/shared-badges/dpo-badge-160-c52aa497.webp 160w" sizes="(max-width: 600px) 8vw, (max-width: 1100px) 4vw, 30px" alt="National Privacy Commission — DPO/DPS Registered" />
+            <figcaption>DPO/DPS Registered</figcaption>
+          </figure>
         </div>
       </div>
-    </footer>
+    </div>
+
+    <div class="container hm-footer__bottom">
+      <p>&copy; 2026 RBT Bank, Inc. All Rights Reserved.</p>
+      <div class="hm-footer__legal">
+        <a href="contact.html#consumer-assistance">Customer Assistance</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms-conditions.html">Terms &amp; Conditions</a>
+        <a href="sitemap.html">Sitemap</a>
+      </div>
+    </div>
+  </footer>
 
     <button
       type="button"
@@ -764,12 +897,17 @@
       </div>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js" defer></script>
 
-    <script src="assets/js/slider.js"></script>
-    <script src="assets/js/main.js"></script>
-    <script src="assets/js/chatbot.js"></script>
-    <script src="assets/js/animations.js"></script>
+    <script src="assets/js/slider.js?v=20261210-loanrow" defer></script>
+    <script src="assets/js/main.js?v=20261228-blu" defer></script>
+    <script src="assets/js/chatbot.js?v=20261228-surigao" defer></script>
+    <!-- The scroll story (products-story.js) was switched off on 2026-10-30
+         at the user's request for less motion; the sections use the normal
+         one-time fade from animations.js. -->
+    <script src="assets/js/animations.js?v=20261209-steady" defer></script>
   </body>
 </html>

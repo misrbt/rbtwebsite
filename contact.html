@@ -1,21 +1,13 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <!-- Google tag (gtag.js) — replace G-XXXXXXXXXX with your real GA4 Measurement ID -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() { dataLayer.push(arguments); }
-      gtag("js", new Date());
-      gtag("config", "G-XXXXXXXXXX");
-    </script>
-
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Contact Us — RBT Bank, Inc.</title>
+    <link rel="icon" type="image/png" href="assets/images/shared/brand/favicon.png" />
     <meta
       name="description"
-      content="Get in touch with RBT Bank Inc. — phone, email, and our branch directory across Misamis Oriental, Bukidnon, Camiguin, and Butuan."
+      content="Get in touch with RBT Bank Inc. — phone, email, and our branch directory across Misamis Oriental, Bukidnon, Camiguin, Butuan, Iligan, and Surigao."
     />
 
     <link rel="canonical" href="https://rbtbank.com/contact" />
@@ -27,17 +19,17 @@
     <meta property="og:title" content="Contact Us — RBT Bank, Inc." />
     <meta
       property="og:description"
-      content="Get in touch with RBT Bank Inc. — phone, email, and our branch directory across Misamis Oriental, Bukidnon, Camiguin, and Butuan."
+      content="Get in touch with RBT Bank Inc. — phone, email, and our branch directory across Misamis Oriental, Bukidnon, Camiguin, Butuan, Iligan, and Surigao."
     />
-    <meta property="og:image" content="https://rbtbank.com/assets/images/rbt-logo.png" />
+    <meta property="og:image" content="https://rbtbank.com/assets/images/shared/brand/rbt-logo.png" />
 
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content="Contact Us — RBT Bank, Inc." />
     <meta
       name="twitter:description"
-      content="Get in touch with RBT Bank Inc. — phone, email, and our branch directory across Misamis Oriental, Bukidnon, Camiguin, and Butuan."
+      content="Get in touch with RBT Bank Inc. — phone, email, and our branch directory across Misamis Oriental, Bukidnon, Camiguin, Butuan, Iligan, and Surigao."
     />
-    <meta name="twitter:image" content="https://rbtbank.com/assets/images/rbt-logo.png" />
+    <meta name="twitter:image" content="https://rbtbank.com/assets/images/shared/brand/rbt-logo.png" />
 
     <script type="application/ld+json">
     {
@@ -52,108 +44,203 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" />
     <link
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;500;600;700;800&family=Inter:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Inter:wght@200;400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Public+Sans&family=Archivo+Black&family=Charm:wght@400;700&display=swap"
       rel="stylesheet"
     />
 
     <link
       rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css"
-    />
+      href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" media="print" onload="this.media='all'" />
 
-    <link rel="stylesheet" href="assets/css/style.css" />
-    <link rel="stylesheet" href="assets/css/nav.css" />
-    <link rel="stylesheet" href="assets/css/contact.css" />
-    <link rel="stylesheet" href="assets/css/footer.css" />
-    <link rel="stylesheet" href="assets/css/chatbot.css" />
-    <link rel="stylesheet" href="assets/css/responsive.css" />
-    <link rel="stylesheet" href="assets/css/animations.css" />
+    <link rel="stylesheet" href="assets/css/style.css?v=20261203-type" />
+    <link rel="stylesheet" href="assets/css/nav.css?v=20261202-gold" />
+    <link rel="stylesheet" href="assets/css/contact.css?v=20261228-outlook" />
+    <link rel="stylesheet" href="assets/css/footer.css?v=20261030-footer" />
+    <link rel="stylesheet" href="assets/css/site-chrome.css?v=20261223-lines3" />
+    <link rel="stylesheet" href="assets/css/chatbot.css?v=20261204-deploy" />
+    <link rel="stylesheet" href="assets/css/responsive.css?v=20261223-branches" />
+    <link rel="stylesheet" href="assets/css/animations.css?v=20261209-steady" />
   </head>
-  <body>
+  <body class="site-chrome">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
     <!-- ==================== Header / Navigation ==================== -->
-    <header class="site-header" data-site-header>
-      <nav class="site-nav container" aria-label="Primary">
-        <a href="index.html" class="site-nav__logo">
-          <img
-            src="assets/images/rbt-logo.png"
-            alt="RBT Bank, Inc. — A Rural Bank, est. 1966"
-          />
-          <span class="site-nav__logo-text">
-            <strong>RBT BANK INC.</strong>
-            <span>A Rural Bank</span>
-          </span>
+    <!-- Shared gold gradient for the line icons (all drawn on a 24x24 viewBox).
+       userSpaceOnUse so straight lines (zero-width boxes) still paint. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="hm-gold" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#c8923c" />
+        <stop offset=".45" stop-color="#ffe5a2" />
+        <stop offset=".7" stop-color="#efc771" />
+        <stop offset="1" stop-color="#b8873a" />
+      </linearGradient>
+      <linearGradient id="hm-gold-deep" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#7a5a22" />
+        <stop offset=".5" stop-color="#c39a4e" />
+        <stop offset="1" stop-color="#7a5a22" />
+      </linearGradient>
+    </defs>
+  </svg>
+  <!-- ==================== Top bar + Header ====================
+       Shared site header (2026-12-02), from the homepage redesign; styles in site-chrome.css.
+       All contact details are the real ones (see contact.html). -->
+  <div class="hm-topbar">
+    <div class="container hm-topbar__inner">
+      <p class="hm-topbar__item">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-7.58 7-12A7 7 0 0 0 5 9c0 4.42 7 12 7 12z" /><circle cx="12" cy="9" r="2.5" /></svg>
+        <span>Talisayan, Misamis Oriental<span class="hm-topbar__country">, Philippines</span></span>
+      </p>
+      <div class="hm-topbar__right">
+        <a class="hm-topbar__item" href="tel:+63885575115">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z" /></svg>
+          (088) 557-5115
         </a>
+        <a class="hm-topbar__item hm-topbar__email" href="mailto:headoffice@rbtbank.com">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 6-10 7L2 6" /></svg>
+          headoffice@rbtbank.com
+        </a>
+        <a class="hm-topbar__social" href="https://www.facebook.com/Rbtbankinc" target="_blank" rel="noopener" aria-label="RBT Bank on Facebook">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8.5V6.6c0-.9.6-1.1 1-1.1h2.6V1.6L14 1.6c-4 0-4.9 3-4.9 4.9v2H6.4v4h2.7V22H14v-9.5h3.3l.4-4H14z" /></svg>
+        </a>
+      </div>
+    </div>
+  </div>
 
-        <ul class="site-nav__links" data-nav-links>
-          <li><a href="index.html">Home</a></li>
-          <li><a href="about.html">About Us</a></li>
-          <li><a href="products-services.html">Products &amp; Services</a></li>
-          <li><a href="properties.html">Properties</a></li>
-          <li><a href="careers.html">Careers</a></li>
-          <li><a href="events.html">Events</a></li>
-          <li><a href="contact.html" aria-current="page">Contact</a></li>
-        </ul>
+  <header class="site-header hm-header" data-site-header>
+    <nav class="site-nav container" aria-label="Primary">
+      <a href="index.html" class="site-nav__logo hm-logo">
+        <img src="assets/images/shared/brand/rbt-logo.png" srcset="assets/images/sized/shared-brand/rbt-logo-96-d4b1abc4.webp 96w, assets/images/sized/shared-brand/rbt-logo-160-d4b1abc4.webp 160w" sizes="(max-width: 600px) 12vw, (max-width: 1100px) 6vw, 50px" alt="RBT Bank, Inc. — A Rural Bank, est. 1966" />
+        <!-- Lettering styled like the bank's logo artwork: Arial Black name,
+             Monotype Corsiva "A Rural Bank" indented under "BANK". -->
+        <span class="site-nav__logo-text hm-logo__text">
+          <strong>RBT BANK, INC.</strong>
+          <span>A Rural Bank</span>
+        </span>
+      </a>
 
-        <button
-          class="site-nav__toggle"
-          type="button"
-          data-nav-toggle
-          aria-label="Toggle menu"
-          aria-expanded="false"
-        >
-          <svg
-            width="26"
-            height="26"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-          >
-            <line
-              class="site-nav__toggle-line site-nav__toggle-line--top"
-              x1="3"
-              y1="6"
-              x2="21"
-              y2="6"
-            />
-            <line
-              class="site-nav__toggle-line site-nav__toggle-line--mid"
-              x1="3"
-              y1="12"
-              x2="21"
-              y2="12"
-            />
-            <line
-              class="site-nav__toggle-line site-nav__toggle-line--bottom"
-              x1="3"
-              y1="18"
-              x2="21"
-              y2="18"
-            />
-          </svg>
-        </button>
-      </nav>
-    </header>
+      <ul class="site-nav__links" data-nav-links>
+        <li><a href="index.html">Home</a></li>
+        <li class="hm-nav__has-menu">
+          <a href="about.html">About Us
+            <svg class="hm-nav__chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+          </a>
+          <ul class="hm-nav__menu">
+            <li><a href="about.html#our-story">Our Story</a></li>
+            <li><a href="about.html#mission-vision">Mission &amp; Vision</a></li>
+            <li><a href="about.html#core-values">Core Values</a></li>
+            <li><a href="about.html#board">Board of Directors</a></li>
+          </ul>
+        </li>
+        <li class="hm-nav__has-menu">
+          <a href="products-services.html">Products &amp; Services
+            <svg class="hm-nav__chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+          </a>
+          <ul class="hm-nav__menu">
+            <li><a href="products-services.html#deposit-products">Deposit Products</a></li>
+            <li><a href="products-services.html#loan-products">Loan Products</a></li>
+            <li><a href="products-services.html#digital-services">Digital &amp; Payment Services</a></li>
+            <li><a href="products-services.html#other-services">Other Services</a></li>
+          </ul>
+        </li>
+        <li><a href="properties.html">Properties</a></li>
+        <li class="hm-nav__has-menu">
+          <a href="careers.html">Careers
+            <svg class="hm-nav__chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+          </a>
+          <ul class="hm-nav__menu">
+            <li><a href="careers.html#why-join">Why Join RBT Bank</a></li>
+            <li><a href="careers.html#open-positions">Open Positions</a></li>
+            <li><a href="careers.html#apply">How to Apply</a></li>
+          </ul>
+        </li>
+        <li class="hm-nav__has-menu">
+          <a href="events.html">Events
+            <svg class="hm-nav__chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+          </a>
+          <ul class="hm-nav__menu">
+            <li><a href="events.html#highlights">Event Highlights</a></li>
+            <li><a href="events.html#timeline">Timeline of Events</a></li>
+            <li><a href="event-highlights.html">All Highlights</a></li>
+          </ul>
+        </li>
+        <li class="hm-nav__has-menu">
+          <a href="contact.html" aria-current="page">Contact
+            <svg class="hm-nav__chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+          </a>
+          <ul class="hm-nav__menu">
+            <li><a href="contact.html#get-in-touch">Get in Touch</a></li>
+            <li><a href="contact.html#consumer-assistance">Customer Assistance</a></li>
+            <li><a href="contact.html#branches">Our Branches</a></li>
+            <li><a href="contact.html#branch-map">Branch Map</a></li>
+          </ul>
+        </li>
+      </ul>
 
-    <main>
+      <button class="site-nav__toggle" type="button" data-nav-toggle aria-label="Open menu" aria-expanded="false">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round">
+          <line class="site-nav__toggle-line site-nav__toggle-line--top" x1="3" y1="6" x2="21" y2="6" />
+          <line class="site-nav__toggle-line site-nav__toggle-line--mid" x1="3" y1="12" x2="21" y2="12" />
+          <line class="site-nav__toggle-line site-nav__toggle-line--bottom" x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+    </nav>
+  </header>
+
+    <main id="main-content" tabindex="-1">
       <!-- ==================== Contact Title ====================
            Plain title band, no hero photo/carousel — this page is a
            utility page (info + form + directory), not a marketing banner. -->
-      <section class="contact-title">
-        <div class="container">
-          <h1 class="contact-title__heading" data-aos="fade-up">Contact Us</h1>
+      <!-- Photo with live text laid out like the bank's mockup
+           (contacts/6.png). Styles: end of contact.css. -->
+      <section class="contact-hero" aria-labelledby="contact-page-title">
+        <img fetchpriority="high"
+          src="assets/images/contacts/7.png" srcset="assets/images/sized/contacts/7-640-8f325337.webp 640w, assets/images/sized/contacts/7-900-8f325337.webp 900w, assets/images/sized/contacts/7-1200-8f325337.webp 1200w, assets/images/sized/contacts/7-1600-8f325337.webp 1600w, assets/images/sized/contacts/7-2048-8f325337.webp 2048w" sizes="100vw"
+          alt="A smiling bank officer going through a form with a client across the desk"
+          class="contact-hero__photo"
+          width="2048"
+          height="768"
+        />
+        <div class="contact-hero__content">
+          <h1 id="contact-page-title" class="contact-hero__title"><span class="sr-only">Contact Us: </span>Always Here <span class="contact-hero__title-gold">for You.</span></h1>
+          <p class="contact-hero__body">Let's connect. We're here to help with your banking needs.</p>
         </div>
       </section>
+    <!-- Gold ribbon under the hero, the same as the homepage's (2026-12-09,
+         user request for consistency); styles in site-chrome.css. -->
+    <div class="page-ribbon" aria-hidden="true">
+      <svg class="page-ribbon__art" viewBox="0 0 1440 120" preserveAspectRatio="none" focusable="false">
+        <defs>
+          <linearGradient id="pg-ribbon-gold" x1="0" y1="0" x2="1440" y2="0" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#a97c36" />
+            <stop offset="0.22" stop-color="#e6c983" />
+            <stop offset="0.45" stop-color="#c39a52" />
+            <stop offset="0.7" stop-color="#f3dfa8" />
+            <stop offset="0.88" stop-color="#d1ad66" />
+            <stop offset="1" stop-color="#9f7432" />
+          </linearGradient>
+          <linearGradient id="pg-ribbon-wedge" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#0a1f38" />
+            <stop offset="1" stop-color="#14365c" />
+          </linearGradient>
+        </defs>
+        <path d="M0 78 C120 66 240 56 337 57 C480 58 620 80 741 84 C820 87 870 90 910 90 C1150 88 1330 50 1440 3 L1440 120 L0 120 Z" fill="url(#pg-ribbon-gold)" />
+        <path d="M944 100 C1150 96 1330 60 1440 24 L1440 57 C1300 80 1120 98 944 100 Z" fill="url(#pg-ribbon-wedge)" />
+        <path d="M0 78 C120 66 240 56 337 57 C480 58 620 80 741 84 C820 87 870 90 910 90 C1150 88 1330 50 1440 3" fill="none" stroke="#fff4d2" stroke-opacity="0.8" stroke-width="1.2" vector-effect="non-scaling-stroke" />
+        <path d="M0 108 C120 96 240 80 337 78 C480 76 620 90 741 93 C860 96 940 108 1011 111 C1180 116 1330 92 1440 63 L1440 120 L0 120 Z" fill="#f6f4ef" />
+        <path d="M0 108 C120 96 240 80 337 78 C480 76 620 90 741 93 C860 96 940 108 1011 111 C1180 116 1330 92 1440 63" fill="none" stroke="#8a6526" stroke-opacity="0.35" stroke-width="1" vector-effect="non-scaling-stroke" />
+      </svg>
+    </div>
 
       <!-- ==================== Get in Touch ==================== -->
-      <section class="contact-info">
+      <section id="get-in-touch" class="contact-info">
         <div class="container">
           <div class="section-heading section-heading--center" data-aos="fade-up">
             <span class="section-eyebrow">Contact</span>
             <h2>Get in Touch</h2>
-            <p>We're here to help — reach us directly or send a message below.</p>
+            <p>We're here to help — reach us directly through any of the channels below.</p>
             <span class="section-heading__rule" aria-hidden="true"></span>
           </div>
 
@@ -166,8 +253,9 @@
                 <div>
                   <p class="contact-channel__label">Phone</p>
                   <p class="contact-channel__value">
-                    <a href="tel:+63885575115">(088) 557-5115</a> /
-                    <a href="tel:+639178951326">09178951326</a>
+                    Telephone &ndash; <a href="tel:+63885575115">(088) 557-5115</a><br />
+                    Head Office &ndash; <a href="tel:+639176338097">0917-633-8097</a><br />
+                    BDA &ndash; <a href="tel:+639687167468">0968-716-7468</a>
                   </p>
                 </div>
               </div>
@@ -208,408 +296,360 @@
                 </div>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
 
-            <form class="contact-form" data-contact-form data-aos="fade-up" data-aos-delay="100">
-              <div class="contact-form__grid">
-                <div class="contact-form__field" data-field>
-                  <label for="contact-name">Full Name</label>
-                  <input type="text" id="contact-name" name="name" placeholder="Juan Dela Cruz" required />
-                  <span class="contact-form__error">Please enter your name.</span>
-                </div>
+      <!-- ==================== Consumer Assistance ==================== -->
+      <section class="contact-assistance" id="consumer-assistance" aria-labelledby="consumer-assistance-title">
+        <div class="container">
+          <div class="section-heading section-heading--center" data-aos="fade-up">
+            <span class="section-eyebrow">Consumer Protection</span>
+            <h2 id="consumer-assistance-title">Concerns, Complaints, and Fraud Reports</h2>
+            <p>Contact RBT Bank first so we can document and address your concern.</p>
+            <span class="section-heading__rule" aria-hidden="true"></span>
+          </div>
 
-                <div class="contact-form__field" data-field>
-                  <label for="contact-email">Email Address</label>
-                  <input type="email" id="contact-email" name="email" placeholder="you@email.com" required />
-                  <span class="contact-form__error">Please enter a valid email.</span>
-                </div>
-
-                <div class="contact-form__field" data-field>
-                  <label for="contact-phone">Phone Number</label>
-                  <input type="tel" id="contact-phone" name="phone" placeholder="09XXXXXXXXX" required />
-                  <span class="contact-form__error">Please enter a valid phone number.</span>
-                </div>
-
-                <div class="contact-form__field" data-field>
-                  <label for="contact-subject">Subject</label>
-                  <input type="text" id="contact-subject" name="subject" placeholder="How can we help?" required />
-                  <span class="contact-form__error">Please enter a subject.</span>
-                </div>
-
-                <div class="contact-form__field contact-form__field--full" data-field>
-                  <label for="contact-message">Message</label>
-                  <textarea id="contact-message" name="message" placeholder="Tell us more..." required></textarea>
-                  <span class="contact-form__error">Please enter a message.</span>
-                </div>
+          <div class="contact-assistance__grid">
+            <article class="contact-assistance__card contact-assistance__card--contact" data-aos="fade-up">
+              <div class="contact-assistance__card-top">
+                <span class="contact-assistance__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.69 2.8a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.33 1.85.56 2.81.69A2 2 0 0 1 22 16.92z" />
+                  </svg>
+                </span>
+                <span class="contact-assistance__step">01</span>
               </div>
-
-              <button type="submit" class="btn btn--primary">
-                Send Message <span aria-hidden="true">&gt;</span>
-              </button>
-
-              <div class="contact-form__success" data-form-success>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
-                Thanks! Your message has been received — we'll get back to you soon.
+              <p class="contact-assistance__kicker">Start here</p>
+              <h3>Contact RBT Bank</h3>
+              <p class="contact-assistance__description">
+                Reach our Head Office through the verified channels below, or visit the branch
+                where your account is maintained.
+              </p>
+              <div class="contact-assistance__actions">
+                <a class="contact-assistance__action" href="tel:+63885575115">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.69 2.8a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.33 1.85.56 2.81.69A2 2 0 0 1 22 16.92z" /></svg>
+                  (088) 557-5115
+                </a>
+                <a class="contact-assistance__action contact-assistance__action--secondary" href="mailto:headoffice@rbtbank.com" data-outlook-email>
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg>
+                  Send an email
+                </a>
               </div>
-            </form>
+              <p class="contact-assistance__hours">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
+                Monday to Friday, 9:00 AM–3:00 PM
+              </p>
+            </article>
+
+            <article class="contact-assistance__card contact-assistance__card--warning" data-aos="fade-up" data-aos-delay="80">
+              <div class="contact-assistance__card-top">
+                <span class="contact-assistance__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 3 4.5 6v5.5c0 4.7 3.2 7.9 7.5 9.5 4.3-1.6 7.5-4.8 7.5-9.5V6L12 3z" /><path d="M12 8v4" /><path d="M12 16h.01" />
+                  </svg>
+                </span>
+                <span class="contact-assistance__step">02</span>
+              </div>
+              <p class="contact-assistance__kicker">Act quickly</p>
+              <h3>Report suspicious activity</h3>
+              <p class="contact-assistance__description">
+                For an unauthorized transaction, suspicious message, fake promotion, or bank
+                impersonation, contact your branch immediately using a verified number.
+              </p>
+              <div class="contact-assistance__safety" aria-label="Important safety reminder">
+                <strong>Never share</strong>
+                <span>Passwords</span><span>PINs</span><span>OTPs</span><span>Card details</span>
+              </div>
+            </article>
+
+            <article class="contact-assistance__card contact-assistance__card--prepare" data-aos="fade-up" data-aos-delay="120">
+              <div class="contact-assistance__card-top">
+                <span class="contact-assistance__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M6 3h9l3 3v15H6z" /><path d="M14 3v4h4" /><path d="m9 12 1.5 1.5L14 10" /><path d="M9 17h6" />
+                  </svg>
+                </span>
+                <span class="contact-assistance__step">03</span>
+              </div>
+              <p class="contact-assistance__kicker">Prepare your report</p>
+              <h3>What to include</h3>
+              <ul class="contact-assistance__checklist">
+                <li>Your name, preferred contact details, and branch</li>
+                <li>A clear description with relevant dates</li>
+                <li>The resolution or assistance you are requesting</li>
+              </ul>
+              <p class="contact-assistance__privacy">
+                Do not include authentication credentials or unnecessary sensitive information.
+              </p>
+            </article>
+
+            <article class="contact-assistance__card contact-assistance__card--escalate" data-aos="fade-up" data-aos-delay="160">
+              <div class="contact-assistance__card-top">
+                <span class="contact-assistance__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 21h18" /><path d="M5 21V10h14v11" /><path d="m4 10 8-6 8 6" /><path d="M9 14v3M15 14v3" />
+                  </svg>
+                </span>
+                <span class="contact-assistance__step">04</span>
+              </div>
+              <p class="contact-assistance__kicker">If your concern is unresolved</p>
+              <h3>Escalate to BSP</h3>
+              <p class="contact-assistance__description">
+                If you have already raised the concern with RBT Bank and remain dissatisfied,
+                you may contact the Bangko Sentral ng Pilipinas for further assistance.
+              </p>
+              <ul class="contact-assistance__bsp-channels">
+                <li><span>Phone</span><a href="tel:+63253062584">(02) 5306-2584</a></li>
+                <li><span>Email</span><a href="mailto:consumeraffairs@bsp.gov.ph">consumeraffairs@bsp.gov.ph</a></li>
+                <li><span>Chat</span><a href="https://m.me/BangkoSentralngPilipinas/" target="_blank" rel="noopener external">BSP Online Buddy on Messenger</a></li>
+                <li><span>Walk-in</span>Consumer Assistance Desk, BSP HUB (near Gate 6), Roxas Boulevard Service Road, Malate, Manila</li>
+              </ul>
+              <a class="contact-assistance__bsp-link" href="https://www.bsp.gov.ph/Pages/InclusiveFinance/ConsumerAssistanceChannelsChatbot.aspx" target="_blank" rel="noopener external">
+                Visit BSP Consumer Assistance
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7" /><path d="M7 7h10v10" /></svg>
+              </a>
+            </article>
+          </div>
+
+          <div class="contact-assistance__notice" role="note">
+            <span class="contact-assistance__notice-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.5c0 4.7 3.2 7.9 7.5 9.5 4.3-1.6 7.5-4.8 7.5-9.5V6L12 3z" /><path d="m9 12 2 2 4-5" /></svg>
+            </span>
+            <div>
+              <strong>Use verified contact details only</strong>
+              <p>Any additional emergency reporting channel will be posted on this official website after it has been formally verified by RBT Bank.</p>
+            </div>
+          </div>
+
+          <div class="contact-assistance__notice contact-assistance__notice--verify" role="note">
+            <span class="contact-assistance__notice-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5" /><path d="m20 20-4.2-4.2" /><path d="m8.5 11 1.8 1.8 3.2-3.6" /></svg>
+            </span>
+            <div>
+              <strong>Verify before you transact</strong>
+              <p>
+                Use the <a href="https://www.bsp.gov.ph/SitePages/FinancialStability/BSPVerifier.aspx" target="_blank" rel="noopener external">BSP Verifier</a>
+                to check whether a financial institution is registered with or supervised by the BSP, and read the BSP&rsquo;s
+                <a href="https://www.bsp.gov.ph/SitePages/MediaAndResearch/MediaList.aspx?TabId=2" target="_blank" rel="noopener external">public advisories</a>
+                on current scams.
+              </p>
+            </div>
           </div>
         </div>
       </section>
 
       <!-- ==================== Branch Directory ==================== -->
-      <section class="contact-branches" id="branches">
-        <div class="container">
-          <div class="section-heading section-heading--center" data-aos="fade-up">
-            <h2>Our Branches</h2>
-            <span class="section-heading__rule" aria-hidden="true"></span>
-            <p>Find an RBT Bank branch near you.</p>
+      <section class="contact-branches" id="branches" aria-labelledby="branches-heading">
+        <!-- Title band, search, tabs and cards laid out like the bank's
+             design (2026-12-23). Filtering: initBranchDirectory in main.js.
+             Styles: "Branch directory" at the end of contact.css. -->
+        <div class="branch-dir__band">
+          <div class="container">
+            <h2 class="branch-dir__title" id="branches-heading">Our Branches</h2>
+            <p class="branch-dir__lead">Banking closer to your community.</p>
+            <span class="branch-dir__rule" aria-hidden="true"></span>
+          </div>
+        </div>
+
+        <div class="container branch-dir" data-branch-directory>
+          <div class="branch-dir__search" data-branch-controls>
+            <svg class="branch-dir__search-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+            <input type="search" class="branch-dir__input" data-branch-search placeholder="Search branch or city" aria-label="Search branch or city" autocomplete="off" />
+            <button type="button" class="branch-dir__filter" data-branch-filter-toggle aria-expanded="false" aria-controls="branch-areas" aria-label="Filter by area">
+              <svg class="" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h10M17 6h4M3 12h3M10 12h11M3 18h10M17 18h4"/><circle cx="15" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="15" cy="18" r="2"/></svg>
+            </button>
           </div>
 
-          <div class="contact-branches__grid">
-            <div class="branch-tile" data-hover-lift data-aos="fade-up">
-              <div class="branch-tile__head">
-                <span class="branch-tile__icon" aria-hidden="true">
-                  <img src="assets/images/rbt-logo.png" alt="" />
-                </span>
-                <span class="branch-tile__name">Main Office</span>
-              </div>
-              <p class="branch-tile__address">
-                <svg class="branch-tile__line-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-7.58 7-12A7 7 0 0 0 5 9c0 4.42 7 12 7 12z" /><circle cx="12" cy="9" r="2.5" /></svg>Rizal St., Poblacion, Talisayan, 9012, Misamis Oriental</p>
-              <p class="branch-tile__contact">
-                <svg class="branch-tile__line-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13a8 8 0 0 1 16 0" /><rect x="2" y="13" width="5" height="7" rx="1.5" /><rect x="17" y="13" width="5" height="7" rx="1.5" /><path d="M20 20v1a2 2 0 0 1-2 2h-4" /></svg>
-                <a href="tel:+639351880841">0935-188-0841</a>
-              </p>
-              <button
-                type="button"
-                class="btn btn--outline branch-tile__map-btn"
-                data-map-toggle
-                data-map-query="RBT Bank Inc. Main Office, Rizal St., Poblacion, Talisayan, Misamis Oriental"
-                data-map-name="Main Office"
-              >
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 20l-5.447-2.724A1 1 0 0 1 3 16.382V5.618a1 1 0 0 1 1.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0 0 21 18.382V7.618a1 1 0 0 0-.553-.894L15 4m0 13V4m0 0L9 7" /></svg>
-                View Map
-              </button>
-            </div>
-
-            <div class="branch-tile" data-hover-lift data-aos="fade-up" data-aos-delay="50">
-              <div class="branch-tile__head">
-                <span class="branch-tile__icon" aria-hidden="true">
-                  <img src="assets/images/rbt-logo.png" alt="" />
-                </span>
-                <span class="branch-tile__name">Jasaan Branch</span>
-              </div>
-              <p class="branch-tile__address">
-                <svg class="branch-tile__line-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-7.58 7-12A7 7 0 0 0 5 9c0 4.42 7 12 7 12z" /><circle cx="12" cy="9" r="2.5" /></svg>Gaza Bldg., Bonifacion St., Lower Jasaan, Jasaan, 9003, Misamis Oriental</p>
-              <p class="branch-tile__contact">
-                <svg class="branch-tile__line-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13a8 8 0 0 1 16 0" /><rect x="2" y="13" width="5" height="7" rx="1.5" /><rect x="17" y="13" width="5" height="7" rx="1.5" /><path d="M20 20v1a2 2 0 0 1-2 2h-4" /></svg>
-                <a href="tel:+63888904334">(088) 890-4334</a> /
-                <a href="tel:+639176338098">0917-633-8098</a>
-              </p>
-              <button
-                type="button"
-                class="btn btn--outline branch-tile__map-btn"
-                data-map-toggle
-                data-map-query="RBT Bank Inc. Jasaan Branch, Gaza Bldg., Bonifacio St., Lower Jasaan, Jasaan, Misamis Oriental"
-                data-map-name="Jasaan Branch"
-              >
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 20l-5.447-2.724A1 1 0 0 1 3 16.382V5.618a1 1 0 0 1 1.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0 0 21 18.382V7.618a1 1 0 0 0-.553-.894L15 4m0 13V4m0 0L9 7" /></svg>
-                View Map
-              </button>
-            </div>
-
-            <div class="branch-tile" data-hover-lift data-aos="fade-up" data-aos-delay="100">
-              <div class="branch-tile__head">
-                <span class="branch-tile__icon" aria-hidden="true">
-                  <img src="assets/images/rbt-logo.png" alt="" />
-                </span>
-                <span class="branch-tile__name">Salay Branch</span>
-              </div>
-              <p class="branch-tile__address">
-                <svg class="branch-tile__line-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-7.58 7-12A7 7 0 0 0 5 9c0 4.42 7 12 7 12z" /><circle cx="12" cy="9" r="2.5" /></svg>Rotardo Bldg., P-8, National Highway, Poblacion, Salay, 9007, Misamis Oriental</p>
-              <p class="branch-tile__contact">
-                <svg class="branch-tile__line-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13a8 8 0 0 1 16 0" /><rect x="2" y="13" width="5" height="7" rx="1.5" /><rect x="17" y="13" width="5" height="7" rx="1.5" /><path d="M20 20v1a2 2 0 0 1-2 2h-4" /></svg>
-                <a href="tel:+639177060173">0917-706-0173</a>
-              </p>
-              <button
-                type="button"
-                class="btn btn--outline branch-tile__map-btn"
-                data-map-toggle
-                data-map-query="RBT Bank Inc. Salay Branch, Rotardo Bldg., National Highway, Poblacion, Salay, Misamis Oriental"
-                data-map-name="Salay Branch"
-              >
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 20l-5.447-2.724A1 1 0 0 1 3 16.382V5.618a1 1 0 0 1 1.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0 0 21 18.382V7.618a1 1 0 0 0-.553-.894L15 4m0 13V4m0 0L9 7" /></svg>
-                View Map
-              </button>
-            </div>
-
-            <div class="branch-tile" data-hover-lift data-aos="fade-up" data-aos-delay="150">
-              <div class="branch-tile__head">
-                <span class="branch-tile__icon" aria-hidden="true">
-                  <img src="assets/images/rbt-logo.png" alt="" />
-                </span>
-                <span class="branch-tile__name">CDO Branch</span>
-              </div>
-              <p class="branch-tile__address">
-                <svg class="branch-tile__line-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-7.58 7-12A7 7 0 0 0 5 9c0 4.42 7 12 7 12z" /><circle cx="12" cy="9" r="2.5" /></svg>LSA Building, Zone 2, Bulua Highway, 9000 Cagayan de Oro City</p>
-              <p class="branch-tile__contact">
-                <svg class="branch-tile__line-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13a8 8 0 0 1 16 0" /><rect x="2" y="13" width="5" height="7" rx="1.5" /><rect x="17" y="13" width="5" height="7" rx="1.5" /><path d="M20 20v1a2 2 0 0 1-2 2h-4" /></svg>
-                <a href="tel:+639176338085">0917-633-8085</a> /
-                <a href="tel:+63888585513">(088) 858-5513</a>
-              </p>
-              <button
-                type="button"
-                class="btn btn--outline branch-tile__map-btn"
-                data-map-toggle
-                data-map-query="RBT Bank Inc. CDO Branch, LSA Building, Zone 2, Bulua Highway, Cagayan de Oro City"
-                data-map-name="CDO Branch"
-              >
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 20l-5.447-2.724A1 1 0 0 1 3 16.382V5.618a1 1 0 0 1 1.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0 0 21 18.382V7.618a1 1 0 0 0-.553-.894L15 4m0 13V4m0 0L9 7" /></svg>
-                View Map
-              </button>
-            </div>
-
-            <div class="branch-tile" data-hover-lift data-aos="fade-up">
-              <div class="branch-tile__head">
-                <span class="branch-tile__icon" aria-hidden="true">
-                  <img src="assets/images/rbt-logo.png" alt="" />
-                </span>
-                <span class="branch-tile__name">Maramag Branch</span>
-              </div>
-              <p class="branch-tile__address">
-                <svg class="branch-tile__line-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-7.58 7-12A7 7 0 0 0 5 9c0 4.42 7 12 7 12z" /><circle cx="12" cy="9" r="2.5" /></svg>G/F James S. Hora Bldg., P-2 South Poblacion, Maramag, 8714 Bukidnon</p>
-              <p class="branch-tile__contact">
-                <svg class="branch-tile__line-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13a8 8 0 0 1 16 0" /><rect x="2" y="13" width="5" height="7" rx="1.5" /><rect x="17" y="13" width="5" height="7" rx="1.5" /><path d="M20 20v1a2 2 0 0 1-2 2h-4" /></svg>
-                <a href="tel:+639173033844">0917-303-3844</a>
-              </p>
-              <button
-                type="button"
-                class="btn btn--outline branch-tile__map-btn"
-                data-map-toggle
-                data-map-query="RBT Bank Inc. Maramag Branch, James S. Hora Bldg., Poblacion, Maramag, Bukidnon"
-                data-map-name="Maramag Branch"
-              >
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 20l-5.447-2.724A1 1 0 0 1 3 16.382V5.618a1 1 0 0 1 1.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0 0 21 18.382V7.618a1 1 0 0 0-.553-.894L15 4m0 13V4m0 0L9 7" /></svg>
-                View Map
-              </button>
-            </div>
-
-            <div class="branch-tile" data-hover-lift data-aos="fade-up" data-aos-delay="50">
-              <div class="branch-tile__head">
-                <span class="branch-tile__icon" aria-hidden="true">
-                  <img src="assets/images/rbt-logo.png" alt="" />
-                </span>
-                <span class="branch-tile__name"
-                  >Gingoog Branch Lite Unit</span
-                >
-              </div>
-              <p class="branch-tile__address">
-                <svg class="branch-tile__line-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-7.58 7-12A7 7 0 0 0 5 9c0 4.42 7 12 7 12z" /><circle cx="12" cy="9" r="2.5" /></svg>Door 3, Barro Building, Brgy. 17, Gingoog City</p>
-              <p class="branch-tile__contact">
-                <svg class="branch-tile__line-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13a8 8 0 0 1 16 0" /><rect x="2" y="13" width="5" height="7" rx="1.5" /><rect x="17" y="13" width="5" height="7" rx="1.5" /><path d="M20 20v1a2 2 0 0 1-2 2h-4" /></svg>
-                <a href="tel:+63888593110">(088) 859-3110</a> /
-                <a href="tel:+639351880841">0935-188-0841</a>
-              </p>
-              <button
-                type="button"
-                class="btn btn--outline branch-tile__map-btn"
-                data-map-toggle
-                data-map-query="RBT Bank Inc. Gingoog Branch Lite Unit, Barro Building, Brgy. 17, Gingoog City"
-                data-map-name="Gingoog Branch Lite Unit"
-              >
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 20l-5.447-2.724A1 1 0 0 1 3 16.382V5.618a1 1 0 0 1 1.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0 0 21 18.382V7.618a1 1 0 0 0-.553-.894L15 4m0 13V4m0 0L9 7" /></svg>
-                View Map
-              </button>
-            </div>
-
-            <div class="branch-tile" data-hover-lift data-aos="fade-up" data-aos-delay="100">
-              <div class="branch-tile__head">
-                <span class="branch-tile__icon" aria-hidden="true">
-                  <img src="assets/images/rbt-logo.png" alt="" />
-                </span>
-                <span class="branch-tile__name"
-                  >Camiguin Branch Lite Unit</span
-                >
-              </div>
-              <p class="branch-tile__address">
-                <svg class="branch-tile__line-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-7.58 7-12A7 7 0 0 0 5 9c0 4.42 7 12 7 12z" /><circle cx="12" cy="9" r="2.5" /></svg>G/F Door 6, Dychauco Bldg., Lakas, Mambajao, 9100 Camiguin</p>
-              <p class="branch-tile__contact">
-                <svg class="branch-tile__line-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13a8 8 0 0 1 16 0" /><rect x="2" y="13" width="5" height="7" rx="1.5" /><rect x="17" y="13" width="5" height="7" rx="1.5" /><path d="M20 20v1a2 2 0 0 1-2 2h-4" /></svg>
-                <a href="tel:+639351880841">0935-188-0841</a>
-              </p>
-              <button
-                type="button"
-                class="btn btn--outline branch-tile__map-btn"
-                data-map-toggle
-                data-map-query="RBT Bank Inc. Camiguin Branch Lite Unit, Dychauco Bldg., Lakas, Mambajao, Camiguin"
-                data-map-name="Camiguin Branch Lite Unit"
-              >
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 20l-5.447-2.724A1 1 0 0 1 3 16.382V5.618a1 1 0 0 1 1.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0 0 21 18.382V7.618a1 1 0 0 0-.553-.894L15 4m0 13V4m0 0L9 7" /></svg>
-                View Map
-              </button>
-            </div>
-
-            <div class="branch-tile" data-hover-lift data-aos="fade-up" data-aos-delay="150">
-              <div class="branch-tile__head">
-                <span class="branch-tile__icon" aria-hidden="true">
-                  <img src="assets/images/rbt-logo.png" alt="" />
-                </span>
-                <span class="branch-tile__name"
-                  >Butuan Branch Lite Unit</span
-                >
-              </div>
-              <p class="branch-tile__address">
-                <svg class="branch-tile__line-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-7.58 7-12A7 7 0 0 0 5 9c0 4.42 7 12 7 12z" /><circle cx="12" cy="9" r="2.5" /></svg>G/F Palm St., Brgy. Limaha Bldg., Ochoa Ave., 8600 Butuan City</p>
-              <p class="branch-tile__contact">
-                <svg class="branch-tile__line-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13a8 8 0 0 1 16 0" /><rect x="2" y="13" width="5" height="7" rx="1.5" /><rect x="17" y="13" width="5" height="7" rx="1.5" /><path d="M20 20v1a2 2 0 0 1-2 2h-4" /></svg>
-                <a href="tel:+639351880841">0935-188-0841</a>
-              </p>
-              <button
-                type="button"
-                class="btn btn--outline branch-tile__map-btn"
-                data-map-toggle
-                data-map-query="RBT Bank Inc. Butuan Branch Lite Unit, Palm St., Ochoa Ave., Butuan City"
-                data-map-name="Butuan Branch Lite Unit"
-              >
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 20l-5.447-2.724A1 1 0 0 1 3 16.382V5.618a1 1 0 0 1 1.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0 0 21 18.382V7.618a1 1 0 0 0-.553-.894L15 4m0 13V4m0 0L9 7" /></svg>
-                View Map
-              </button>
-            </div>
-
-            <div class="branch-tile" data-hover-lift data-aos="fade-up">
-              <div class="branch-tile__head">
-                <span class="branch-tile__icon" aria-hidden="true">
-                  <img src="assets/images/rbt-logo.png" alt="" />
-                </span>
-                <span class="branch-tile__name"
-                  >Manolo Fortich Branch Lite Unit</span
-                >
-              </div>
-              <p class="branch-tile__address">
-                <svg class="branch-tile__line-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-7.58 7-12A7 7 0 0 0 5 9c0 4.42 7 12 7 12z" /><circle cx="12" cy="9" r="2.5" /></svg>Unit 4, Colex Center Bldg., Kalanawan, Manolo Fortich, 8703 Bukidnon</p>
-              <p class="branch-tile__contact">
-                <svg class="branch-tile__line-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13a8 8 0 0 1 16 0" /><rect x="2" y="13" width="5" height="7" rx="1.5" /><rect x="17" y="13" width="5" height="7" rx="1.5" /><path d="M20 20v1a2 2 0 0 1-2 2h-4" /></svg>
-                <a href="tel:+63888904334">(088) 890-4334</a> /
-                <a href="tel:+639176338098">0917-633-8098</a>
-              </p>
-              <button
-                type="button"
-                class="btn btn--outline branch-tile__map-btn"
-                data-map-toggle
-                data-map-query="RBT Bank Inc. Manolo Fortich Branch Lite Unit, Colex Center Bldg., Kalanawan, Manolo Fortich, Bukidnon"
-                data-map-name="Manolo Fortich Branch Lite Unit"
-              >
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 20l-5.447-2.724A1 1 0 0 1 3 16.382V5.618a1 1 0 0 1 1.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0 0 21 18.382V7.618a1 1 0 0 0-.553-.894L15 4m0 13V4m0 0L9 7" /></svg>
-                View Map
-              </button>
-            </div>
-
-            <div class="branch-tile" data-hover-lift data-aos="fade-up" data-aos-delay="50">
-              <div class="branch-tile__head">
-                <span class="branch-tile__icon" aria-hidden="true">
-                  <img src="assets/images/rbt-logo.png" alt="" />
-                </span>
-                <span class="branch-tile__name"
-                  >Claveria Branch Lite Unit</span
-                >
-              </div>
-              <p class="branch-tile__address">
-                <svg class="branch-tile__line-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-7.58 7-12A7 7 0 0 0 5 9c0 4.42 7 12 7 12z" /><circle cx="12" cy="9" r="2.5" /></svg>Route 955 Highway, Poblacion, Claveria, Misamis Oriental</p>
-              <p class="branch-tile__contact">
-                <svg class="branch-tile__line-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13a8 8 0 0 1 16 0" /><rect x="2" y="13" width="5" height="7" rx="1.5" /><rect x="17" y="13" width="5" height="7" rx="1.5" /><path d="M20 20v1a2 2 0 0 1-2 2h-4" /></svg>
-                <a href="tel:+639176338098">0917-633-8098</a>
-              </p>
-              <button
-                type="button"
-                class="btn btn--outline branch-tile__map-btn"
-                data-map-toggle
-                data-map-query="RBT Bank Inc. Claveria Branch Lite Unit, Route 955 Highway, Poblacion, Claveria, Misamis Oriental"
-                data-map-name="Claveria Branch Lite Unit"
-              >
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 20l-5.447-2.724A1 1 0 0 1 3 16.382V5.618a1 1 0 0 1 1.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0 0 21 18.382V7.618a1 1 0 0 0-.553-.894L15 4m0 13V4m0 0L9 7" /></svg>
-                View Map
-              </button>
-            </div>
-
-            <div class="branch-tile" data-hover-lift data-aos="fade-up" data-aos-delay="100">
-              <div class="branch-tile__head">
-                <span class="branch-tile__icon" aria-hidden="true">
-                  <img src="assets/images/rbt-logo.png" alt="" />
-                </span>
-                <span class="branch-tile__name"
-                  >CDO Branch Lite Unit</span
-                >
-              </div>
-              <p class="branch-tile__address">
-                <svg class="branch-tile__line-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-7.58 7-12A7 7 0 0 0 5 9c0 4.42 7 12 7 12z" /><circle cx="12" cy="9" r="2.5" /></svg>Sebastian Bldg., Tiano-Echem Sts., Brgy. 20, 9000 Cagayan de Oro City</p>
-              <p class="branch-tile__contact">
-                <svg class="branch-tile__line-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13a8 8 0 0 1 16 0" /><rect x="2" y="13" width="5" height="7" rx="1.5" /><rect x="17" y="13" width="5" height="7" rx="1.5" /><path d="M20 20v1a2 2 0 0 1-2 2h-4" /></svg>
-                <a href="tel:+639176338085">0917-633-8085</a>
-              </p>
-              <button
-                type="button"
-                class="btn btn--outline branch-tile__map-btn"
-                data-map-toggle
-                data-map-query="RBT Bank Inc. CDO Branch Lite Unit, Sebastian Bldg., Tiano-Echem Sts., Cagayan de Oro City"
-                data-map-name="CDO Branch Lite Unit"
-              >
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 20l-5.447-2.724A1 1 0 0 1 3 16.382V5.618a1 1 0 0 1 1.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0 0 21 18.382V7.618a1 1 0 0 0-.553-.894L15 4m0 13V4m0 0L9 7" /></svg>
-                View Map
-              </button>
-            </div>
-
-            <div class="branch-tile" data-hover-lift data-aos="fade-up" data-aos-delay="150">
-              <div class="branch-tile__head">
-                <span class="branch-tile__icon" aria-hidden="true">
-                  <img src="assets/images/rbt-logo.png" alt="" />
-                </span>
-                <span class="branch-tile__name"
-                  >Iligan Branch Lite Unit</span
-                >
-              </div>
-              <p class="branch-tile__address">
-                <svg class="branch-tile__line-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-7.58 7-12A7 7 0 0 0 5 9c0 4.42 7 12 7 12z" /><circle cx="12" cy="9" r="2.5" /></svg>Alco Bldg., Quezon Avenue Ext., Palao, 9200 Iligan City</p>
-              <p class="branch-tile__contact">
-                <svg class="branch-tile__line-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13a8 8 0 0 1 16 0" /><rect x="2" y="13" width="5" height="7" rx="1.5" /><rect x="17" y="13" width="5" height="7" rx="1.5" /><path d="M20 20v1a2 2 0 0 1-2 2h-4" /></svg>
-                <a href="tel:+639176338085">0917-633-8085</a>
-              </p>
-              <button
-                type="button"
-                class="btn btn--outline branch-tile__map-btn"
-                data-map-toggle
-                data-map-query="RBT Bank Inc. Iligan Branch Lite Unit, Alco Bldg., Quezon Avenue Ext., Palao, Iligan City"
-                data-map-name="Iligan Branch Lite Unit"
-              >
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 20l-5.447-2.724A1 1 0 0 1 3 16.382V5.618a1 1 0 0 1 1.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0 0 21 18.382V7.618a1 1 0 0 0-.553-.894L15 4m0 13V4m0 0L9 7" /></svg>
-                View Map
-              </button>
-            </div>
-
-            <div class="branch-tile" data-hover-lift data-aos="fade-up">
-              <div class="branch-tile__head">
-                <span class="branch-tile__icon" aria-hidden="true">
-                  <img src="assets/images/rbt-logo.png" alt="" />
-                </span>
-                <span class="branch-tile__name"
-                  >Kibawe Branch Lite Unit</span
-                >
-              </div>
-              <p class="branch-tile__address">
-                <svg class="branch-tile__line-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-7.58 7-12A7 7 0 0 0 5 9c0 4.42 7 12 7 12z" /><circle cx="12" cy="9" r="2.5" /></svg>P2 Sayre Highway, Poblacion, West Kibawe, 8720 Bukidnon</p>
-              <p class="branch-tile__contact">
-                <svg class="branch-tile__line-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13a8 8 0 0 1 16 0" /><rect x="2" y="13" width="5" height="7" rx="1.5" /><rect x="17" y="13" width="5" height="7" rx="1.5" /><path d="M20 20v1a2 2 0 0 1-2 2h-4" /></svg>
-                <a href="tel:+639173033844">0917-303-3844</a>
-              </p>
-              <button
-                type="button"
-                class="btn btn--outline branch-tile__map-btn"
-                data-map-toggle
-                data-map-query="RBT Bank Inc. Kibawe Branch Lite Unit, Sayre Highway, Poblacion, West Kibawe, Bukidnon"
-                data-map-name="Kibawe Branch Lite Unit"
-              >
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 20l-5.447-2.724A1 1 0 0 1 3 16.382V5.618a1 1 0 0 1 1.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0 0 21 18.382V7.618a1 1 0 0 0-.553-.894L15 4m0 13V4m0 0L9 7" /></svg>
-                View Map
-              </button>
-            </div>
+          <div class="branch-dir__areas" id="branch-areas" role="group" aria-label="Filter by area" hidden>
+            <button type="button" class="branch-dir__chip" data-branch-area="" aria-pressed="true">All areas</button>
+            <button type="button" class="branch-dir__chip" data-branch-area="Misamis Oriental" aria-pressed="false">Misamis Oriental</button>
+            <button type="button" class="branch-dir__chip" data-branch-area="Cagayan de Oro" aria-pressed="false">Cagayan de Oro</button>
+            <button type="button" class="branch-dir__chip" data-branch-area="Bukidnon" aria-pressed="false">Bukidnon</button>
+            <button type="button" class="branch-dir__chip" data-branch-area="Camiguin" aria-pressed="false">Camiguin</button>
+            <button type="button" class="branch-dir__chip" data-branch-area="Butuan" aria-pressed="false">Butuan</button>
+            <button type="button" class="branch-dir__chip" data-branch-area="Iligan" aria-pressed="false">Iligan</button>
+            <button type="button" class="branch-dir__chip" data-branch-area="Surigao" aria-pressed="false">Surigao</button>
           </div>
+
+          <div class="branch-dir__tabs" role="group" aria-label="Type of location" data-branch-controls>
+            <button type="button" class="branch-dir__tab" data-branch-type="" aria-pressed="true">All locations</button>
+            <button type="button" class="branch-dir__tab" data-branch-type="branch" aria-pressed="false">Branches</button>
+            <button type="button" class="branch-dir__tab" data-branch-type="lite" aria-pressed="false">BLUs</button>
+          </div>
+
+          <p class="sr-only" role="status" data-branch-status></p>
+          <ul class="branch-dir__grid" role="list">
+            <li class="branch-dir__card" data-branch-item data-type="branch" data-area="Misamis Oriental">
+              <span class="branch-dir__icon" aria-hidden="true"><svg class="" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5 12 4l8 5.5M3 20h18M6 20v-9M18 20v-9M10 20v-7M14 20v-9M10 13l4-2"/></svg></span>
+              <div class="branch-dir__info">
+                <h3 class="branch-dir__name">Main Office</h3>
+                <p class="branch-dir__line"><svg class="branch-dir__line-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.6 7-12A7 7 0 0 0 5 9c0 5.400 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span>Rizal St., Poblacion, Talisayan, 9012, Misamis Oriental</span></p>
+                <p class="branch-dir__line"><svg class="branch-dir__line-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span><a href="tel:+639351880841">0935-188-0841</a> / <a href="tel:+63885575115">(088) 557-5115</a></span></p>
+              </div>
+              <button type="button" class="branch-dir__go" data-map-toggle data-map-query="RBT Bank Inc. Main Office, Rizal St., Poblacion, Talisayan, Misamis Oriental" data-map-name="Main Office" aria-haspopup="dialog" aria-label="Get directions to Main Office">
+                Get directions
+                <span class="branch-dir__arrow" aria-hidden="true"><svg class="" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+              </button>
+            </li>
+            <li class="branch-dir__card" data-branch-item data-type="branch" data-area="Misamis Oriental">
+              <span class="branch-dir__icon" aria-hidden="true"><svg class="" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5 12 4l8 5.5M3 20h18M6 20v-9M18 20v-9M10 20v-7M14 20v-9M10 13l4-2"/></svg></span>
+              <div class="branch-dir__info">
+                <h3 class="branch-dir__name">Jasaan Branch</h3>
+                <p class="branch-dir__line"><svg class="branch-dir__line-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.6 7-12A7 7 0 0 0 5 9c0 5.400 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span>Gaza Bldg., Bonifacion St., Lower Jasaan, Jasaan, 9003, Misamis Oriental</span></p>
+                <p class="branch-dir__line"><svg class="branch-dir__line-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span><a href="tel:+63888904334">(088) 890-4334</a> / <a href="tel:+639176338098">0917-633-8098</a></span></p>
+              </div>
+              <button type="button" class="branch-dir__go" data-map-toggle data-map-query="RBT Bank Inc. Jasaan Branch, Gaza Bldg., Bonifacio St., Lower Jasaan, Jasaan, Misamis Oriental" data-map-name="Jasaan Branch" aria-haspopup="dialog" aria-label="Get directions to Jasaan Branch">
+                Get directions
+                <span class="branch-dir__arrow" aria-hidden="true"><svg class="" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+              </button>
+            </li>
+            <li class="branch-dir__card" data-branch-item data-type="branch" data-area="Misamis Oriental">
+              <span class="branch-dir__icon" aria-hidden="true"><svg class="" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5 12 4l8 5.5M3 20h18M6 20v-9M18 20v-9M10 20v-7M14 20v-9M10 13l4-2"/></svg></span>
+              <div class="branch-dir__info">
+                <h3 class="branch-dir__name">Salay Branch</h3>
+                <p class="branch-dir__line"><svg class="branch-dir__line-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.6 7-12A7 7 0 0 0 5 9c0 5.400 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span>Rotardo Bldg., P-8, National Highway, Poblacion, Salay, 9007, Misamis Oriental</span></p>
+                <p class="branch-dir__line"><svg class="branch-dir__line-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span><a href="tel:+639177060173">0917-706-0173</a></span></p>
+              </div>
+              <button type="button" class="branch-dir__go" data-map-toggle data-map-query="RBT Bank Inc. Salay Branch, Rotardo Bldg., National Highway, Poblacion, Salay, Misamis Oriental" data-map-name="Salay Branch" aria-haspopup="dialog" aria-label="Get directions to Salay Branch">
+                Get directions
+                <span class="branch-dir__arrow" aria-hidden="true"><svg class="" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+              </button>
+            </li>
+            <li class="branch-dir__card" data-branch-item data-type="branch" data-area="Cagayan de Oro">
+              <span class="branch-dir__icon" aria-hidden="true"><svg class="" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5 12 4l8 5.5M3 20h18M6 20v-9M18 20v-9M10 20v-7M14 20v-9M10 13l4-2"/></svg></span>
+              <div class="branch-dir__info">
+                <h3 class="branch-dir__name">CDO Branch</h3>
+                <p class="branch-dir__line"><svg class="branch-dir__line-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.6 7-12A7 7 0 0 0 5 9c0 5.400 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span>LSA Building, Zone 2, Bulua Highway, 9000 Cagayan de Oro City</span></p>
+                <p class="branch-dir__line"><svg class="branch-dir__line-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span><a href="tel:+639176338085">0917-633-8085</a> / <a href="tel:+63888585513">(088) 858-5513</a></span></p>
+              </div>
+              <button type="button" class="branch-dir__go" data-map-toggle data-map-query="RBT Bank Inc. CDO Branch, LSA Building, Zone 2, Bulua Highway, Cagayan de Oro City" data-map-name="CDO Branch" aria-haspopup="dialog" aria-label="Get directions to CDO Branch">
+                Get directions
+                <span class="branch-dir__arrow" aria-hidden="true"><svg class="" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+              </button>
+            </li>
+            <li class="branch-dir__card" data-branch-item data-type="branch" data-area="Bukidnon">
+              <span class="branch-dir__icon" aria-hidden="true"><svg class="" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5 12 4l8 5.5M3 20h18M6 20v-9M18 20v-9M10 20v-7M14 20v-9M10 13l4-2"/></svg></span>
+              <div class="branch-dir__info">
+                <h3 class="branch-dir__name">Maramag Branch</h3>
+                <p class="branch-dir__line"><svg class="branch-dir__line-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.6 7-12A7 7 0 0 0 5 9c0 5.400 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span>G/F James S. Hora Bldg., P-2 South Poblacion, Maramag, 8714 Bukidnon</span></p>
+                <p class="branch-dir__line"><svg class="branch-dir__line-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span><a href="tel:+639173033844">0917-303-3844</a></span></p>
+              </div>
+              <button type="button" class="branch-dir__go" data-map-toggle data-map-query="RBT Bank Inc. Maramag Branch, James S. Hora Bldg., Poblacion, Maramag, Bukidnon" data-map-name="Maramag Branch" aria-haspopup="dialog" aria-label="Get directions to Maramag Branch">
+                Get directions
+                <span class="branch-dir__arrow" aria-hidden="true"><svg class="" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+              </button>
+            </li>
+            <li class="branch-dir__card" data-branch-item data-type="lite" data-area="Misamis Oriental">
+              <span class="branch-dir__icon" aria-hidden="true"><svg class="" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5 12 4l8 5.5M3 20h18M6 20v-9M18 20v-9M10 20v-7M14 20v-9M10 13l4-2"/></svg></span>
+              <div class="branch-dir__info">
+                <h3 class="branch-dir__name">Gingoog BLU</h3>
+                <p class="branch-dir__line"><svg class="branch-dir__line-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.6 7-12A7 7 0 0 0 5 9c0 5.400 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span>Door 3, Barro Building, Brgy. 17, Gingoog City</span></p>
+                <p class="branch-dir__line"><svg class="branch-dir__line-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span><a href="tel:+63888593110">(088) 859-3110</a> / <a href="tel:+639351880841">0935-188-0841</a></span></p>
+              </div>
+              <button type="button" class="branch-dir__go" data-map-toggle data-map-query="RBT Bank Inc. Gingoog Branch Lite Unit, Barro Building, Brgy. 17, Gingoog City" data-map-name="Gingoog BLU" aria-haspopup="dialog" aria-label="Get directions to Gingoog BLU">
+                Get directions
+                <span class="branch-dir__arrow" aria-hidden="true"><svg class="" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+              </button>
+            </li>
+            <li class="branch-dir__card" data-branch-item data-type="lite" data-area="Camiguin">
+              <span class="branch-dir__icon" aria-hidden="true"><svg class="" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5 12 4l8 5.5M3 20h18M6 20v-9M18 20v-9M10 20v-7M14 20v-9M10 13l4-2"/></svg></span>
+              <div class="branch-dir__info">
+                <h3 class="branch-dir__name">Camiguin BLU</h3>
+                <p class="branch-dir__line"><svg class="branch-dir__line-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.6 7-12A7 7 0 0 0 5 9c0 5.400 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span>G/F Door 6, Dychauco Bldg., Lakas, Mambajao, 9100 Camiguin</span></p>
+                <p class="branch-dir__line"><svg class="branch-dir__line-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span><a href="tel:+639351880841">0935-188-0841</a></span></p>
+              </div>
+              <button type="button" class="branch-dir__go" data-map-toggle data-map-query="RBT Bank Inc. Camiguin Branch Lite Unit, Dychauco Bldg., Lakas, Mambajao, Camiguin" data-map-name="Camiguin BLU" aria-haspopup="dialog" aria-label="Get directions to Camiguin BLU">
+                Get directions
+                <span class="branch-dir__arrow" aria-hidden="true"><svg class="" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+              </button>
+            </li>
+            <li class="branch-dir__card" data-branch-item data-type="lite" data-area="Butuan">
+              <span class="branch-dir__icon" aria-hidden="true"><svg class="" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5 12 4l8 5.5M3 20h18M6 20v-9M18 20v-9M10 20v-7M14 20v-9M10 13l4-2"/></svg></span>
+              <div class="branch-dir__info">
+                <h3 class="branch-dir__name">Butuan BLU</h3>
+                <p class="branch-dir__line"><svg class="branch-dir__line-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.6 7-12A7 7 0 0 0 5 9c0 5.400 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span>PS Arcade, Deofavente Bldg., Jose Rosales Ave., Butuan City, 8600 Agusan del Norte</span></p>
+                <p class="branch-dir__line"><svg class="branch-dir__line-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span><a href="tel:+639351880841">0935-188-0841</a></span></p>
+              </div>
+              <button type="button" class="branch-dir__go" data-map-toggle data-map-query="RBT Bank Inc. Butuan Branch Lite Unit, PS Arcade Deofavente Bldg., Jose Rosales Ave., Butuan City" data-map-name="Butuan BLU" aria-haspopup="dialog" aria-label="Get directions to Butuan BLU">
+                Get directions
+                <span class="branch-dir__arrow" aria-hidden="true"><svg class="" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+              </button>
+            </li>
+            <li class="branch-dir__card" data-branch-item data-type="lite" data-area="Bukidnon">
+              <span class="branch-dir__icon" aria-hidden="true"><svg class="" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5 12 4l8 5.5M3 20h18M6 20v-9M18 20v-9M10 20v-7M14 20v-9M10 13l4-2"/></svg></span>
+              <div class="branch-dir__info">
+                <h3 class="branch-dir__name">Manolo BLU</h3>
+                <p class="branch-dir__line"><svg class="branch-dir__line-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.6 7-12A7 7 0 0 0 5 9c0 5.400 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span>Unit 4, Colex Center Bldg., Kalanawan, Manolo Fortich, 8703 Bukidnon</span></p>
+                <p class="branch-dir__line"><svg class="branch-dir__line-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span><a href="tel:+63888904334">(088) 890-4334</a> / <a href="tel:+639176338098">0917-633-8098</a></span></p>
+              </div>
+              <button type="button" class="branch-dir__go" data-map-toggle data-map-query="CRH5+G8G Manolo Fortich, Bukidnon" data-map-name="Manolo BLU" aria-haspopup="dialog" aria-label="Get directions to Manolo BLU">
+                Get directions
+                <span class="branch-dir__arrow" aria-hidden="true"><svg class="" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+              </button>
+            </li>
+            <li class="branch-dir__card" data-branch-item data-type="lite" data-area="Misamis Oriental">
+              <span class="branch-dir__icon" aria-hidden="true"><svg class="" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5 12 4l8 5.5M3 20h18M6 20v-9M18 20v-9M10 20v-7M14 20v-9M10 13l4-2"/></svg></span>
+              <div class="branch-dir__info">
+                <h3 class="branch-dir__name">Claveria BLU</h3>
+                <p class="branch-dir__line"><svg class="branch-dir__line-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.6 7-12A7 7 0 0 0 5 9c0 5.400 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span>Route 955 Highway, Poblacion, Claveria, Misamis Oriental</span></p>
+                <p class="branch-dir__line"><svg class="branch-dir__line-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span><a href="tel:+639176338098">0917-633-8098</a></span></p>
+              </div>
+              <button type="button" class="branch-dir__go" data-map-toggle data-map-query="RBT Bank Inc. Claveria Branch Lite Unit, Route 955 Highway, Poblacion, Claveria, Misamis Oriental" data-map-name="Claveria BLU" aria-haspopup="dialog" aria-label="Get directions to Claveria BLU">
+                Get directions
+                <span class="branch-dir__arrow" aria-hidden="true"><svg class="" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+              </button>
+            </li>
+            <li class="branch-dir__card" data-branch-item data-type="lite" data-area="Cagayan de Oro">
+              <span class="branch-dir__icon" aria-hidden="true"><svg class="" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5 12 4l8 5.5M3 20h18M6 20v-9M18 20v-9M10 20v-7M14 20v-9M10 13l4-2"/></svg></span>
+              <div class="branch-dir__info">
+                <h3 class="branch-dir__name">CDO BLU</h3>
+                <p class="branch-dir__line"><svg class="branch-dir__line-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.6 7-12A7 7 0 0 0 5 9c0 5.400 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span>Sebastian Bldg., Tiano-Echem Sts., Brgy. 20, 9000 Cagayan de Oro City</span></p>
+                <p class="branch-dir__line"><svg class="branch-dir__line-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span><a href="tel:+639176338085">0917-633-8085</a></span></p>
+              </div>
+              <button type="button" class="branch-dir__go" data-map-toggle data-map-query="RBT Bank Inc. CDO Branch Lite Unit, Sebastian Bldg., Tiano-Echem Sts., Cagayan de Oro City" data-map-name="CDO BLU" aria-haspopup="dialog" aria-label="Get directions to CDO BLU">
+                Get directions
+                <span class="branch-dir__arrow" aria-hidden="true"><svg class="" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+              </button>
+            </li>
+            <li class="branch-dir__card" data-branch-item data-type="lite" data-area="Iligan">
+              <span class="branch-dir__icon" aria-hidden="true"><svg class="" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5 12 4l8 5.5M3 20h18M6 20v-9M18 20v-9M10 20v-7M14 20v-9M10 13l4-2"/></svg></span>
+              <div class="branch-dir__info">
+                <h3 class="branch-dir__name">Iligan BLU</h3>
+                <p class="branch-dir__line"><svg class="branch-dir__line-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.6 7-12A7 7 0 0 0 5 9c0 5.400 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span>Alco Bldg., Quezon Avenue Ext., Palao, 9200 Iligan City</span></p>
+                <p class="branch-dir__line"><svg class="branch-dir__line-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span><a href="tel:+639176338085">0917-633-8085</a></span></p>
+              </div>
+              <button type="button" class="branch-dir__go" data-map-toggle data-map-query="RBT Bank Inc. Iligan Branch Lite Unit, Alco Bldg., Quezon Avenue Ext., Palao, Iligan City" data-map-name="Iligan BLU" aria-haspopup="dialog" aria-label="Get directions to Iligan BLU">
+                Get directions
+                <span class="branch-dir__arrow" aria-hidden="true"><svg class="" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+              </button>
+            </li>
+            <li class="branch-dir__card" data-branch-item data-type="lite" data-area="Bukidnon">
+              <span class="branch-dir__icon" aria-hidden="true"><svg class="" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5 12 4l8 5.5M3 20h18M6 20v-9M18 20v-9M10 20v-7M14 20v-9M10 13l4-2"/></svg></span>
+              <div class="branch-dir__info">
+                <h3 class="branch-dir__name">Kibawe BLU</h3>
+                <p class="branch-dir__line"><svg class="branch-dir__line-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.6 7-12A7 7 0 0 0 5 9c0 5.400 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span>P2 Sayre Highway, Poblacion, West Kibawe, 8720 Bukidnon</span></p>
+                <p class="branch-dir__line"><svg class="branch-dir__line-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span><a href="tel:+639173033844">0917-303-3844</a></span></p>
+              </div>
+              <button type="button" class="branch-dir__go" data-map-toggle data-map-query="RBT Bank Inc. Kibawe Branch Lite Unit, Sayre Highway, Poblacion, West Kibawe, Bukidnon" data-map-name="Kibawe BLU" aria-haspopup="dialog" aria-label="Get directions to Kibawe BLU">
+                Get directions
+                <span class="branch-dir__arrow" aria-hidden="true"><svg class="" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+              </button>
+            </li>
+            <li class="branch-dir__card" data-branch-item data-type="lite" data-area="Surigao">
+              <span class="branch-dir__icon" aria-hidden="true"><svg class="" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5 12 4l8 5.5M3 20h18M6 20v-9M18 20v-9M10 20v-7M14 20v-9M10 13l4-2"/></svg></span>
+              <div class="branch-dir__info">
+                <h3 class="branch-dir__name">Surigao BLU</h3>
+                <p class="branch-dir__line"><svg class="branch-dir__line-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.6 7-12A7 7 0 0 0 5 9c0 5.400 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span>1/F First Place Bldg., Borromeo St., Taft, Surigao City</span></p>
+                <p class="branch-dir__line"><svg class="branch-dir__line-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span><a href="tel:+639516800586">0951-680-0586</a></span></p>
+              </div>
+              <button type="button" class="branch-dir__go" data-map-toggle data-map-query="9.7847394,125.4998119" data-map-name="Surigao BLU" aria-haspopup="dialog" aria-label="Get directions to Surigao BLU">
+                Get directions
+                <span class="branch-dir__arrow" aria-hidden="true"><svg class="" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+              </button>
+            </li>
+          </ul>
+          <p class="branch-dir__empty" data-branch-empty hidden>No branch matches your search. Try another town or city, or choose "All locations".</p>
         </div>
       </section>
 
@@ -623,7 +663,7 @@
            an individual real-address lookup falls back to Google's own
            standard pin, same tradeoff as the branch directory's "View Map"
            buttons above. See initRegionMap in main.js. -->
-      <section class="contact-map">
+      <section id="branch-map" class="contact-map">
         <div class="container">
           <div class="section-heading section-heading--center" data-aos="fade-up">
             <span class="section-eyebrow">Branch Network</span>
@@ -633,29 +673,29 @@
 
           <div class="contact-map__layout" data-aos="fade-up">
             <div class="contact-map__list" data-region-map-list>
-              <p class="contact-map__list-hint">Tap a branch to view just that one below, or "All Branches" to see the full network.</p>
+              <p class="contact-map__list-hint">Tap "All Branches" to open the list, then tap a branch to see just that one on the map.</p>
 
               <button type="button" class="contact-map__list-item is-active" data-region-map-item data-region-map-mode="all">
-                <img src="assets/images/rbt-logo.png" alt="" class="contact-map__list-icon" />
+                <img loading="lazy" decoding="async" src="assets/images/shared/brand/rbt-logo.png" srcset="assets/images/sized/shared-brand/rbt-logo-96-d4b1abc4.webp 96w, assets/images/sized/shared-brand/rbt-logo-160-d4b1abc4.webp 160w" sizes="(max-width: 600px) 12vw, (max-width: 1100px) 6vw, 50px" alt="" class="contact-map__list-icon" />
                 <span>All Branches</span>
               </button>
 
               <div class="contact-map__list-entry" data-region-map-entry>
-                <button type="button" class="contact-map__list-item" data-region-map-item data-region-map-query="RBT Bank Inc. Main Office, Rizal St., Poblacion, Talisayan, Misamis Oriental" data-region-map-address="Rizal St., Poblacion, Talisayan, 9012, Misamis Oriental" data-region-map-phone="0935-188-0841">
-                  <img src="assets/images/rbt-logo.png" alt="" class="contact-map__list-icon" />
+                <button type="button" class="contact-map__list-item" data-region-map-item data-region-map-query="RBT Bank Inc. Main Office, Rizal St., Poblacion, Talisayan, Misamis Oriental" data-region-map-address="Rizal St., Poblacion, Talisayan, 9012, Misamis Oriental" data-region-map-phone="0935-188-0841 / (088) 557-5115">
+                  <img loading="lazy" decoding="async" src="assets/images/shared/brand/rbt-logo.png" srcset="assets/images/sized/shared-brand/rbt-logo-96-d4b1abc4.webp 96w, assets/images/sized/shared-brand/rbt-logo-160-d4b1abc4.webp 160w" sizes="(max-width: 600px) 12vw, (max-width: 1100px) 6vw, 50px" alt="" class="contact-map__list-icon" />
                   <span>Main Office</span>
                 </button>
                 <div class="contact-map__list-panel" data-region-map-panel>
                   <div class="contact-map__list-panel-inner">
                     <p class="contact-map__list-panel-row"><svg class="contact-map__list-panel-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-7.58 7-12A7 7 0 0 0 5 9c0 4.42 7 12 7 12z" /><circle cx="12" cy="9" r="2.5" /></svg>Rizal St., Poblacion, Talisayan, 9012, Misamis Oriental</p>
-                    <p class="contact-map__list-panel-row"><svg class="contact-map__list-panel-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13a8 8 0 0 1 16 0" /><rect x="2" y="13" width="5" height="7" rx="1.5" /><rect x="17" y="13" width="5" height="7" rx="1.5" /><path d="M20 20v1a2 2 0 0 1-2 2h-4" /></svg><a href="tel:+639351880841">0935-188-0841</a></p>
+                    <p class="contact-map__list-panel-row"><svg class="contact-map__list-panel-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13a8 8 0 0 1 16 0" /><rect x="2" y="13" width="5" height="7" rx="1.5" /><rect x="17" y="13" width="5" height="7" rx="1.5" /><path d="M20 20v1a2 2 0 0 1-2 2h-4" /></svg><a href="tel:+639351880841">0935-188-0841</a> / <a href="tel:+63885575115">(088) 557-5115</a></p>
                   </div>
                 </div>
               </div>
 
               <div class="contact-map__list-entry" data-region-map-entry>
                 <button type="button" class="contact-map__list-item" data-region-map-item data-region-map-query="RBT Bank Inc. Jasaan Branch, Gaza Bldg., Bonifacio St., Lower Jasaan, Jasaan, Misamis Oriental" data-region-map-address="Gaza Bldg., Bonifacion St., Lower Jasaan, Jasaan, 9003, Misamis Oriental" data-region-map-phone="(088) 890-4334 / 0917-633-8098">
-                  <img src="assets/images/rbt-logo.png" alt="" class="contact-map__list-icon" />
+                  <img loading="lazy" decoding="async" src="assets/images/shared/brand/rbt-logo.png" srcset="assets/images/sized/shared-brand/rbt-logo-96-d4b1abc4.webp 96w, assets/images/sized/shared-brand/rbt-logo-160-d4b1abc4.webp 160w" sizes="(max-width: 600px) 12vw, (max-width: 1100px) 6vw, 50px" alt="" class="contact-map__list-icon" />
                   <span>Jasaan Branch</span>
                 </button>
                 <div class="contact-map__list-panel" data-region-map-panel>
@@ -668,7 +708,7 @@
 
               <div class="contact-map__list-entry" data-region-map-entry>
                 <button type="button" class="contact-map__list-item" data-region-map-item data-region-map-query="RBT Bank Inc. Salay Branch, Rotardo Bldg., National Highway, Poblacion, Salay, Misamis Oriental" data-region-map-address="Rotardo Bldg., P-8, National Highway, Poblacion, Salay, 9007, Misamis Oriental" data-region-map-phone="0917-706-0173">
-                  <img src="assets/images/rbt-logo.png" alt="" class="contact-map__list-icon" />
+                  <img loading="lazy" decoding="async" src="assets/images/shared/brand/rbt-logo.png" srcset="assets/images/sized/shared-brand/rbt-logo-96-d4b1abc4.webp 96w, assets/images/sized/shared-brand/rbt-logo-160-d4b1abc4.webp 160w" sizes="(max-width: 600px) 12vw, (max-width: 1100px) 6vw, 50px" alt="" class="contact-map__list-icon" />
                   <span>Salay Branch</span>
                 </button>
                 <div class="contact-map__list-panel" data-region-map-panel>
@@ -681,7 +721,7 @@
 
               <div class="contact-map__list-entry" data-region-map-entry>
                 <button type="button" class="contact-map__list-item" data-region-map-item data-region-map-query="RBT Bank Inc. CDO Branch, LSA Building, Zone 2, Bulua Highway, Cagayan de Oro City" data-region-map-address="LSA Building, Zone 2, Bulua Highway, 9000 Cagayan de Oro City" data-region-map-phone="0917-633-8085 / (088) 858-5513">
-                  <img src="assets/images/rbt-logo.png" alt="" class="contact-map__list-icon" />
+                  <img loading="lazy" decoding="async" src="assets/images/shared/brand/rbt-logo.png" srcset="assets/images/sized/shared-brand/rbt-logo-96-d4b1abc4.webp 96w, assets/images/sized/shared-brand/rbt-logo-160-d4b1abc4.webp 160w" sizes="(max-width: 600px) 12vw, (max-width: 1100px) 6vw, 50px" alt="" class="contact-map__list-icon" />
                   <span>CDO Branch</span>
                 </button>
                 <div class="contact-map__list-panel" data-region-map-panel>
@@ -694,7 +734,7 @@
 
               <div class="contact-map__list-entry" data-region-map-entry>
                 <button type="button" class="contact-map__list-item" data-region-map-item data-region-map-query="RBT Bank Inc. Maramag Branch, James S. Hora Bldg., Poblacion, Maramag, Bukidnon" data-region-map-address="G/F James S. Hora Bldg., P-2 South Poblacion, Maramag, 8714 Bukidnon" data-region-map-phone="0917-303-3844">
-                  <img src="assets/images/rbt-logo.png" alt="" class="contact-map__list-icon" />
+                  <img loading="lazy" decoding="async" src="assets/images/shared/brand/rbt-logo.png" srcset="assets/images/sized/shared-brand/rbt-logo-96-d4b1abc4.webp 96w, assets/images/sized/shared-brand/rbt-logo-160-d4b1abc4.webp 160w" sizes="(max-width: 600px) 12vw, (max-width: 1100px) 6vw, 50px" alt="" class="contact-map__list-icon" />
                   <span>Maramag Branch</span>
                 </button>
                 <div class="contact-map__list-panel" data-region-map-panel>
@@ -707,8 +747,8 @@
 
               <div class="contact-map__list-entry" data-region-map-entry>
                 <button type="button" class="contact-map__list-item" data-region-map-item data-region-map-query="RBT Bank Inc. Gingoog Branch Lite Unit, Barro Building, Brgy. 17, Gingoog City" data-region-map-address="Door 3, Barro Building, Brgy. 17, Gingoog City" data-region-map-phone="(088) 859-3110 / 0935-188-0841">
-                  <img src="assets/images/rbt-logo.png" alt="" class="contact-map__list-icon" />
-                  <span>Gingoog Branch Lite Unit</span>
+                  <img loading="lazy" decoding="async" src="assets/images/shared/brand/rbt-logo.png" srcset="assets/images/sized/shared-brand/rbt-logo-96-d4b1abc4.webp 96w, assets/images/sized/shared-brand/rbt-logo-160-d4b1abc4.webp 160w" sizes="(max-width: 600px) 12vw, (max-width: 1100px) 6vw, 50px" alt="" class="contact-map__list-icon" />
+                  <span>Gingoog BLU</span>
                 </button>
                 <div class="contact-map__list-panel" data-region-map-panel>
                   <div class="contact-map__list-panel-inner">
@@ -720,8 +760,8 @@
 
               <div class="contact-map__list-entry" data-region-map-entry>
                 <button type="button" class="contact-map__list-item" data-region-map-item data-region-map-query="RBT Bank Inc. Camiguin Branch Lite Unit, Dychauco Bldg., Lakas, Mambajao, Camiguin" data-region-map-address="G/F Door 6, Dychauco Bldg., Lakas, Mambajao, 9100 Camiguin" data-region-map-phone="0935-188-0841">
-                  <img src="assets/images/rbt-logo.png" alt="" class="contact-map__list-icon" />
-                  <span>Camiguin Branch Lite Unit</span>
+                  <img loading="lazy" decoding="async" src="assets/images/shared/brand/rbt-logo.png" srcset="assets/images/sized/shared-brand/rbt-logo-96-d4b1abc4.webp 96w, assets/images/sized/shared-brand/rbt-logo-160-d4b1abc4.webp 160w" sizes="(max-width: 600px) 12vw, (max-width: 1100px) 6vw, 50px" alt="" class="contact-map__list-icon" />
+                  <span>Camiguin BLU</span>
                 </button>
                 <div class="contact-map__list-panel" data-region-map-panel>
                   <div class="contact-map__list-panel-inner">
@@ -732,22 +772,22 @@
               </div>
 
               <div class="contact-map__list-entry" data-region-map-entry>
-                <button type="button" class="contact-map__list-item" data-region-map-item data-region-map-query="RBT Bank Inc. Butuan Branch Lite Unit, Palm St., Ochoa Ave., Butuan City" data-region-map-address="G/F Palm St., Brgy. Limaha Bldg., Ochoa Ave., 8600 Butuan City" data-region-map-phone="0935-188-0841">
-                  <img src="assets/images/rbt-logo.png" alt="" class="contact-map__list-icon" />
-                  <span>Butuan Branch Lite Unit</span>
+                <button type="button" class="contact-map__list-item" data-region-map-item data-region-map-query="RBT Bank Inc. Butuan Branch Lite Unit, PS Arcade Deofavente Bldg., Jose Rosales Ave., Butuan City" data-region-map-address="PS Arcade, Deofavente Bldg., Jose Rosales Ave., Butuan City, 8600 Agusan del Norte" data-region-map-phone="0935-188-0841">
+                  <img loading="lazy" decoding="async" src="assets/images/shared/brand/rbt-logo.png" srcset="assets/images/sized/shared-brand/rbt-logo-96-d4b1abc4.webp 96w, assets/images/sized/shared-brand/rbt-logo-160-d4b1abc4.webp 160w" sizes="(max-width: 600px) 12vw, (max-width: 1100px) 6vw, 50px" alt="" class="contact-map__list-icon" />
+                  <span>Butuan BLU</span>
                 </button>
                 <div class="contact-map__list-panel" data-region-map-panel>
                   <div class="contact-map__list-panel-inner">
-                    <p class="contact-map__list-panel-row"><svg class="contact-map__list-panel-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-7.58 7-12A7 7 0 0 0 5 9c0 4.42 7 12 7 12z" /><circle cx="12" cy="9" r="2.5" /></svg>G/F Palm St., Brgy. Limaha Bldg., Ochoa Ave., 8600 Butuan City</p>
+                    <p class="contact-map__list-panel-row"><svg class="contact-map__list-panel-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-7.58 7-12A7 7 0 0 0 5 9c0 4.42 7 12 7 12z" /><circle cx="12" cy="9" r="2.5" /></svg>PS Arcade, Deofavente Bldg., Jose Rosales Ave., Butuan City, 8600 Agusan del Norte</p>
                     <p class="contact-map__list-panel-row"><svg class="contact-map__list-panel-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13a8 8 0 0 1 16 0" /><rect x="2" y="13" width="5" height="7" rx="1.5" /><rect x="17" y="13" width="5" height="7" rx="1.5" /><path d="M20 20v1a2 2 0 0 1-2 2h-4" /></svg><a href="tel:+639351880841">0935-188-0841</a></p>
                   </div>
                 </div>
               </div>
 
               <div class="contact-map__list-entry" data-region-map-entry>
-                <button type="button" class="contact-map__list-item" data-region-map-item data-region-map-query="RBT Bank Inc. Manolo Fortich Branch Lite Unit, Colex Center Bldg., Kalanawan, Manolo Fortich, Bukidnon" data-region-map-address="Unit 4, Colex Center Bldg., Kalanawan, Manolo Fortich, 8703 Bukidnon" data-region-map-phone="(088) 890-4334 / 0917-633-8098">
-                  <img src="assets/images/rbt-logo.png" alt="" class="contact-map__list-icon" />
-                  <span>Manolo Fortich Branch Lite Unit</span>
+                <button type="button" class="contact-map__list-item" data-region-map-item data-region-map-query="CRH5+G8G Manolo Fortich, Bukidnon" data-region-map-address="Unit 4, Colex Center Bldg., Kalanawan, Manolo Fortich, 8703 Bukidnon" data-region-map-phone="(088) 890-4334 / 0917-633-8098">
+                  <img loading="lazy" decoding="async" src="assets/images/shared/brand/rbt-logo.png" srcset="assets/images/sized/shared-brand/rbt-logo-96-d4b1abc4.webp 96w, assets/images/sized/shared-brand/rbt-logo-160-d4b1abc4.webp 160w" sizes="(max-width: 600px) 12vw, (max-width: 1100px) 6vw, 50px" alt="" class="contact-map__list-icon" />
+                  <span>Manolo BLU</span>
                 </button>
                 <div class="contact-map__list-panel" data-region-map-panel>
                   <div class="contact-map__list-panel-inner">
@@ -759,8 +799,8 @@
 
               <div class="contact-map__list-entry" data-region-map-entry>
                 <button type="button" class="contact-map__list-item" data-region-map-item data-region-map-query="RBT Bank Inc. Claveria Branch Lite Unit, Route 955 Highway, Poblacion, Claveria, Misamis Oriental" data-region-map-address="Route 955 Highway, Poblacion, Claveria, Misamis Oriental" data-region-map-phone="0917-633-8098">
-                  <img src="assets/images/rbt-logo.png" alt="" class="contact-map__list-icon" />
-                  <span>Claveria Branch Lite Unit</span>
+                  <img loading="lazy" decoding="async" src="assets/images/shared/brand/rbt-logo.png" srcset="assets/images/sized/shared-brand/rbt-logo-96-d4b1abc4.webp 96w, assets/images/sized/shared-brand/rbt-logo-160-d4b1abc4.webp 160w" sizes="(max-width: 600px) 12vw, (max-width: 1100px) 6vw, 50px" alt="" class="contact-map__list-icon" />
+                  <span>Claveria BLU</span>
                 </button>
                 <div class="contact-map__list-panel" data-region-map-panel>
                   <div class="contact-map__list-panel-inner">
@@ -772,8 +812,8 @@
 
               <div class="contact-map__list-entry" data-region-map-entry>
                 <button type="button" class="contact-map__list-item" data-region-map-item data-region-map-query="RBT Bank Inc. CDO Branch Lite Unit, Sebastian Bldg., Tiano-Echem Sts., Cagayan de Oro City" data-region-map-address="Sebastian Bldg., Tiano-Echem Sts., Brgy. 20, 9000 Cagayan de Oro City" data-region-map-phone="0917-633-8085">
-                  <img src="assets/images/rbt-logo.png" alt="" class="contact-map__list-icon" />
-                  <span>CDO Branch Lite Unit</span>
+                  <img loading="lazy" decoding="async" src="assets/images/shared/brand/rbt-logo.png" srcset="assets/images/sized/shared-brand/rbt-logo-96-d4b1abc4.webp 96w, assets/images/sized/shared-brand/rbt-logo-160-d4b1abc4.webp 160w" sizes="(max-width: 600px) 12vw, (max-width: 1100px) 6vw, 50px" alt="" class="contact-map__list-icon" />
+                  <span>CDO BLU</span>
                 </button>
                 <div class="contact-map__list-panel" data-region-map-panel>
                   <div class="contact-map__list-panel-inner">
@@ -785,8 +825,8 @@
 
               <div class="contact-map__list-entry" data-region-map-entry>
                 <button type="button" class="contact-map__list-item" data-region-map-item data-region-map-query="RBT Bank Inc. Iligan Branch Lite Unit, Alco Bldg., Quezon Avenue Ext., Palao, Iligan City" data-region-map-address="Alco Bldg., Quezon Avenue Ext., Palao, 9200 Iligan City" data-region-map-phone="0917-633-8085">
-                  <img src="assets/images/rbt-logo.png" alt="" class="contact-map__list-icon" />
-                  <span>Iligan Branch Lite Unit</span>
+                  <img loading="lazy" decoding="async" src="assets/images/shared/brand/rbt-logo.png" srcset="assets/images/sized/shared-brand/rbt-logo-96-d4b1abc4.webp 96w, assets/images/sized/shared-brand/rbt-logo-160-d4b1abc4.webp 160w" sizes="(max-width: 600px) 12vw, (max-width: 1100px) 6vw, 50px" alt="" class="contact-map__list-icon" />
+                  <span>Iligan BLU</span>
                 </button>
                 <div class="contact-map__list-panel" data-region-map-panel>
                   <div class="contact-map__list-panel-inner">
@@ -798,13 +838,26 @@
 
               <div class="contact-map__list-entry" data-region-map-entry>
                 <button type="button" class="contact-map__list-item" data-region-map-item data-region-map-query="RBT Bank Inc. Kibawe Branch Lite Unit, Sayre Highway, Poblacion, West Kibawe, Bukidnon" data-region-map-address="P2 Sayre Highway, Poblacion, West Kibawe, 8720 Bukidnon" data-region-map-phone="0917-303-3844">
-                  <img src="assets/images/rbt-logo.png" alt="" class="contact-map__list-icon" />
-                  <span>Kibawe Branch Lite Unit</span>
+                  <img loading="lazy" decoding="async" src="assets/images/shared/brand/rbt-logo.png" srcset="assets/images/sized/shared-brand/rbt-logo-96-d4b1abc4.webp 96w, assets/images/sized/shared-brand/rbt-logo-160-d4b1abc4.webp 160w" sizes="(max-width: 600px) 12vw, (max-width: 1100px) 6vw, 50px" alt="" class="contact-map__list-icon" />
+                  <span>Kibawe BLU</span>
                 </button>
                 <div class="contact-map__list-panel" data-region-map-panel>
                   <div class="contact-map__list-panel-inner">
                     <p class="contact-map__list-panel-row"><svg class="contact-map__list-panel-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-7.58 7-12A7 7 0 0 0 5 9c0 4.42 7 12 7 12z" /><circle cx="12" cy="9" r="2.5" /></svg>P2 Sayre Highway, Poblacion, West Kibawe, 8720 Bukidnon</p>
                     <p class="contact-map__list-panel-row"><svg class="contact-map__list-panel-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13a8 8 0 0 1 16 0" /><rect x="2" y="13" width="5" height="7" rx="1.5" /><rect x="17" y="13" width="5" height="7" rx="1.5" /><path d="M20 20v1a2 2 0 0 1-2 2h-4" /></svg><a href="tel:+639173033844">0917-303-3844</a></p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="contact-map__list-entry" data-region-map-entry>
+                <button type="button" class="contact-map__list-item" data-region-map-item data-region-map-query="9.7847394,125.4998119" data-region-map-address="1/F First Place Bldg., Borromeo St., Taft, Surigao City" data-region-map-phone="0951-680-0586">
+                  <img loading="lazy" decoding="async" src="assets/images/shared/brand/rbt-logo.png" srcset="assets/images/sized/shared-brand/rbt-logo-96-d4b1abc4.webp 96w, assets/images/sized/shared-brand/rbt-logo-160-d4b1abc4.webp 160w" sizes="(max-width: 600px) 12vw, (max-width: 1100px) 6vw, 50px" alt="" class="contact-map__list-icon" />
+                  <span>Surigao BLU</span>
+                </button>
+                <div class="contact-map__list-panel" data-region-map-panel>
+                  <div class="contact-map__list-panel-inner">
+                    <p class="contact-map__list-panel-row"><svg class="contact-map__list-panel-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-7.58 7-12A7 7 0 0 0 5 9c0 4.42 7 12 7 12z" /><circle cx="12" cy="9" r="2.5" /></svg>1/F First Place Bldg., Borromeo St., Taft, Surigao City</p>
+                    <p class="contact-map__list-panel-row"><svg class="contact-map__list-panel-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13a8 8 0 0 1 16 0" /><rect x="2" y="13" width="5" height="7" rx="1.5" /><rect x="17" y="13" width="5" height="7" rx="1.5" /><path d="M20 20v1a2 2 0 0 1-2 2h-4" /></svg><a href="tel:+639516800586">0951-680-0586</a></p>
                   </div>
                 </div>
               </div>
@@ -814,8 +867,9 @@
               <iframe
                 class="is-mymaps"
                 data-region-map-iframe
-                data-region-map-all-src="https://www.google.com/maps/d/embed?mid=1lGG7xpUJ88PQZnmwsSyDY3ANim24tUg&ll=8.503854739459566,125.07633044999997&z=8"
-                src="https://www.google.com/maps/d/embed?mid=1lGG7xpUJ88PQZnmwsSyDY3ANim24tUg&ll=8.503854739459566,125.07633044999997&z=8"
+                data-region-map-all-src="https://www.google.com/maps/d/embed?mid=1lGG7xpUJ88PQZnmwsSyDY3ANim24tUg&ll=9.16,125.076&z=7"
+                data-region-map-all-src-tall="https://www.google.com/maps/d/embed?mid=1lGG7xpUJ88PQZnmwsSyDY3ANim24tUg&ll=8.966,125.076&z=8"
+                src="https://www.google.com/maps/d/embed?mid=1lGG7xpUJ88PQZnmwsSyDY3ANim24tUg&ll=9.16,125.076&z=7"
                 title="RBT Bank branch map"
                 loading="lazy"
                 referrerpolicy="no-referrer-when-downgrade"
@@ -830,141 +884,114 @@
       </section>
     </main>
 
-    <!-- ==================== Footer ==================== -->
-    <footer class="site-footer">
-      <div class="container site-footer__top">
-        <div class="site-footer__col">
-          <div class="site-footer__brand">
-            <img
-              src="assets/images/rbt-logo.png"
-              alt="RBT Bank, Inc. — A Rural Bank, est. 1966"
-              class="site-footer__seal"
-            />
-            <div>
-              <h4 class="site-footer__brand-name">RBT BANK INC., A Rural Bank</h4>
-              <p class="site-footer__tagline">We are blessed to bless</p>
-            </div>
-          </div>
-          <p>
-            RBT BANK INC., A Rural Bank is regulated by the Bangko Sentral ng
-            Pilipinas.
-            <a href="https://www.bsp.gov.ph" target="_blank" rel="noopener"
-              >https://www.bsp.gov.ph</a
-            >
-          </p>
-          <span class="site-footer__rule" aria-hidden="true"></span>
-          <p>
-            For concerns, please reach us through any of the channels listed in
-            the <a href="contact.html" aria-current="page">RBT BANK</a> page
-          </p>
-          <a href="contact.html" class="btn btn--primary site-footer__contact-btn">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M4 13a8 8 0 0 1 16 0" />
-              <rect x="2" y="13" width="5" height="7" rx="1.5" />
-              <rect x="17" y="13" width="5" height="7" rx="1.5" />
-              <path d="M20 20v1a2 2 0 0 1-2 2h-4" />
+    <!-- ==================== Branch Map Modal ====================
+         Single shared instance — every "Get directions" button and every pin in
+         the All-Branches Map section sets the iframe src and opens this in
+         place, so branch locations show on this page instead of navigating
+         away to Google Maps. -->
+    <div class="map-modal" data-map-modal hidden>
+      <div class="map-modal__backdrop" data-map-modal-close></div>
+      <div class="map-modal__panel" role="dialog" aria-modal="true" aria-label="Branch location map">
+        <div class="map-modal__header">
+          <h3 class="map-modal__title" data-map-modal-title>Branch Location</h3>
+          <button type="button" class="map-modal__close" data-map-modal-close aria-label="Close map">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 6l12 12M18 6L6 18" />
             </svg>
-            Contact Us <span aria-hidden="true">&gt;</span>
+          </button>
+        </div>
+        <iframe
+          class="map-modal__iframe"
+          data-map-modal-iframe
+          src=""
+          title="Branch location map"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+        <div class="map-modal__footer">
+          <a
+            href="#"
+            target="_blank"
+            rel="noopener"
+            class="btn btn--primary map-modal__directions"
+            data-map-modal-directions
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 11l18-8-8 18-2-8-8-2z" />
+            </svg>
+            Get Directions
           </a>
         </div>
+      </div>
+    </div>
 
-        <div class="site-footer__divider" aria-hidden="true"></div>
-
-        <div class="site-footer__col">
-          <h5>Quick Links</h5>
-          <span class="site-footer__rule" aria-hidden="true"></span>
-          <ul class="site-footer__links">
-            <li>
-              <a href="products-services.html">
-                Products &amp; Services
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
-              </a>
-            </li>
-            <li>
-              <a href="properties.html">
-                Properties
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
-              </a>
-            </li>
-            <li>
-              <a href="index.html#apply-online">
-                Apply for a loan online
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
-              </a>
-            </li>
-            <li>
-              <a href="careers.html">
-                Careers
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
-              </a>
-            </li>
-            <li>
-              <a href="events.html">
-                Events
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
-              </a>
-            </li>
-          </ul>
-        </div>
-
-        <div class="site-footer__divider" aria-hidden="true"></div>
-
-        <div class="site-footer__col">
-          <h5>Follow Us</h5>
-          <span class="site-footer__rule" aria-hidden="true"></span>
-          <div class="site-footer__social">
-            <a href="https://www.facebook.com/Rbtbankinc" target="_blank" rel="noopener" aria-label="Facebook">
-              <img
-                src="assets/icons/favebook.webp"
-                alt=""
-                class="site-footer__social-icon"
-              />
-              RBT BANK INC., A Rural Bank
-            </a>
-          </div>
-
-          <span class="site-footer__col-divider" aria-hidden="true"></span>
-
-          <h5>Regulated &amp; Insured By:</h5>
-          <span class="site-footer__rule" aria-hidden="true"></span>
-          <div class="site-footer__badges">
-            <figure>
-              <img
-                src="assets/images/bsp-logonew.png"
-                alt="Bangko Sentral ng Pilipinas"
-              />
-              <figcaption>Bangko Sentral ng Pilipinas</figcaption>
-            </figure>
-            <figure class="site-footer__badge--dpo">
-              <img
-                src="assets/images/dpo%20logo.png"
-                alt="National Privacy Commission — DPO/DPS Registered"
-              />
-              <figcaption>DPO/DPS Registered</figcaption>
-            </figure>
-            <figure>
-              <img
-                src="assets/images/pdic%20logo.png"
-                alt="PDIC — deposits insured up to ₱1 Million per depositor"
-              />
-              <figcaption>Deposits insured by PDIC</figcaption>
-            </figure>
-            <p class="site-footer__pdic-desc">Deposits are insured by PDIC up to ₱1 Million per depositor.</p>
-          </div>
-        </div>
+    <!-- ==================== Footer ====================
+       Shared site footer (2026-12-02); styles in site-chrome.css. The BSP regulatory statement,
+       BSP consumer-assistance contacts and the PDIC line are required
+       disclosures: keep them visible at every screen size. -->
+  <footer class="hm-footer">
+    <div class="container hm-footer__top">
+      <div class="hm-footer__brand-col">
+        <a href="index.html" class="hm-footer__brand" aria-label="RBT Bank Inc., A Rural Bank, home">
+          <img loading="lazy" decoding="async" width="756" height="215" src="assets/images/shared/brand/logo-footer-white.webp" srcset="assets/images/sized/shared-brand/logo-footer-white-400-ae268bc6.webp 400w, assets/images/sized/shared-brand/logo-footer-white-640-ae268bc6.webp 640w, assets/images/shared/brand/logo-footer-white.webp 756w" sizes="(max-width: 600px) 70vw, (max-width: 1100px) 35vw, 268px" alt="RBT Bank Inc. — A Rural Bank, est. 1966" />
+        </a>
+        <p>RBT BANK INC., A Rural Bank is regulated by the Bangko Sentral ng Pilipinas (<a href="https://www.bsp.gov.ph" target="_blank" rel="noopener">www.bsp.gov.ph</a>). Deposits are insured by PDIC up to ₱1 Million per depositor.</p>
+        <p class="hm-footer__small">BSP Consumer Assistance: <a href="tel:+63253062584">(02) 5306-2584</a> · <a href="mailto:consumeraffairs@bsp.gov.ph">consumeraffairs@bsp.gov.ph</a> · <a href="https://m.me/BangkoSentralngPilipinas/" target="_blank" rel="noopener">BSP Online Buddy (Messenger)</a></p>
+        <p class="hm-footer__office">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-7.58 7-12A7 7 0 0 0 5 9c0 4.42 7 12 7 12z" /><circle cx="12" cy="9" r="2.5" /></svg>
+          <span><strong>Head Office</strong>Rizal St., Poblacion, Talisayan,<br />Misamis Oriental 9012</span>
+        </p>
+        <a href="contact.html" class="btn btn--gold hm-footer__contact">Contact Us <span aria-hidden="true">›</span></a>
       </div>
 
-      <div class="container site-footer__bottom">
-        <p>&copy; 2026 RBT Bank Inc. All rights reserved.</p>
-        <div class="site-footer__legal">
-          <a href="privacy-policy.html">Privacy Policy</a>
-          <span aria-hidden="true">|</span>
-          <a href="terms-conditions.html">Terms &amp; Conditions</a>
-          <span aria-hidden="true">|</span>
-          <a href="sitemap.html">Sitemap</a>
+      <nav class="hm-footer__col" aria-label="Quick links">
+        <h2 class="hm-footer__heading">Quick Links</h2>
+        <ul class="hm-footer__links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="products-services.html">Products &amp; Services</a></li>
+          <li><a href="properties.html">Properties</a></li>
+          <li><a href="careers.html">Careers</a></li>
+          <li><a href="events.html">Events</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="hm-footer__col">
+        <h2 class="hm-footer__heading">Follow Us</h2>
+        <div class="hm-footer__social">
+          <a class="hm-footer__fb" href="https://www.facebook.com/Rbtbankinc" target="_blank" rel="noopener" aria-label="RBT Bank on Facebook">
+            <svg width="36" height="36" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff" /><path fill="#0866FF" d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z" /></svg>
+          </a>
+        </div>
+        <h2 class="hm-footer__heading">Regulated &amp; Insured By</h2>
+        <div class="hm-footer__badges">
+          <figure>
+            <img loading="lazy" decoding="async" width="512" height="511" src="assets/images/shared/badges/bsp-logonew.webp" srcset="assets/images/sized/shared-badges/bsp-logonew-96-86f9b2a3.webp 96w, assets/images/sized/shared-badges/bsp-logonew-160-86f9b2a3.webp 160w, assets/images/sized/shared-badges/bsp-logonew-256-86f9b2a3.webp 256w" sizes="(max-width: 600px) 15vw, (max-width: 1100px) 8vw, 56px" alt="Bangko Sentral ng Pilipinas" />
+            <figcaption>Bangko Sentral ng Pilipinas</figcaption>
+          </figure>
+          <figure>
+            <img loading="lazy" decoding="async" width="1867" height="1998" src="assets/images/shared/badges/pdic%20logo.webp" srcset="assets/images/sized/shared-badges/pdic-logo-96-ff99f911.webp 96w, assets/images/sized/shared-badges/pdic-logo-160-ff99f911.webp 160w, assets/images/sized/shared-badges/pdic-logo-256-ff99f911.webp 256w" sizes="(max-width: 600px) 14vw, (max-width: 1100px) 7vw, 52px" alt="PDIC — deposits insured up to ₱1 Million per depositor" />
+            <figcaption>Philippine Deposit Insurance Corporation</figcaption>
+          </figure>
+          <figure>
+            <img loading="lazy" decoding="async" width="450" height="839" src="assets/images/shared/badges/dpo-badge.webp" srcset="assets/images/sized/shared-badges/dpo-badge-96-c52aa497.webp 96w, assets/images/sized/shared-badges/dpo-badge-160-c52aa497.webp 160w" sizes="(max-width: 600px) 8vw, (max-width: 1100px) 4vw, 30px" alt="National Privacy Commission — DPO/DPS Registered" />
+            <figcaption>DPO/DPS Registered</figcaption>
+          </figure>
         </div>
       </div>
-    </footer>
+    </div>
+
+    <div class="container hm-footer__bottom">
+      <p>&copy; 2026 RBT Bank, Inc. All Rights Reserved.</p>
+      <div class="hm-footer__legal">
+        <a href="contact.html#consumer-assistance">Customer Assistance</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms-conditions.html">Terms &amp; Conditions</a>
+        <a href="sitemap.html">Sitemap</a>
+      </div>
+    </div>
+  </footer>
 
     <button
       type="button"
@@ -1038,51 +1065,13 @@
       </div>
     </div>
 
-    <!-- ==================== Branch Map Modal ====================
-         Single shared instance — every "View Map" button and every pin in
-         the All-Branches Map section sets the iframe src and opens this in
-         place, so branch locations show on this page instead of navigating
-         away to Google Maps. -->
-    <div class="map-modal" data-map-modal hidden>
-      <div class="map-modal__backdrop" data-map-modal-close></div>
-      <div class="map-modal__panel" role="dialog" aria-modal="true" aria-label="Branch location map">
-        <div class="map-modal__header">
-          <h3 class="map-modal__title" data-map-modal-title>Branch Location</h3>
-          <button type="button" class="map-modal__close" data-map-modal-close aria-label="Close map">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M6 6l12 12M18 6L6 18" />
-            </svg>
-          </button>
-        </div>
-        <iframe
-          class="map-modal__iframe"
-          data-map-modal-iframe
-          src=""
-          title="Branch location map"
-          loading="lazy"
-          referrerpolicy="no-referrer-when-downgrade"
-        ></iframe>
-        <div class="map-modal__footer">
-          <a
-            href="#"
-            target="_blank"
-            rel="noopener"
-            class="btn btn--primary map-modal__directions"
-            data-map-modal-directions
-          >
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M3 11l18-8-8 18-2-8-8-2z" />
-            </svg>
-            Get Directions
-          </a>
-        </div>
-      </div>
-    </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js" defer></script>
 
-    <script src="assets/js/main.js"></script>
-    <script src="assets/js/chatbot.js"></script>
-    <script src="assets/js/animations.js"></script>
+    <script src="assets/js/main.js?v=20261228-blu" defer></script>
+    <script src="assets/js/chatbot.js?v=20261228-surigao" defer></script>
+    <script src="assets/js/animations.js?v=20261209-steady" defer></script>
   </body>
 </html>

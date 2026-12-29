@@ -27,7 +27,7 @@
 }
 
 .skeleton {
-  background: linear-gradient(90deg, var(--color-light-gray) 25%, #eef1f8 50%, var(--color-light-gray) 75%);
+  background: linear-gradient(90deg, var(--color-light-gray) 25%, #f7f5ef 50%, var(--color-light-gray) 75%);
   background-size: 200% 100%;
   animation: shimmer 1.4s ease-in-out infinite;
 }
@@ -43,6 +43,21 @@
 /* Elements entrance-animated by GSAP (assets/js/animations.js) start hidden
    only via inline style set at runtime — never via this stylesheet, so the
    page is fully visible if JavaScript fails to load. */
+
+/* AOS normally applies its hidden starting state as soon as its stylesheet
+   loads. Limit that state to elements the library has actually initialized,
+   so CDN or JavaScript failure can never hide banking information. */
+html:not(.gsap-motion) [data-aos]:not(.aos-init) {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+html.gsap-motion [data-aos] {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: none !important;
+}
 
 /* Respect reduced-motion as a baseline rule, not a per-component afterthought.
    View-transition pseudo-elements live outside the normal DOM tree, so the
@@ -126,8 +141,8 @@
   transition: opacity var(--duration-base) var(--ease-out);
   background: radial-gradient(
     22rem circle at var(--mx, 50%) var(--my, 50%),
-    rgba(0, 180, 216, 0.16) 0%,
-    rgba(0, 119, 182, 0.07) 38%,
+    rgba(197, 161, 91, 0.16) 0%,
+    rgba(85, 113, 139, 0.07) 38%,
     transparent 70%
   );
 }
@@ -169,23 +184,39 @@
   transition-timing-function: var(--ease-emphasized) !important;
 }
 
-[data-aos^="fade-up"]:not(.aos-animate) {
-  transform: translate3d(0, 28px, 0);
+[data-aos].aos-init:not(.aos-animate) {
+  will-change: opacity, transform;
 }
 
-[data-aos^="fade-down"]:not(.aos-animate) {
-  transform: translate3d(0, -28px, 0);
+[data-aos].aos-animate {
+  will-change: auto;
 }
 
-[data-aos^="fade-right"]:not(.aos-animate) {
-  transform: translate3d(-28px, 0, 0);
+/* Component styles often define their own shorter hover transition. Hold a
+   consistent reveal duration only until the entrance finishes, then return
+   control to each component's normal interaction timing. */
+[data-aos].aos-init:not(.motion-revealed) {
+  transition-duration: 520ms !important;
+  transition-delay: var(--motion-delay, 0ms) !important;
 }
 
-[data-aos^="fade-left"]:not(.aos-animate) {
-  transform: translate3d(28px, 0, 0);
+[data-aos^="fade-up"].aos-init:not(.aos-animate) {
+  transform: translate3d(0, 20px, 0);
 }
 
-[data-aos^="zoom"]:not(.aos-animate) {
+[data-aos^="fade-down"].aos-init:not(.aos-animate) {
+  transform: translate3d(0, -20px, 0);
+}
+
+[data-aos^="fade-right"].aos-init:not(.aos-animate) {
+  transform: translate3d(-20px, 0, 0);
+}
+
+[data-aos^="fade-left"].aos-init:not(.aos-animate) {
+  transform: translate3d(20px, 0, 0);
+}
+
+[data-aos^="zoom"].aos-init:not(.aos-animate) {
   transform: scale(0.96);
 }
 
@@ -255,7 +286,6 @@
 
 .event-card__visual img,
 .home-property-card__image img,
-.property-card__image img,
 .service-photo-card__media img,
 .events-highlight-card__media img {
   transition: transform var(--duration-slower) var(--ease-out);
@@ -263,10 +293,49 @@
 
 .event-card:hover .event-card__visual img,
 .home-property-card:hover .home-property-card__image img,
-.property-card:hover .property-card__image img,
 .service-photo-card:hover .service-photo-card__media img,
 .events-highlight-card:hover .events-highlight-card__media img {
-  transform: scale(1.05);
+  transform: scale(1.025);
+}
+
+/* Keyboard focus receives the same quiet depth cue as pointer hover. */
+.contact-assistance__card:focus-within,
+.contact-channel:focus-within,
+.branch-tile:focus-within,
+.event-card:focus-within,
+.loan-card:focus-within {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Customer-protection micro-interactions: small enough to preserve a calm
+   tone, but clear enough that actions feel responsive. */
+.contact-assistance__action,
+.contact-assistance__bsp-link,
+.contact-assistance__safety span,
+.contact-assistance__notice-icon {
+  transition:
+    transform var(--duration-base) var(--ease-out),
+    background-color var(--duration-base) var(--ease-out),
+    border-color var(--duration-base) var(--ease-out),
+    color var(--duration-base) var(--ease-out),
+    box-shadow var(--duration-base) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .contact-assistance__action:hover,
+  .contact-assistance__bsp-link:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(16, 44, 75, 0.14);
+  }
+
+  .contact-assistance__safety span:hover {
+    transform: translateY(-1px);
+  }
+
+  .contact-assistance__notice:hover .contact-assistance__notice-icon {
+    transform: translateY(-1px);
+  }
 }
 
 /* ── Reduced motion ──────────────────────────────────────────────────────
@@ -290,7 +359,6 @@
 
   .event-card:hover .event-card__visual img,
   .home-property-card:hover .home-property-card__image img,
-  .property-card:hover .property-card__image img,
   .service-photo-card:hover .service-photo-card__media img,
   .events-highlight-card:hover .events-highlight-card__media img {
     transform: none;
@@ -332,65 +400,14 @@
     }
   }
 
-  /* Card imagery drifts a little slower than the page as it passes through
-     the viewport. Real parallax depth, and because the media boxes already
-     clip with overflow:hidden, nothing shifts in layout — the image just
-     moves inside its frame. The scale keeps the edges covered at both
-     extremes of the drift. */
-  .event-card__visual img,
-  .home-property-card__image img,
-  .property-card__image img,
-  .events-highlight-card__media img {
-    animation: sda-parallax linear both;
-    animation-timeline: view();
-    animation-range: cover 0% cover 100%;
-  }
-
-  @keyframes sda-parallax {
-    from {
-      transform: scale(1.12) translateY(-2.5%);
-    }
-    to {
-      transform: scale(1.12) translateY(2.5%);
-    }
-  }
-
-  /* Hover zoom and scroll parallax both want the transform. Let hover win
-     by pausing the scroll animation while the pointer is over the card. */
-  .event-card:hover .event-card__visual img,
-  .home-property-card:hover .home-property-card__image img,
-  .property-card:hover .property-card__image img,
-  .events-highlight-card:hover .events-highlight-card__media img {
-    animation-play-state: paused;
-  }
-
-  /* Section headings settle as they enter, on the compositor rather than
-     via an observer. Only applied where AOS isn't already handling the
-     element, so the two can't fight over the same transform. */
-  .section-heading:not([data-aos]) {
-    animation: sda-rise linear both;
-    animation-timeline: view();
-    animation-range: entry 10% entry 70%;
-  }
-
-  @keyframes sda-rise {
-    from {
-      opacity: 0;
-      transform: translateY(24px);
-    }
-    to {
-      opacity: 1;
-      transform: none;
-    }
-  }
 }
 
 /* ==========================================================================
-   Aurora — slow drifting brand-colour wash for dark sections.
-   Two large, soft radial gradients on a navy base, offset and animated on
-   long durations so the surface is never quite static. Cheap (two
-   gradients, one transform) and it stops full-bleed navy blocks reading as
-   flat colour fills.
+   Aurora — soft brand-colour wash for dark sections.
+   Two large, soft radial gradients on a navy base, so full-bleed navy
+   blocks don't read as flat colour fills. Static: the slow endless drift
+   it used to have was removed on 2026-10-30 (the user asked for less
+   motion).
    ========================================================================== */
 
 .section--dark,
@@ -412,34 +429,64 @@
   pointer-events: none;
   opacity: 0.55;
   background:
-    radial-gradient(38rem 30rem at 18% 22%, rgba(0, 180, 216, 0.3) 0%, transparent 62%),
-    radial-gradient(34rem 28rem at 82% 78%, rgba(0, 119, 182, 0.34) 0%, transparent 62%);
+    radial-gradient(38rem 30rem at 18% 22%, rgba(197, 161, 91, 0.3) 0%, transparent 62%),
+    radial-gradient(34rem 28rem at 82% 78%, rgba(85, 113, 139, 0.34) 0%, transparent 62%);
   background-size: 140% 140%, 140% 140%;
   background-position: 0% 0%, 100% 100%;
   background-repeat: no-repeat;
-  animation: aurora-drift 24s var(--ease-in-out) infinite alternate;
-}
-
-@keyframes aurora-drift {
-  from {
-    background-position: 0% 0%, 100% 100%;
-  }
-  to {
-    background-position: 22% 18%, 78% 82%;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .section--dark::before,
-  .home-apply-online::before {
-    animation: none;
+  .contact-assistance__card:focus-within,
+  .contact-channel:focus-within,
+  .branch-tile:focus-within,
+  .event-card:focus-within,
+  .loan-card:focus-within,
+  .contact-assistance__action:hover,
+  .contact-assistance__bsp-link:hover,
+  .contact-assistance__safety span:hover,
+  .contact-assistance__notice:hover .contact-assistance__notice-icon {
+    transform: none;
   }
+}
 
-  .event-card__visual img,
-  .home-property-card__image img,
-  .property-card__image img,
-  .events-highlight-card__media img,
-  .section-heading:not([data-aos]) {
-    animation: none !important;
+/* ==========================================================================
+   Page-to-page transition
+   A plain, quick crossfade (the browser default for @view-transition in
+   style.css). The header carries its own transition name so the navigation
+   stays still while the page content fades. On 2026-10-30 the user asked
+   for less motion, so the earlier 3D recede/arrive transition, the banner
+   zoom-settle, the pointer card tilt and the scroll-linked photo drift
+   inside card frames were removed.
+   ========================================================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+  .site-header {
+    view-transition-name: site-header;
+  }
+}
+
+/* 2026-12-09 (user request: changing pages must look steady, nothing
+   moving): no crossfade at all; the new page simply replaces the old one
+   in place. The fade had made the hero ribbon, which sits at a different
+   height on each page, appear to slide. */
+::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation: none !important;
+}
+
+/* ── Polish fixes ───────────────────────────────────────────────────────
+   The navy back-to-top button vanished against the navy footer; a hairline
+   light ring keeps its edge visible on every background. */
+.back-to-top {
+  box-shadow: var(--shadow-lg), 0 0 0 1px rgba(255, 255, 255, 0.22);
+}
+
+/* The fixed chat launcher sat on top of the last legal link at the end of
+   the page. Reserve its footprint on wide layouts. */
+@media (min-width: 901px) {
+  .site-footer__bottom {
+    padding-right: 88px;
   }
 }

@@ -12,9 +12,7 @@
   overflow: hidden;
 }
 
-/* No side padding — the banner slide runs edge to edge; the arrows are
-   positioned off the section itself (see .home-hero__arrow), not this
-   container, so they still hug the viewport edges above the image. */
+/* No side padding — the banner slide runs edge to edge. */
 .home-hero .container {
   max-width: 100%;
   padding-inline: 0;
@@ -63,12 +61,114 @@
   position: relative;
   display: block;
   min-height: 0;
+  aspect-ratio: 27 / 10;
+  overflow: hidden;
 }
 
 .home-hero__slide--banner img {
   display: block;
   width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+/* The first homepage artwork is 2400 × 888. Use its exact source ratio so
+   neither dimension is rescaled independently by the shared 27:10 frame. */
+.home-hero__slide--natural {
+  aspect-ratio: 2400 / 888;
+}
+
+.home-hero__slide--natural img {
   height: auto;
+  aspect-ratio: 2400 / 888;
+}
+
+/* Apple TV+-style "peek" carousel — the active slide sits at a fraction of
+   the full-bleed width (--hero-peek-fraction, unitless so the arrow-
+   centering formula below can reuse it directly) with the previous/next
+   banners bleeding into view at the remaining edges, cropped by this
+   section's own boundary (Swiper's spaceBetween, set in slider.js, adds
+   the thin gap between slides). responsive.css lowers the fraction at
+   narrower breakpoints so mobile promo text isn't cropped as aggressively.
+   Scoped to :has(two adjacent slides) so it only ever matches the
+   homepage hero — single-slide heroes (Products & Services, Careers,
+   Contact) have exactly one .swiper-slide and keep their original
+   full-width slide untouched. */
+.home-hero--carousel {
+  --hero-peek-fraction: 0.82;
+  background: linear-gradient(135deg, #040c15 0%, #0c2239 52%, #102c4b 100%);
+  padding-block: 0 20px;
+}
+
+.home-hero--carousel .swiper-slide {
+  width: calc(var(--hero-peek-fraction) * 100%);
+  opacity: 1;
+  overflow: hidden;
+  border-radius: 0;
+  /* Property only: Swiper sets the duration inline on each slide, and a
+     shorthand here would also drop `transform` from the transition. */
+  transition-property: transform, opacity, filter;
+}
+
+.home-hero--carousel .swiper-slide-active {
+  opacity: 1;
+}
+
+/* Coverflow showcase (homepage, motion allowed — slider.js adds the class):
+   the active banner faces forward while its neighbours turn back into
+   depth, dimmed, like angled panes of glass. */
+.home-hero--showcase .container {
+  perspective: 1800px;
+}
+
+/* One long, soft deceleration for the strip and for every slide's turn,
+   so the whole carousel moves as one piece. */
+.home-hero--showcase .swiper {
+  --hero-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --swiper-wrapper-transition-timing-function: var(--hero-ease);
+}
+
+.home-hero--showcase .swiper {
+  padding-block: var(--space-6) var(--space-10);
+}
+
+/* In 3D the wrapper is coplanar with the active slide and wins hit-testing,
+   which swallowed clicks on the security slide's CTA. Let pointer events
+   fall through to the slides (they still bubble to Swiper's listeners). */
+.home-hero--showcase .swiper-wrapper {
+  pointer-events: none;
+}
+
+/* The slides' own 3D turn must transition too, not just their opacity —
+   with `transition: opacity …` the neighbours snapped to their new angle
+   while the strip was still gliding, which read as a jerk. Swiper sets the
+   duration inline (the `speed` option); the property and curve live here.
+   No shadow on the active slide: it popped in abruptly and repainted the
+   large banner every frame. */
+.home-hero--showcase .swiper-slide {
+  pointer-events: auto;
+  border-radius: 18px;
+  overflow: hidden;
+  opacity: 0.55;
+  transition-property: transform, opacity, filter;
+  transition-timing-function: var(--hero-ease);
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+.home-hero--showcase .swiper-slide-active {
+  opacity: 1;
+}
+
+/* The banners peeking in at the left and right edges are blurred (user
+   request, 2026-11-09) so only the centre banner reads sharply. */
+.home-hero--carousel .swiper-slide:not(.swiper-slide-active) {
+  filter: blur(6px);
+}
+
+.home-hero--showcase .swiper-pagination {
+  bottom: var(--space-2);
 }
 
 /* Real-photo variant (events.html) — unlike --banner, the image is a real
@@ -96,8 +196,8 @@
   inset: 0;
   background: linear-gradient(
     180deg,
-    rgba(3, 4, 94, 0.1) 0%,
-    rgba(3, 4, 94, 0.8) 100%
+    rgba(16, 44, 75, 0.1) 0%,
+    rgba(16, 44, 75, 0.8) 100%
   );
 }
 
@@ -129,12 +229,6 @@
   font-size: var(--font-size-lg);
 }
 
-/* Fixed min-height (not the banner's viewport-relative aspect-ratio calc)
-   so the arrows center on the --photo slide's own known height instead. */
-.home-hero:has(.home-hero__slide--photo) .home-hero__arrow {
-  top: 16rem;
-}
-
 /* Static row below the slider instead of a per-slide overlay button —
    each banner's own clear "safe zone" for a button varies too much
    (some are full art with no dead space at all), so one persistent
@@ -152,54 +246,6 @@
   align-self: flex-end;
 }
 
-/* Positioned relative to the full-bleed section (not .container), so the
-   chevrons hug the true viewport edges the way the reference design does
-   instead of sitting at the centered content column's edges. */
-.home-hero__arrow {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 2;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  background: transparent;
-  border: none;
-  color: var(--color-navy);
-  transition: color var(--duration-fast) var(--ease-out);
-}
-
-.home-hero__arrow:hover {
-  color: var(--color-blue);
-}
-
-.home-hero__arrow.swiper-button-disabled {
-  pointer-events: none;
-}
-
-.home-hero__arrow--prev {
-  left: var(--space-12);
-}
-
-.home-hero__arrow--next {
-  right: var(--space-12);
-}
-
-/* The banner variant's image is the only thing that determines the slide's
-   visual center, but the arrows are positioned relative to the whole
-   section — which also includes the pagination row and the section's own
-   bottom padding below the image. A flat top:50% (or any single fixed
-   breakpoint override) drifts off-center as soon as that extra height
-   changes. Since the image is always a fixed 851:315 ratio at 100% of this
-   full-bleed section's width, its half-height can be derived directly from
-   viewport width instead of guessed per breakpoint — this stays correct at
-   every screen size, including ones no one explicitly tested. */
-.home-hero:has(.home-hero__slide--banner) .home-hero__arrow {
-  top: calc(50vw * 315 / 851);
-}
-
 /* Pagination sits below the banner artwork (not overlaid on it), same as
    every other carousel on the site — plain blue dots, bottom of the slide. */
 .home-hero .swiper-pagination {
@@ -211,7 +257,25 @@
   gap: var(--space-2);
 }
 
+/* Apple's elongated-pill treatment for the active dot — plain circles for
+   the rest, same as every other carousel on the site. */
+.home-hero .swiper-pagination-bullet {
+  transition: width var(--duration-fast) var(--ease-out);
+}
+
 .home-hero .swiper-pagination-bullet-active {
+  opacity: 1;
+  width: 20px;
+  border-radius: var(--radius-full);
+}
+
+.home-hero--carousel .swiper-pagination-bullet {
+  background: #f3efe6 !important;
+  opacity: 0.55;
+}
+
+.home-hero--carousel .swiper-pagination-bullet-active {
+  background: #c8a868 !important;
   opacity: 1;
 }
 

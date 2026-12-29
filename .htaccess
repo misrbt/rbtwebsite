@@ -3,10 +3,40 @@
 # ============================================
 RewriteEngine On
 
+# Serve static assets directly, including versioned script requests.
+RewriteRule ^assets/ - [L]
+
 # ============================================
-# Redirect index.html -> /
+# Preserve links and search equity from the previous WordPress website
 # ============================================
-RewriteRule ^index\.html$ / [R=301,L]
+RewriteCond %{QUERY_STRING} (^|&)page_id=11(&|$) [NC]
+RewriteRule ^(?:index\.php)?$ /products-services [R=301,L,NE,QSD]
+
+RewriteCond %{QUERY_STRING} (^|&)page_id=351(&|$) [NC]
+RewriteRule ^(?:index\.php)?$ /properties [R=301,L,NE,QSD]
+
+RewriteCond %{QUERY_STRING} (^|&)page_id=374(&|$) [NC]
+RewriteRule ^(?:index\.php)?$ /careers [R=301,L,NE,QSD]
+
+RewriteCond %{QUERY_STRING} (^|&)page_id=15(&|$) [NC]
+RewriteRule ^(?:index\.php)?$ /contact [R=301,L,NE,QSD]
+
+RewriteCond %{QUERY_STRING} (^|&)page_id=267(&|$) [NC]
+RewriteRule ^(?:index\.php)?$ /about [R=301,L,NE,QSD]
+
+RewriteCond %{QUERY_STRING} (^|&)page_id=128(&|$) [NC]
+RewriteRule ^(?:index\.php)?$ /events [R=301,L,NE,QSD]
+
+# ============================================
+# The homepage (index.html) is the site root. Direct requests for it by
+# name (/index, /index.html — every "Home" link) redirect to / so it has
+# one URL. Only external requests match (THE_REQUEST), so mod_dir's
+# internal subrequest for index.html when serving / is not redirected.
+# A standalone introduction lives at /landing; since 2026-10-22 the
+# homepage no longer redirects first-time visitors there.
+# ============================================
+RewriteCond %{THE_REQUEST} \s/+index(?:\.html)?[\s?] [NC]
+RewriteRule ^index(?:\.html)?$ / [R=301,L]
 
 # ============================================
 # Redirect any .html URL to extensionless URL
@@ -26,8 +56,51 @@ RewriteCond %{REQUEST_FILENAME}.html -f
 RewriteRule ^([^/.]+)$ $1.html [L]
 
 # ============================================
-# Serve index.html automatically for folders
+# Folders serve their index.html
 # Example:
-# /about/ -> /about/index.html
+# / -> /index.html, /about/ -> /about/index.html
 # ============================================
 DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
+# ============================================
+# Compression and browser caching
+# ============================================
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css text/javascript application/javascript application/json application/xml image/svg+xml
+</IfModule>
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css "access plus 1 month"
+  ExpiresByType application/javascript "access plus 1 month"
+  ExpiresByType text/javascript "access plus 1 month"
+  # Images are not versioned (no ?v=), so a 6-month cache kept showing old
+  # pictures after a redeploy; 1 week, then the browser re-checks (2026-12-04)
+  ExpiresByType image/jpeg "access plus 1 week"
+  ExpiresByType image/png "access plus 1 week"
+  ExpiresByType image/webp "access plus 1 week"
+  ExpiresByType image/avif "access plus 1 week"
+  ExpiresByType image/svg+xml "access plus 1 week"
+  ExpiresByType application/pdf "access plus 1 week"
+  ExpiresByType font/woff2 "access plus 6 months"
+  # Copies in assets/images/sized/ carry a hash of the picture in their name
+  # (a changed photo gets a new name), so they can be kept for a year.
+  <FilesMatch "-[0-9]+-[0-9a-f]{8}\.(?:webp|jpg)$">
+    ExpiresByType image/jpeg "access plus 1 year"
+    ExpiresByType image/webp "access plus 1 year"
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_headers.c>
+  <FilesMatch "\.(?:html?)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+
+  Header always set Strict-Transport-Security "max-age=31536000"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), geolocation=(), microphone=(), payment=(), usb=()"
+  Header always set Content-Security-Policy "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https:; frame-src https://www.google.com; connect-src 'self'"
+</IfModule>

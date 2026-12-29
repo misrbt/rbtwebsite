@@ -7,15 +7,15 @@
 //
 // ORDERING MATTERS. rbtChatbotFindAnswer keeps the FIRST entry that reaches
 // the top score, so specific entries must come before general ones — the
-// Teachers' Loan entry has to be seen before the catch-all "loan" entry, or
-// "teachers loan requirements" would get the generic loan answer.
-
-// Repeated verbatim across most loan products; kept in one place so the
-// wording can't drift between answers.
-const RBT_COMMON_REQS =
-  "\n• Other common requirements — your branch will give you the full checklist.";
+// Pensioner's Loan entry has to be seen before the catch-all "loan" entry, or
+// "pensioners loan requirements" would get the generic loan answer.
 
 const RBT_CHATBOT_KB = [
+  {
+    keywords: ["introduction", "intro", "welcome video", "bank video"],
+    answer: "Our homepage opens with a short introduction: as you scroll, the photo of our Main Office in Talisayan opens out, followed by our banners and services. A separate introduction page also shows highlights of our savings, loans, everyday services, and 13 offices and branches. Use Skip intro there to go straight to the homepage, or turn off animation with the motion control.",
+    link: { href: "landing.html", label: "See the introduction" },
+  },
   /* ── Deposit products ─────────────────────────────────────────────────── */
   {
     keywords: [
@@ -25,149 +25,119 @@ const RBT_CHATBOT_KB = [
       "open account",
       "requirements for savings",
       "requirements to open",
+      "initial deposit",
+      "minimum deposit",
+      "bda",
+      "basic deposit account",
     ],
     answer:
-      "To open a Regular Savings or Time Deposit account, bring:\n" +
-      "• Two (2) recent 1×1 ID pictures\n" +
-      "• Latest Community Tax Certificate (cedula)\n" +
-      "• Any valid ID\n\n" +
-      "Deposits are insured by the PDIC up to ₱1 Million per depositor.",
+      "To open a Regular Savings or Basic Deposit Account (BDA), bring:\n" +
+      "• Two (2) 1×1 ID pictures\n" +
+      "• Two (2) valid IDs (photocopy) with specimen signature\n" +
+      "• TIN / GSIS / SSS No.\n\n" +
+      "Initial deposit: ₱500 for Regular Savings, ₱100 for the Basic Deposit Account (BDA). Deposits are insured by the PDIC up to ₱1 Million per depositor.",
     link: { href: "products-services.html#deposit-products", label: "See Deposit Products" },
   },
   {
     keywords: ["time deposit", "regular savings", "saving", "deposit"],
     answer:
-      "We offer two deposit products:\n" +
-      "• Regular Savings — safe, convenient savings for everyday needs\n" +
+      "We offer these deposit products:\n" +
+      "• Regular Savings — safe, convenient savings for everyday needs (₱500 initial deposit)\n" +
+      "• Basic Deposit Account (BDA) — a low-minimum starter account (₱100 initial deposit)\n" +
       "• Time Deposit — higher returns for longer-term savings\n\n" +
-      "Both are insured by the PDIC up to ₱1 Million per depositor. To open one, bring two 1×1 ID pictures, your latest Community Tax Certificate, and any valid ID to a branch.",
+      "All are insured by the PDIC up to ₱1 Million per depositor. To open one, bring two 1×1 ID pictures, two valid IDs (photocopy) with specimen signature, and your TIN/GSIS/SSS No. to a branch.",
     link: { href: "products-services.html#deposit-products", label: "See Deposit Products" },
   },
 
   /* ── Individual loan products (before the catch-all "loan" entry) ─────── */
   {
-    keywords: ["smile", "sblaf", "entrepreneur loan", "medium industry"],
+    keywords: ["sblaf", "standard business loan", "business loan application form", "business loan form", "circular 1156"],
     answer:
-      "SMILE (Small and Medium Industry Loans to Entrepreneur) is financial assistance for small and medium scale businesses, aimed at their liquidity or working capital needs.\n\n" +
-      "Requirements:\n" +
-      "• Acceptable collateral —\n" +
-      "   REM: land title, tax declaration, sketch plan, latest tax receipts/clearance, and affidavit of non-tenancy (for agricultural land)\n" +
-      "   CHM: registration of the property (OR/CR), insurance, certificate of ownership\n" +
-      "• Passbook, for assignment of deposits\n" +
-      "• Audited financial statements for the last 3 years\n" +
-      "• Photocopy of bank statements (3 months)\n" +
-      "• PDC (post-dated cheques)\n" +
-      "• Standard Business Loan Application Form (SBLAF) — a separate form for Individual/Single Proprietorship and for Corporation/Cooperative/Partnership. Download it, fill it out, and submit it to your nearest RBT Bank branch." +
-      RBT_COMMON_REQS,
-    link: { href: "products-services.html#loan-products", label: "See Loan Products" },
+      "The SBLAF (Standard Business Loan Application Form) is the Bangko Sentral ng Pilipinas' standard form for business loans of MSMEs and start-ups, under BSP Circular No. 1156. We use it for new, additional, renewal and restructured business loans.\n\n" +
+      "There are two versions:\n" +
+      "• Annex A-1 — individuals and sole proprietorships\n" +
+      "• Annex A-2 — cooperatives, partnerships and corporations (including one-person corporations)\n\n" +
+      "It comes with a checklist of supporting documents. Bring only the ones that apply to you: a valid ID, proof of business registration (DTI/SEC/CDA/BIR, Barangay and Mayor's Permit), income and business documents, and collateral documents if the loan is secured. Download the form from our Loan Products page, or get a printed copy at any branch.",
+    link: { href: "loan-products.html#sblaf", label: "See the SBLAF" },
   },
   {
-    keywords: ["teacher loan", "teachers loan", "deped loan", "guro", "prc"],
+    keywords: ["smile", "entrepreneur loan", "medium industry", "sme commercial", "sme loan requirement"],
     answer:
-      "The Teachers' Loan is designed exclusively for teachers whose salaries are credited to their ATM cards.\n\n" +
-      "Requirements:\n" +
-      "• Photocopies of IDs: PRC, DepEd, GSIS, CSC or GURO certificate\n" +
-      "• Appointment (permanent for 1 year)\n" +
-      "• Photocopy of payslips — principal borrower and co-makers\n" +
-      "• Latest Income Tax Return (ITR)\n" +
-      "• Certificate of Good Standing signed by the Principal/Supervisor (the bank provides the form)\n" +
-      "• The ATM card the salary is credited to — this must be surrendered to the bank\n" +
-      "• Statement of account, if buying out a loan from another lending institution or individual" +
-      RBT_COMMON_REQS,
-    link: { href: "products-services.html#loan-products", label: "See Loan Products" },
+      "SMILE (Small and Medium Industry Loans to Entrepreneur) is our SME/Commercial Loan — for businesses with capital up to ₱15 million, as a Regular Loan or a revolving Credit Line, sized to your capacity to pay and your collateral's appraised value.\n\n" +
+      "Loan terms & rates:\n" +
+      "• Loan term — up to 1 year (Credit Line) or up to 3 years (Regular Loan)\n" +
+      "• Interest — 12%–24% diminishing per annum\n" +
+      "• Collateral — land titles, a vehicle/equipment 5 years old or newer, or an assignment of deposits\n\n" +
+      "Eligibility: Filipino citizen and resident of the community for at least 1 year, 23–65 years old, in business for at least 2 years, good moral character and health, no pending court cases.\n\n" +
+      "Requirements: Pre-Application Form with 1×1 ID picture, 2 valid IDs (borrower), 1 valid ID (co-maker), Business/Mayor's Permit, DTI Permit, Cedula, 3-year audited financial statements, ITR, 6 months of bank statements, passbook or Time Deposit Certificate, and birth certificate (new clients).",
+    link: { href: "loan-products.html#sme-commercial-loan", label: "See SME / Commercial Loan" },
   },
   {
     keywords: ["pensioner", "pension loan", "senior citizen loan", "retiree loan", "gsis", "pvao"],
     answer:
       "The Pensioners' Loan is for pensioners of GSIS, SSS, PVAO and others who regularly receive a pension.\n\n" +
       "Requirements:\n" +
-      "• ATM card or passbook where the pension is credited\n" +
-      "• Medical certificate, for pensioners above 60 years old\n" +
-      "• Bank statement, for pensions credited to an ATM" +
-      RBT_COMMON_REQS,
-    link: { href: "products-services.html#loan-products", label: "See Loan Products" },
+      "• Pre-Application Form with attached ID picture\n" +
+      "• Proof of Pension (SSS Voucher/Bank Statement/Passbook)\n" +
+      "• 1 valid ID — Borrower\n" +
+      "• Cedula (CTC)\n" +
+      "• Medical Certificate — for clients above 60 years old\n" +
+      "• Barangay Clearance\n" +
+      "• ATM Card (photocopy, with Cashier's acknowledgement)",
+    link: { href: "loan-products.html#pensioners-loan", label: "See Pensioner's Loan" },
   },
   {
     keywords: ["salary loan", "payroll loan", "employee loan"],
     answer:
-      "The Salary Loan is for salaried employees of government offices/agencies and private organisations. Both are paid via ATM or salary deduction, under a MOA.\n\n" +
-      "Government employees:\n" +
-      "• Photocopy of LGU/Brgy. ID and GSIS ID\n" +
-      "• Appointment letter\n" +
-      "• Photocopy of latest payslip\n" +
-      "• Latest financial statement for the last 2 years\n\n" +
-      "Private employees:\n" +
-      "• Photocopy of Company ID and SSS ID\n" +
-      "• Appointment letter\n" +
-      "• Photocopy of latest payslip" +
-      RBT_COMMON_REQS,
-    link: { href: "products-services.html#loan-products", label: "See Loan Products" },
-  },
-  {
-    keywords: ["agricultural loan", "agri loan", "farmer loan", "farming loan", "livestock", "poultry", "aquaculture"],
-    answer:
-      "The Agricultural Loan covers farming — labour for land preparation, farm materials and inputs, and farm machinery and equipment — plus hog, goat, cow and poultry raising, aquaculture, and other agriculture-related activities.\n\n" +
+      "The Salary Loan is fast, convenient financing for regular employees, processed with minimal hassle.\n\n" +
       "Requirements:\n" +
-      "• Land title (OCT, TCT or Free Patent issued more than 5 years ago)\n" +
-      "• Latest tax declaration\n" +
-      "• Sketch plan\n" +
-      "• Certificate of non-tenancy\n" +
-      "• Tax clearance and latest tax receipts" +
-      RBT_COMMON_REQS,
-    link: { href: "products-services.html#loan-products", label: "See Loan Products" },
+      "• Pre-Application Form with attached ID picture\n" +
+      "• Borrower's latest payroll\n" +
+      "• 2 valid government IDs — Borrower(s)\n" +
+      "• 1 valid government ID — per Co-maker\n" +
+      "• Service Record\n" +
+      "• Income Tax Return or W2\n" +
+      "• Cedula (CTC)\n" +
+      "• Appointment/Oath of Office\n" +
+      "• MOA (separate file)",
+    link: { href: "loan-products.html#salary-loan", label: "See Salary Loan" },
   },
   {
-    keywords: ["wash loan", "water loan", "reservoir"],
+    keywords: ["agricultural loan", "agri loan", "farmer loan", "farming loan", "livestock", "poultry", "aquaculture", "agfp"],
     answer:
-      "The WASH Loan is designed primarily for financing water repairs and enhancements, and for building water reservoirs.\n\n" +
+      "The Agricultural Loan finances farming, aquaculture, animal raising, and agribusiness, to help improve production and generate income. It comes in two forms:\n\n" +
+      "• Regular Agricultural Loan — for farming activities needing considerable financing, with flexible terms; requires acceptable collateral (real estate or chattel)\n" +
+      "• Agricultural Loan Covered by AGFP — for small farmers with a farmed area of not more than 5 hectares, covered under the Agricultural Guarantee Fund Pool; loan amount up to ₱300,000",
+    link: { href: "loan-products.html#agricultural-loan", label: "See Agricultural Loan" },
+  },
+  {
+    keywords: ["microfinance", "micro finance", "micro loan", "ksk"],
+    answer:
+      "Our Microfinance Loan (KSK) offers small loans for micro-entrepreneurs, payable in weekly, semi-monthly or monthly instalments.\n\n" +
       "Requirements:\n" +
-      "• Cash-flow based assessment" +
-      RBT_COMMON_REQS,
-    link: { href: "products-services.html#loan-products", label: "See Loan Products" },
-  },
-  {
-    keywords: ["kasaka", "kauban sa kalamboan", "startup capital", "start a small business"],
-    answer:
-      "The KASAKA Loan (Kauban sa Kalamboan) helps micro-entrepreneurs with their small business, and provides startup capital for those who want to begin one.\n\n" +
-      "Requirements:\n" +
-      "• Cash-flow based assessment" +
-      RBT_COMMON_REQS,
-    link: { href: "products-services.html#loan-products", label: "See Loan Products" },
-  },
-  {
-    keywords: ["jewelry", "jewellery", "pawn", "sanla", "collateral jewelry"],
-    answer:
-      "The Micro-Jewelry (Pawn) Loan addresses immediate financial needs using jewellery and other acceptable items as collateral.\n\n" +
-      "Requirement:\n" +
-      "• Valuable jewellery only",
-    link: { href: "products-services.html#loan-products", label: "See Loan Products" },
-  },
-  {
-    keywords: ["home loan", "housing loan", "house loan", "home repair", "lot acquisition"],
-    answer:
-      "HOME (Housing Loan Opportunities for Micro & Medium Entrepreneurs) is for home repairs and improvements, new home construction, lot acquisition, and eventually loan assumption.\n\n" +
-      "Requirements:\n" +
-      "• Acceptable collateral — OCT/TCT, chattel, assignment of deposit, and serialised assets" +
-      RBT_COMMON_REQS,
-    link: { href: "products-services.html#loan-products", label: "See Loan Products" },
-  },
-  {
-    keywords: ["microfinance", "micro finance", "micro loan"],
-    answer:
-      "Our Microfinance Loan offers small loans for micro-entrepreneurs, payable in weekly, semi-monthly or monthly instalments.",
-    link: { href: "products-services.html#loan-products", label: "See Loan Products" },
+      "• Client Profile Index with picture\n" +
+      "• Loan Utilization Check Report (for ₱20,000 & above loans)\n" +
+      "• Background Investigation (BI) Form\n" +
+      "• Poverty Scorecard\n" +
+      "• Barangay Clearance (latest & original)\n" +
+      "• Cedula (CTC), latest\n" +
+      "• Separate Passbook (20% hold-out for ₱20,000 loans)\n" +
+      "• REM/Chattel fully registered\n" +
+      "• PDC (if required)\n" +
+      "• KSK Loan Proposal/Project Proposal",
+    link: { href: "loan-products.html#microfinance-loan", label: "See Microfinance Loan" },
   },
   {
     keywords: ["sme loan", "commercial loan", "business loan", "small business", "working capital"],
     answer:
-      "For business financing we offer SMILE (Small and Medium Industry Loans to Entrepreneur) for small and medium scale businesses, and KASAKA for micro-entrepreneurs and startups. Ask me about either one for its requirements.",
-    link: { href: "products-services.html#loan-products", label: "See Loan Products" },
+      "For business financing we offer SMILE (Small and Medium Industry Loans to Entrepreneur), our SME/Commercial Loan for businesses with capital up to ₱15 million, and our Microfinance Loan for smaller, micro-entrepreneur needs. Ask me about either one for its requirements.",
+    link: { href: "loan-products.html", label: "See Loan Products" },
   },
   {
     keywords: ["mri", "loan insurance", "fees and charges", "truth in lending", "disclosure statement", "interest rate"],
     answer:
       "All loans are subject to other fees and charges as provided by the Truth in Lending Act, and these are set out in the disclosure statement you receive. All loans are also insured under MRI (Mortgage Redemption Insurance).",
-    link: { href: "products-services.html#loan-products", label: "See Loan Products" },
+    link: { href: "loan-products.html", label: "See Loan Products" },
   },
   {
     keywords: ["common requirement", "other common requirements"],
@@ -191,28 +161,23 @@ const RBT_CHATBOT_KB = [
     ],
     answer:
       "Requirements depend on which product you want.\n\n" +
-      "• Deposit accounts — two 1×1 ID pictures, latest Community Tax Certificate, any valid ID\n" +
+      "• Deposit accounts — two 1×1 ID pictures, two valid IDs with specimen signature, TIN/GSIS/SSS No.\n" +
       "• Special services (remittance, e-wallet, POS) — 2 valid IDs and a transaction form from the office\n" +
       "• Loans — each product has its own list\n\n" +
-      "Tell me which one you're interested in and I'll give you the full list: SMILE, Salary, Agricultural, Microfinance, WASH, KASAKA, Micro-Jewelry (Pawn), HOME, Teachers', or Pensioners' loan.",
-    link: { href: "products-services.html", label: "Products & Services" },
+      "Tell me which one you're interested in and I'll give you the full list: SME/Commercial (SMILE), Agricultural, Microfinance, Pensioner's, or Salary loan.",
+    link: { href: "loan-products.html", label: "Loan Products" },
   },
   {
     keywords: ["loan", "borrow", "utang", "hulam"],
     answer:
       "We offer flexible terms and rates, fast processing and approval, and personalised service. Our loan products are:\n" +
-      "• SMILE — small and medium businesses\n" +
-      "• Salary Loan — government and private employees\n" +
-      "• Agricultural Loan — farming, livestock, aquaculture\n" +
-      "• Microfinance Loan — weekly/semi-monthly/monthly instalments\n" +
-      "• WASH Loan — water repairs and reservoirs\n" +
-      "• KASAKA Loan — micro-entrepreneurs and startup capital\n" +
-      "• Micro-Jewelry (Pawn) Loan\n" +
-      "• HOME — housing repairs, construction, lot acquisition\n" +
-      "• Teachers' Loan\n" +
-      "• Pensioners' Loan\n\n" +
+      "• SME / Commercial Loan (SMILE) — businesses with capital up to ₱15 million\n" +
+      "• Agricultural Loan — farming, aquaculture, animal raising, agribusiness (Regular or AGFP-covered)\n" +
+      "• Microfinance Loan (KSK) — weekly/semi-monthly/monthly instalments for micro-entrepreneurs\n" +
+      "• Pensioner's Loan — for GSIS, SSS, PVAO and other pensioners\n" +
+      "• Salary Loan — for regular employees\n\n" +
       "Ask me about any one of these for its requirements.",
-    link: { href: "products-services.html#loan-products", label: "See Loan Products" },
+    link: { href: "loan-products.html", label: "See Loan Products" },
   },
   {
     keywords: ["apply online", "qr code", "goodloan", "loan origination", "online application"],
@@ -280,25 +245,47 @@ const RBT_CHATBOT_KB = [
     keywords: ["product", "service", "what do you offer", "offer"],
     answer:
       "We offer:\n" +
-      "• Deposits — Regular Savings and Time Deposit\n" +
-      "• Loans — SMILE, Salary, Agricultural, Microfinance, WASH, KASAKA, Micro-Jewelry (Pawn), HOME, Teachers', and Pensioners'\n" +
+      "• Deposits — Regular Savings, Basic Deposit Account (BDA), and Time Deposit\n" +
+      "• Loans — SME/Commercial (SMILE), Agricultural, Microfinance, Pensioner's, and Salary\n" +
       "• Special services — PETNET/Western Union, POS, G-Cash, Cebuana Lhuillier, PayMaya, Dragon Pay, Coins\n\n" +
       "Ask me about any of them and I'll give you the requirements.",
     link: { href: "products-services.html", label: "Products & Services" },
   },
 
+  /* ── Careers (before "hours" — bare "open" in "what jobs are open" would
+       otherwise tie with "job" and the earlier-indexed hours entry would
+       win) ──────────────────────────────────────────────────────────────── */
+  {
+    keywords: ["career", "job", "hiring", "work for", "employ", "vacancy", "position", "resume", "applicant"],
+    answer:
+      "We currently have 3 open positions: Account Officer, Accounting Clerk, and Auditor.\n\n" +
+      "To apply, submit:\n" +
+      "• Application letter\n" +
+      "• Comprehensive resume with recent 2×2 ID photo\n" +
+      "• Transcript of records\n\n" +
+      "Send these to our HR Department in Talisayan. Only shortlisted applicants will be contacted.",
+    link: { href: "careers.html#apply", label: "See Careers" },
+  },
+
   /* ── Branches, hours, contact ─────────────────────────────────────────── */
+  {
+    keywords: ["butuan blu", "butuan office", "butuan relocation", "new butuan", "new office", "relocation", "relocated", "blessing", "thanksgiving"],
+    answer:
+      "Our Butuan BLU moved to a bigger, more spacious office in Butuan City. Its thanksgiving and blessing were held on October 19, 2026. The address is PS Arcade, Deofavente Bldg., Jose Rosales Ave., Butuan City.",
+    link: { href: "event-highlights.html#butuan-blu-office-relocation-and-blessing", label: "See Event Highlights" },
+  },
   {
     // Above the hours entry on purpose: "open" is a substring of "opening",
     // so "kibawe branch opening" would otherwise be answered with our
     // banking hours. Bare "opening" is deliberately not a keyword here —
     // that would steal "opening hours" back the other way.
-    keywords: ["kibawe", "claveria", "branch lite", "blu", "new branch", "branch opening"],
+    keywords: ["surigao blu", "surigao opening", "surigao branch opening", "kibawe", "claveria", "branch lite", "blu", "new branch", "branch opening"],
     answer:
-      "Two recent Branch Lite openings:\n" +
+      "Our recent BLU openings:\n" +
+      "• BLU Surigao — opened 25 September 2026\n" +
       "• BLU Kibawe — opened 19 January 2025, along Sayre Highway, Poblacion, West Kibawe, Bukidnon\n" +
       "• BLU Claveria — opened 3 October 2025, in Poblacion, Claveria, Misamis Oriental, offering salary loans, SME loans, agricultural loans, and savings deposits",
-    link: { href: "events.html#highlights", label: "See Event Highlights" },
+    link: { href: "event-highlights.html", label: "See Event Highlights" },
   },
   {
     keywords: ["hour", "open", "close", "time", "schedule", "weekend"],
@@ -306,15 +293,22 @@ const RBT_CHATBOT_KB = [
       "Our branches are open 9:00 AM to 3:00 PM, Monday through Friday. We're closed on weekends and public holidays.",
   },
   {
-    keywords: ["branch", "location", "near", "where", "address"],
+    keywords: ["branch", "location", "near", "where", "address", "surigao", "butuan", "iligan", "kibawe", "gingoog", "camiguin"],
     answer:
-      "We have 13 locations: Main Office (Talisayan), Jasaan, Salay, CDO, and Maramag branches, plus Lite branches in Gingoog, Camiguin, Butuan, Manolo Fortich, Claveria, CDO, Iligan, and Kibawe. Visit our Contact page for the full directory, addresses, and map.",
+      "We have 13 branches, plus our Main Office in Talisayan: Jasaan, Salay, CDO, and Maramag branches, and BLUs in Gingoog, Camiguin, Butuan, Manolo Fortich, Claveria, CDO, Iligan, Kibawe, and Surigao. Visit our Contact page for the full directory, addresses, and map.",
     link: { href: "contact.html#branches", label: "View Branches" },
+  },
+  {
+    whole: true,
+    keywords: ["complaint", "complain", "consumer assistance", "dispute", "unauthorized transaction", "report transaction", "bsp complaint", "escalate"],
+    answer:
+      "Please contact RBT Bank first so your concern can be documented and reviewed. Call (088) 557-5115 or 0917-895-1326, email headoffice@rbtbank.com, or visit the branch where your account is maintained. Never include your PIN, OTP, password, card number, or full account number. If you have already raised the concern with RBT Bank and remain dissatisfied, you may contact BSP Consumer Assistance: (02) 5306-2584, consumeraffairs@bsp.gov.ph, or BSP Online Buddy on Messenger (m.me/BangkoSentralngPilipinas).",
+    link: { href: "contact.html#consumer-assistance", label: "Consumer Assistance" },
   },
   {
     keywords: ["contact", "phone", "email", "reach", "call", "number"],
     answer:
-      "You can reach us at (088) 557-5115 / 09178951326, or headoffice@rbtbank.com. Our Head Office is on Rizal Street, Poblacion, Talisayan, Misamis Oriental.",
+      "You can reach us by telephone at (088) 557-5115, by mobile at 0917-633-8097 (Head Office) or 0968-716-7468 (BDA), or by email at headoffice@rbtbank.com. Our Head Office is on Rizal Street, Poblacion, Talisayan, Misamis Oriental.",
     link: { href: "contact.html", label: "Contact Us" },
   },
   {
@@ -323,22 +317,29 @@ const RBT_CHATBOT_KB = [
       "Yes. RBT Bank Inc. is regulated by the Bangko Sentral ng Pilipinas, and all deposits are insured by the PDIC up to ₱1,000,000 per depositor.",
   },
   {
+    whole: true,
+    keywords: ["scam", "fraud", "phishing", "otp", "pin", "password", "fake text", "fake agent", "suspicious", "spoof", "promo", "freebie", "fake link"],
+    answer:
+      "Beware of fake promos and freebies sent by text or email — that's a common scam tactic. RBT Bank will never ask for your personal information, OTP, PIN, or password to claim a prize or freebie. Don't click suspicious links, and don't share these details with anyone claiming to be from RBT Bank — it's a scam. Pause, verify anything unusual by calling your branch directly, and report suspicious activity to your nearest RBT Bank branch.",
+    link: { href: "contact.html#consumer-assistance", label: "Report a Concern" },
+  },
+  {
     keywords: ["online bank", "mobile bank", "banking app", "atm", "internet bank"],
     answer:
-      "We don't offer full online/mobile banking yet, and we don't have an ATM network. Loan applications can start online through our digital partner, but deposit transactions are still handled in person at a branch.",
+      "This website is not an online or mobile banking facility: it cannot access accounts, transfer funds, or authenticate transactions. Loan applications can start through RBT Bank's external digital partner, but deposits, withdrawals, and loan releases are handled through RBT Bank branches.",
   },
 
   /* ── Events ───────────────────────────────────────────────────────────── */
   {
-    keywords: ["timeline", "travel", "trip", "japan", "singapore", "korea", "vietnam", "hong kong", "bohol", "incentive"],
+    keywords: ["timeline", "travel", "trip", "japan", "singapore", "korea", "vietnam", "hong kong", "macau", "bohol", "cebu", "dapitan", "incentive"],
     answer:
       "Our timeline of events records the trips the Bank has provided for its officers and employees:\n" +
       "• 2015 — Singapore\n" +
-      "• 2017 — Hong Kong\n" +
+      "• 2017 — Hong Kong and Macau\n" +
       "• 2019 — South Korea\n" +
       "• 2023 — Japan, and Bohol\n" +
       "• 2024 — Da Nang, Vietnam\n" +
-      "• 2025 — Account Officers' trip\n\n" +
+      "• 2025 — Account Officers' trip to Cebu, and the staff trip to Dapitan\n\n" +
       "You can browse the photo album for each year on our Events page.",
     link: { href: "events.html#timeline", label: "See Timeline of Events" },
   },
@@ -346,24 +347,30 @@ const RBT_CHATBOT_KB = [
     keywords: ["mangrove", "environment", "planting", "coastal"],
     answer:
       "RBT Bank supports mangrove planting in the coastal areas of Guiwanon and Tagbocboc, Talisayan. Mangroves act as natural barriers against storm surges, prevent coastal erosion, and provide habitat for marine life — and the activity raises environmental awareness among our employees and the community.",
-    link: { href: "events.html#highlights", label: "See Event Highlights" },
+    link: { href: "event-highlights.html#caring-for-the-environment-mangrove-planting", label: "See Event Highlights" },
   },
   {
     keywords: ["medical", "dental", "clinic", "health", "medical mission"],
     answer:
-      "Our Free Medical and Dental Clinic is one of the Bank's flagship CSR programmes. In partnership with Dingcong Sanitarium Hospital and 4K MBA, we bring a medical team directly to the community for free check-ups, consultations, and essential medicines.",
-    link: { href: "events.html#highlights", label: "See Event Highlights" },
+      "Our Free Medical and Dental Clinic is one of the Bank's flagship CSR programmes. In partnership with Gingoog Sanitarium and Hospital and 4K MBA, we bring a medical team directly to the community for free check-ups, consultations, and essential medicines.",
+    link: { href: "event-highlights.html#bringing-health-and-hope-to-communities", label: "See Event Highlights" },
+  },
+  {
+    keywords: ["award", "awards", "diamond award", "great", "g.r.e.a.t", "rbap", "winner", "awardee", "recognition", "recognized"],
+    answer:
+      "RBT Bank, Inc. (A Rural Bank) was recognized as a Diamond Category awardee at the 2026 G.R.E.A.T. Rural Bank Awards of the Rural Bankers Association of the Philippines (RBAP), held on November 18–19, 2026 at Conrad Manila, under the leadership of Mr. Cesar G. Magallanes. The award recognizes exemplary growth, financial resilience, excellence in governance and operations, financial inclusion, and commitment to people and institutional sustainability.",
+    link: { href: "event-highlights.html#diamond-award-at-the-2026-g-r-e-a-t-rural-bank-awards", label: "See Event Highlights" },
   },
   {
     keywords: ["anniversary", "60th", "golden year", "diamond"],
     answer:
-      "RBT Bank celebrated its 60th (golden year) anniversary on 12 March 2026, with a series of activities commemorating the Bank's founding and boosting its Corporate Social Responsibility programme.",
-    link: { href: "events.html#highlights", label: "See Event Highlights" },
+      "RBT Bank celebrated its 60th (diamond) anniversary on 12 March 2026, with a series of activities commemorating the Bank's founding and strengthening its Corporate Social Responsibility programme.",
+    link: { href: "event-highlights.html#rbt-bank-60-in-the-service-to-the-community", label: "See Event Highlights" },
   },
   {
     keywords: ["event", "csr", "activity", "community", "highlight"],
     answer:
-      "Our Event Highlights cover the 60th anniversary celebration, mangrove planting in Talisayan, the free Medical and Dental Clinic, and the Branch Lite openings in Kibawe and Claveria. The Events page also has a timeline of albums from our overseas and local trips since 2015.",
+      "Our Event Highlights cover our Diamond Award at the 2026 G.R.E.A.T. Rural Bank Awards, the blessing of our new Butuan BLU office, the 60th anniversary celebration, mangrove planting in Talisayan, the free Medical and Dental Clinic, and the BLU openings in Surigao, Kibawe, and Claveria. The Events page also has a timeline of albums from our overseas and local trips since 2015.",
     link: { href: "events.html", label: "See Events" },
   },
 
@@ -371,19 +378,19 @@ const RBT_CHATBOT_KB = [
   {
     keywords: ["about", "history", "since", "1966", "founded", "old"],
     answer:
-      "RBT Bank Inc. (formerly Rural Bank of Talisayan) was established on March 10, 1966 by Col. Alejandro G. Beltran Sr. with the Beltran, Alcid, and Seriña families. Today we're 60 years strong, with 12 offices/branches and over ₱1 billion in assets.",
+      "RBT Bank Inc. (formerly Rural Bank of Talisayan) was established on March 10, 1966 by Col. Alejandro G. Beltran Sr. with the Beltran, Alcid, and Seriña families. Today we're 60 years strong, with 13 branches across Northern Mindanao and Caraga.",
     link: { href: "about.html", label: "About RBT Bank" },
   },
   {
     keywords: ["mission", "vision", "goal", "purpose"],
     answer:
-      "Our mission is to provide excellent service to clients, fair returns to investors, and to be a partner in our communities' socio-economic development. Our vision is to be a strong, leading bank that helps every Filipino achieve financial stability and growth.",
+      "Our vision: A strong and leading bank that creates a difference by adding value to its stakeholders and the communities. Our mission: RBT BANK is committed to provide excellent services to its clients, giving a fair return to its investors, enhancing the quality and welfare of its employees and a partner in the socio-economic development of the community towards a brighter future.",
     link: { href: "about.html", label: "About RBT Bank" },
   },
   {
     keywords: ["core value", "values"],
     answer:
-      "Our 10 core values: God-fearing, Excellence, Accountability, Commitment, Integrity, Thrift, Professionalism, Teamwork, Creativity, and Responsiveness.",
+      "Our 10 core values: God fearing, Excellence, Accountability, Commitment, Integrity, Thrift, Professionalism, Teamwork, Creativity, and Responsiveness.",
     link: { href: "about.html", label: "About RBT Bank" },
   },
   {
@@ -393,24 +400,12 @@ const RBT_CHATBOT_KB = [
     link: { href: "about.html", label: "About RBT Bank" },
   },
 
-  /* ── Properties, careers, legal ───────────────────────────────────────── */
+  /* ── Properties, legal ─────────────────────────────────────────────────── */
   {
     keywords: ["property", "properties", "foreclosed", "real estate", "lot for sale", "acquired asset", "house for sale"],
     answer:
-      "We have acquired properties for sale — agricultural, agri-residential, and residential lots across Misamis Oriental, Bukidnon, and Valencia City, ranging from about ₱80,000 up to several million pesos. You can filter them by branch, classification, type, and price.",
+      "We have acquired properties for sale — agricultural, agri-residential, and residential lots across Misamis Oriental, Bukidnon, and Cagayan de Oro, currently ranging from ₱80,000 to ₱4,000,000. Availability and prices should be confirmed with RBT Bank before making a decision.",
     link: { href: "properties.html", label: "See Properties for Sale" },
-  },
-  {
-    keywords: ["career", "job", "hiring", "work for", "employ", "vacancy", "position", "resume", "applicant"],
-    answer:
-      "We currently have 4 open positions: Account Officer, Office Associate, MIS Assistant, and Business Development Officer.\n\n" +
-      "To apply, submit:\n" +
-      "• Application letter\n" +
-      "• Resume\n" +
-      "• 2×2 ID photo\n" +
-      "• Transcript of records\n\n" +
-      "Send these to our HR Department in Talisayan.",
-    link: { href: "careers.html#apply", label: "See Careers" },
   },
   {
     keywords: ["privacy", "data protection", "personal data", "dpo"],

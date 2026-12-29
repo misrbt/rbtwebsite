@@ -21,38 +21,81 @@ document.addEventListener("DOMContentLoaded", () => {
   const testimonialEl = document.querySelector("[data-testimonial-slider]");
   if (testimonialEl) new Swiper(testimonialEl, sharedOptions);
 
-  // Homepage hero: wired with real prev/next navigation, pagination dots,
-  // and autoplay so additional slides can be appended without touching
-  // this file.
+  // Homepage hero: pagination dots + autoplay, no prev/next chevrons — see
+  // Apple TV+'s own carousel, which navigates via dots and by clicking a
+  // peeking side slide only. Multi-slide heroes (currently just the
+  // homepage) get that "peek" layout — centered active slide with
+  // neighbors visible at the edges — via slidesPerView:"auto" +
+  // centeredSlides; a single-slide hero (Products & Services, Careers,
+  // Contact) stays a plain full-width slide, matching the CSS's own
+  // :has(two slides) gate.
   const heroEl = document.querySelector("[data-hero-slider]");
   if (heroEl) {
     const heroSection = heroEl.closest(".home-hero");
+    const heroSlideCount = heroEl.querySelectorAll(".swiper-slide").length;
+    const hasMultipleHeroSlides = heroSlideCount > 1;
+    heroSection.classList.toggle("home-hero--carousel", hasMultipleHeroSlides);
+    // Homepage showcase: the banners turn in 3D like angled glass panes —
+    // neighbours swing back into depth on either side. Reduced motion keeps
+    // the flat peek carousel.
+    const showcase = hasMultipleHeroSlides && !reduceMotion;
+    heroSection.classList.toggle("home-hero--showcase", showcase);
     new Swiper(heroEl, {
-      slidesPerView: 1,
-      speed: reduceMotion ? 0 : 500,
-      loop: true,
-      autoplay: reduceMotion ? false : { delay: 6000, disableOnInteraction: false },
+      ...(showcase
+        ? {
+            effect: "coverflow",
+            coverflowEffect: { rotate: 18, stretch: 0, depth: 220, modifier: 1, scale: 0.94, slideShadows: false },
+            grabCursor: true,
+          }
+        : {}),
+      initialSlide: 0,
+      slidesPerView: hasMultipleHeroSlides ? "auto" : 1,
+      centeredSlides: hasMultipleHeroSlides,
+      spaceBetween: hasMultipleHeroSlides ? 16 : 0,
+      slideToClickedSlide: hasMultipleHeroSlides,
+      speed: reduceMotion ? 0 : showcase ? 1100 : 500,
+      loop: hasMultipleHeroSlides,
+      autoplay:
+        reduceMotion || !hasMultipleHeroSlides
+          ? false
+          : { delay: 9000, disableOnInteraction: false },
       pagination: {
         el: heroSection.querySelector(".swiper-pagination"),
         clickable: true,
       },
-      navigation: {
-        nextEl: heroSection.querySelector("[data-hero-next]"),
-        prevEl: heroSection.querySelector("[data-hero-prev]"),
-      },
     });
+
+    // The banners are large lazy-loaded PNGs; one decoding mid-slide made
+    // the turn stutter. As the carousel approaches the screen, load and
+    // decode every banner (Swiper's loop clones included) up front.
+    if (hasMultipleHeroSlides && "IntersectionObserver" in window) {
+      const warm = new IntersectionObserver((entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        warm.disconnect();
+        heroEl.querySelectorAll("img").forEach((img) => {
+          img.loading = "eager";
+          if (img.decode) img.decode().catch(() => {});
+        });
+      }, { rootMargin: "1500px 0px" });
+      warm.observe(heroSection);
+    }
   }
 
-  // Products & Services — Loan Products carousel. Partial next-card peek at
-  // every breakpoint signals there's more to scroll, matching the reference
-  // design's cropped fifth card.
+  // Event Highlights carousel. Show all five cards at desktop widths while
+  // keeping navigation available through the repeated slide set.
   const eventsHighlightsEl = document.querySelector("[data-events-highlights-slider]");
   if (eventsHighlightsEl) {
     const eventsSection = eventsHighlightsEl.closest(".events-highlights__carousel");
+    const highlightsWrapper = eventsHighlightsEl.querySelector(".swiper-wrapper");
+    // Keep both arrows useful when all five original highlights fit in view.
+    [...highlightsWrapper.children].forEach((slide) => {
+      highlightsWrapper.appendChild(slide.cloneNode(true));
+    });
     new Swiper(eventsHighlightsEl, {
       slidesPerView: 1.1,
       spaceBetween: 20,
       speed: reduceMotion ? 0 : 500,
+      loop: true,
       navigation: {
         nextEl: eventsSection.querySelector("[data-events-highlights-next]"),
         prevEl: eventsSection.querySelector("[data-events-highlights-prev]"),
@@ -60,7 +103,7 @@ document.addEventListener("DOMContentLoaded", () => {
       breakpoints: {
         640:  { slidesPerView: 2,   spaceBetween: 20 },
         900:  { slidesPerView: 3,   spaceBetween: 24 },
-        1180: { slidesPerView: 4,   spaceBetween: 24 },
+        1100: { slidesPerView: 5,   spaceBetween: 16 },
       },
     });
   }
@@ -79,7 +122,15 @@ document.addEventListener("DOMContentLoaded", () => {
       breakpoints: {
         640: { slidesPerView: 2.2, spaceBetween: 20 },
         900: { slidesPerView: 3.2, spaceBetween: 24 },
-        1180: { slidesPerView: 4.3, spaceBetween: 24 },
+        // laptops and desktops: all five loans in one row, no scrolling
+        // (2026-12-10, user request); the arrows hide themselves then
+        1024: { slidesPerView: 5, spaceBetween: 20 },
+      },
+      on: {
+        init(sw) { loanSection.classList.toggle("is-all-shown", sw.isLocked); },
+        resize(sw) { loanSection.classList.toggle("is-all-shown", sw.isLocked); },
+        lock() { loanSection.classList.add("is-all-shown"); },
+        unlock() { loanSection.classList.remove("is-all-shown"); },
       },
     });
   }

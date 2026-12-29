@@ -1,0 +1,1397 @@
+/* ==========================================================================
+   Site chrome — shared top bar, header and footer (2026-12-02)
+   The homepage redesign's header/footer, applied to every page. Pages opt
+   in with <body class="site-chrome"> and the markup copied from index.html
+   (top bar + header.hm-header, footer.hm-footer, and the hidden #hm-gold
+   SVG gradient for the gold line icons).
+   NOTE: index.html also carries these rules in home-v2.css (scoped to
+   .page-home). When changing the header or footer, change both files.
+   ========================================================================== */
+
+.site-chrome {
+  --hm-serif: "Montserrat", "Inter", Arial, sans-serif; /* headline face (was Playfair) */
+  --hm-anniv: "Playfair Display", Georgia, "Times New Roman", serif; /* anniversary numbers only */
+  --hm-ivory: var(--color-light-gray);
+  --gold-grad: linear-gradient(110deg, #c8923c 0%, #efc771 28%, #ffe5a2 50%, #f0c46a 72%, #c8923c 100%);
+  --gold-grad-deep: linear-gradient(110deg, #7a5a22 0%, #a37c36 32%, #c39a4e 50%, #a37c36 68%, #7a5a22 100%);
+}
+
+/* ---------- Top bar ---------- */
+
+.hm-topbar {
+  background: var(--color-navy);
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 0.8rem;
+}
+
+.hm-topbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 38px;
+}
+
+.hm-topbar__right {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.hm-topbar__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: inherit;
+}
+
+.hm-topbar__item svg {
+  color: var(--color-gold);
+}
+
+a.hm-topbar__item:hover {
+  color: #fff;
+}
+
+.hm-topbar__social {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--color-gold);
+  color: var(--color-navy);
+}
+
+/* Desktop: phone, email and Facebook sit together in the right corner,
+   ending in line with the word "Contact" in the menu below (the last
+   link has 16px of padding after its text). */
+@media (min-width: 1181px) {
+  .hm-topbar__right {
+    margin-right: 16px;
+  }
+}
+
+/* ---------- Header (homepage look: always white, gold active pill) ---------- */
+
+.site-chrome .site-header,
+.site-chrome .site-header.is-scrolled {
+  height: 70px;
+  background: #fff;
+  border-bottom: 1px solid rgba(16, 44, 75, 0.08);
+  box-shadow: 0 6px 22px rgba(16, 44, 75, 0.06);
+}
+
+.site-chrome .site-header::after,
+.site-chrome .site-header.is-scrolled::after {
+  display: none;
+}
+
+.site-chrome .site-header.is-scrolled .site-nav__logo-text,
+.site-chrome .site-header.is-scrolled .site-nav__toggle {
+  color: var(--color-navy);
+}
+
+/* Top bar and nav run the full screen width (not a centred box), with the
+   same side padding, so the logo sits at the far left under "Talisayan,
+   Misamis Oriental" and the menu runs to the far right edge. */
+.site-chrome .hm-topbar__inner,
+.site-chrome .site-nav {
+  max-width: none;
+  margin-inline: 0;
+  padding-inline: clamp(16px, 4.5vw, 72px);
+}
+
+.site-chrome .site-nav__logo img {
+  height: 48px;
+  width: 48px;
+}
+
+.site-chrome .site-nav__logo-text strong {
+  font-family: var(--hm-serif);
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--color-navy);
+}
+
+.site-chrome .site-nav__logo-text span {
+  color: var(--color-navy);
+  font-weight: 600;
+}
+
+@media (min-width: 1181px) {
+  .site-chrome .site-nav__links {
+    gap: 6px;
+  }
+
+  .site-chrome .site-nav__links > li > a,
+  .site-chrome .site-header.is-scrolled .site-nav__links > li > a {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    color: var(--color-navy);
+    font-size: 0.92rem;
+    font-weight: 500;
+    transition:
+      background-color var(--duration-fast) var(--ease-out),
+      color var(--duration-fast) var(--ease-out);
+  }
+
+  .site-chrome .site-nav__links a::after {
+    display: none;
+  }
+
+  .site-chrome .site-nav__links > li > a:hover {
+    background: #2A5585; /* Deep Navy #102C4B, lightened */
+    color: #fff;
+  }
+
+  .site-chrome .site-nav__links > li > a[aria-current="page"],
+  .site-chrome .site-header.is-scrolled .site-nav__links > li > a[aria-current="page"] {
+    background: var(--rbt-gold-fill);
+    color: var(--color-navy);
+    font-weight: 700;
+  }
+
+  .hm-nav__has-menu {
+    position: relative;
+  }
+
+  .hm-nav__menu {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    min-width: 250px;
+    padding: 8px;
+    margin: 0;
+    list-style: none;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 18px 40px rgba(16, 44, 75, 0.16);
+    border-top: 3px solid var(--color-gold);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(6px);
+    transition:
+      opacity var(--duration-fast) var(--ease-out),
+      transform var(--duration-fast) var(--ease-out),
+      visibility 0s linear var(--duration-fast);
+  }
+
+  .hm-nav__menu::before {
+    content: "";
+    position: absolute;
+    inset: -14px 0 auto;
+    height: 14px;
+  }
+
+  .hm-nav__has-menu:hover .hm-nav__menu,
+  .hm-nav__has-menu:focus-within .hm-nav__menu {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition-delay: 0s;
+  }
+
+  .hm-nav__menu a {
+    display: block;
+    padding: 10px 14px;
+    border-radius: 8px;
+    color: var(--color-navy);
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+
+  .hm-nav__menu a:hover,
+  .hm-nav__menu a:focus-visible {
+    background: var(--hm-ivory);
+    color: var(--color-gold-600);
+  }
+}
+
+@media (max-width: 1180px) {
+  .hm-nav__chev,
+  .hm-nav__menu {
+    display: none;
+  }
+}
+
+/* ---------- Header after scrolling ----------
+   White at the top of the page; once the visitor scrolls down (main.js
+   adds .is-scrolled) it turns navy with white text, like the other pages.
+   The gold Home pill and the white dropdown stay. */
+.site-chrome .site-header {
+  transition:
+    background-color var(--duration-base) var(--ease-out),
+    box-shadow var(--duration-base) var(--ease-out);
+}
+
+.site-chrome .site-header.is-scrolled {
+  background: var(--color-navy);
+  border-bottom-color: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 14px 34px rgba(11, 31, 52, 0.24);
+}
+
+.site-chrome .site-header.is-scrolled .site-nav__logo-text,
+.site-chrome .site-header.is-scrolled .site-nav__logo-text strong,
+.site-chrome .site-header.is-scrolled .site-nav__logo-text span {
+  color: #fff;
+}
+
+.site-chrome .site-header.is-scrolled .site-nav__toggle {
+  color: #fff;
+}
+
+@media (min-width: 1181px) {
+  .site-chrome .site-header.is-scrolled .site-nav__links > li > a {
+    color: rgba(255, 255, 255, 0.92);
+  }
+
+  .site-chrome .site-header.is-scrolled .site-nav__links > li > a:hover {
+    /* Warm Ivory pill with a fine gold underline on the navy header */
+    background: var(--color-light-gray);
+    box-shadow: inset 0 -2px 0 rgb(197 161 91 / 70%);
+    color: var(--color-navy);
+  }
+
+  .site-chrome .site-header.is-scrolled .site-nav__links > li > a[aria-current="page"] {
+    color: var(--color-navy);
+  }
+
+  .site-chrome .site-header.is-scrolled .hm-nav__menu a {
+    color: var(--color-navy);
+  }
+}
+
+/* ---------- Header logo lettering (matches the bank's logo artwork) ----------
+   Seal + typed name. Fonts identified from LOGO.png: the name is Arial Black
+   (Archivo Black from Google Fonts where it isn't installed, e.g. Android),
+   "A Rural Bank" is Monotype Corsiva (Charm from Google Fonts as fallback).
+   Royal navy #00007e is the logo's own lettering colour; the line under the
+   name is indented to start beneath "BANK", as in the logo. */
+.site-chrome .hm-logo__text {
+  display: inline-block;
+  line-height: 1;
+}
+
+.site-chrome .hm-logo__text strong {
+  display: block;
+  font-family: "Arial Black", "Archivo Black", var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 900;
+  letter-spacing: 0.01em;
+  line-height: 1.05;
+  color: #00007e;
+}
+
+.site-chrome .hm-logo__text span {
+  display: block;
+  margin-top: 2px;
+  padding-left: 25%;
+  font-family: "Monotype Corsiva", "Charm", cursive;
+  font-size: 1.12rem;
+  font-weight: 400;
+  line-height: 1.1;
+  color: #00007e;
+}
+
+@media (max-width: 900px) {
+  .site-chrome .hm-logo__text strong {
+    font-size: 1.08rem;
+  }
+
+  .site-chrome .hm-logo__text span {
+    font-size: 0.98rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .site-chrome .hm-logo__text strong {
+    font-size: 1.02rem;
+  }
+
+  .site-chrome .hm-logo__text span {
+    font-size: 0.95rem;
+  }
+}
+
+
+/* ---------- Footer ---------- */
+
+.hm-footer {
+  border-top: 3px solid var(--color-gold);
+  background: var(--color-navy);
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 0.86rem;
+}
+
+.hm-footer a {
+  color: inherit;
+}
+
+.hm-footer a:hover {
+  color: var(--color-gold);
+}
+
+.hm-footer__top {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1.1fr;
+  gap: 40px;
+  padding-block: 48px 36px;
+}
+
+.hm-footer__top > * + * {
+  padding-left: 40px;
+  border-left: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* The bank's full logo, white-lettered version (logo-footer-white.webp,
+   cropped from "LOGO WHITE.png"), placed straight on the navy footer. */
+.hm-footer__brand {
+  display: inline-block;
+  margin-bottom: 18px;
+  line-height: 0;
+}
+
+.hm-footer__brand img {
+  display: block;
+  width: 260px;
+  max-width: 100%;
+  height: auto;
+}
+
+.hm-footer__brand-col p {
+  margin: 0 0 12px;
+  line-height: 1.6;
+}
+
+.hm-footer__small {
+  color: rgba(255, 255, 255, 0.66);
+  font-size: 0.78rem;
+}
+
+.hm-footer__small a,
+.hm-footer__brand-col p a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.hm-footer__office {
+  display: flex;
+  gap: 10px;
+}
+
+.hm-footer__office svg {
+  flex-shrink: 0;
+  margin-top: 3px;
+  color: var(--color-gold);
+}
+
+.hm-footer__office strong {
+  display: block;
+  color: #fff;
+}
+
+.hm-footer__contact {
+  min-height: 42px;
+  margin-top: 6px;
+  padding-inline: 22px;
+}
+
+.hm-footer__heading {
+  margin: 0 0 14px;
+  color: #fff;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.hm-footer__links {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hm-footer__links a {
+  display: flex;
+  justify-content: space-between;
+}
+
+.hm-footer__social {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 26px;
+}
+
+.hm-footer__social a {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.hm-footer__social a:hover {
+  background: var(--color-gold);
+  color: var(--color-navy);
+}
+
+.hm-footer__badges {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.hm-footer__badges figure {
+  margin: 0;
+  text-align: center;
+}
+
+.hm-footer__badges img {
+  width: auto;
+  height: 54px;
+  margin: 0 auto 6px;
+  object-fit: contain;
+}
+
+.hm-footer__badges figcaption {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.68rem;
+  line-height: 1.3;
+}
+
+.hm-footer__bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 0.78rem;
+}
+
+.hm-footer__bottom p {
+  margin: 0;
+}
+
+.hm-footer__legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+}
+
+.hm-footer__legal a + a {
+  padding-left: 18px;
+  border-left: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+
+.site-chrome .hm-footer .btn--gold {
+  background: var(--rbt-gold-fill);
+  color: #102844;
+  border-color: #d2a152;
+  box-shadow: inset 0 1px 0 rgb(255 247 214 / 65%), 0 3px 8px rgb(49 33 8 / 16%);
+}
+
+/* ---- Gold is always a gradient ---- */
+.site-chrome .hm-topbar__social,
+.site-chrome .hm-footer__social a:hover {
+  background: var(--gold-grad);
+}
+
+.site-chrome .hm-footer {
+  border-top: 3px solid transparent;
+  border-image: var(--gold-grad) 1;
+}
+
+@media (min-width: 1181px) {
+  .site-chrome .hm-nav__menu {
+    border-top: 3px solid transparent;
+    background:
+      linear-gradient(#fff, #fff) padding-box,
+      var(--gold-grad) border-box;
+  }
+}
+
+.site-chrome .hm-topbar__item svg,
+.site-chrome .hm-footer__office svg {
+  stroke: url(#hm-gold);
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 900px) {
+  /* Phones/tablets: location on the left, phone + Facebook on the right
+     (email and ", Philippines" drop out so the row fits a 360px screen). */
+  .hm-topbar {
+    font-size: 0.74rem;
+  }
+
+  .hm-topbar__inner {
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .hm-topbar__inner > .hm-topbar__item {
+    display: inline-flex;
+    min-width: 0;
+    gap: 6px;
+  }
+
+  .hm-topbar__inner > .hm-topbar__item > span {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .hm-topbar__item svg {
+    flex-shrink: 0;
+  }
+
+  .hm-topbar__country,
+  .hm-topbar__email {
+    display: none;
+  }
+
+  .hm-topbar__right {
+    flex-shrink: 0;
+    gap: 12px;
+  }
+
+  .hm-topbar__right .hm-topbar__item {
+    gap: 6px;
+    white-space: nowrap;
+  }
+
+  .site-chrome .site-header,
+  .site-chrome .site-header.is-scrolled {
+    height: 62px;
+  }
+
+  .site-chrome .site-nav__logo img {
+    width: 42px;
+    height: 42px;
+  }
+
+  .hm-footer__top {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .hm-footer__brand-col {
+    grid-column: 1 / -1;
+  }
+
+  .hm-footer__top > * + * {
+    padding-left: 0;
+    border-left: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .hm-footer__top {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .hm-footer__bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hm-footer__legal a + a {
+    padding-left: 0;
+    border-left: 0;
+  }
+}
+
+/* ---- Section dropdowns (About Us, Products & Services, Careers, Events,
+   Contact) ---- */
+/* The last menu (Contact) opens toward the left so it stays on screen. */
+@media (min-width: 1181px) {
+  .site-nav__links > li:last-child .hm-nav__menu {
+    left: auto;
+    right: 0;
+  }
+}
+
+/* Jump links land below the sticky header. :where() keeps this at zero
+   specificity so a page's own scroll-margin (e.g. Loan Products' jump menu)
+   still wins. */
+:where(.site-chrome main [id]) {
+  scroll-margin-top: 100px;
+}
+
+/* ---- Phone / tablet menu: expandable section lists ----
+   main.js adds a .hm-nav__sub-toggle button beside each parent link; it
+   opens li[data-sub-open="true"]. Index loads this file too. */
+.hm-nav__sub-toggle {
+  display: none;
+}
+
+@media (max-width: 1180px) {
+  .site-nav__links .hm-nav__has-menu {
+    position: relative;
+  }
+
+  /* No arrow on the menu links themselves: an arrow reads as "has a
+     submenu", and only the .hm-nav__sub-toggle button means that. */
+  .site-header .site-nav__links > li > a::after {
+    display: none;
+  }
+
+  .hm-nav__sub-toggle {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 10px;
+    background: rgba(85, 113, 139, 0.1);
+    color: var(--color-navy);
+    cursor: pointer;
+  }
+
+  .hm-nav__sub-toggle svg {
+    transition: transform var(--duration-fast) var(--ease-out);
+  }
+
+  .hm-nav__has-menu[data-sub-open="true"] > .hm-nav__sub-toggle {
+    background: var(--gold-grad, var(--color-gold));
+  }
+
+  .hm-nav__has-menu[data-sub-open="true"] > .hm-nav__sub-toggle svg {
+    transform: rotate(180deg);
+  }
+
+  .hm-nav__sub-toggle:focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 2px;
+  }
+
+  .site-nav__links .hm-nav__has-menu[data-sub-open="true"] > .hm-nav__menu {
+    display: block;
+    position: static;
+    min-width: 0;
+    margin: 2px 0 8px 14px;
+    padding: 4px 0 4px 10px;
+    border: 0;
+    border-left: 2px solid var(--color-gold);
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    list-style: none;
+  }
+
+  .site-header .site-nav__links .hm-nav__menu a,
+  .site-header.is-scrolled .site-nav__links .hm-nav__menu a {
+    min-height: 44px;
+    padding: 10px 14px;
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--color-navy);
+  }
+
+  .site-header .site-nav__links .hm-nav__menu a::after {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hm-nav__sub-toggle svg {
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   Section palette (2026-12-03, user request)
+   Every page except the homepage alternates its section backgrounds through
+   the brand palette, the same way the homepage bands do:
+     Deep Navy  #102C4B  title bands + one feature band per page
+     Warm Ivory #F6F4EF  (--color-light-gray)
+     Steel tint #E7ECF0  a pale wash of Steel Blue #55718B
+     Champagne  --band-gold, a pale gold wash (added 2026-12-04, replacing white;
+                see "Brand palette on every section" below)
+   ========================================================================== */
+.site-chrome {
+  --band-navy:
+    radial-gradient(50% 90% at 85% 0%, rgba(197, 161, 91, 0.22) 0%, rgba(197, 161, 91, 0) 60%),
+    radial-gradient(45% 80% at 10% 100%, rgba(85, 113, 139, 0.45) 0%, rgba(85, 113, 139, 0) 62%),
+    linear-gradient(135deg, #194778 0%, var(--color-navy) 60%, #0c233b 100%);
+  --band-ivory: var(--color-light-gray);
+  --band-steel: #e7ecf0;
+  /* champagne wash: a pale gradient of Champagne Gold #C5A15B (2026-12-04) */
+  --band-gold: linear-gradient(180deg, #faf3e3 0%, #f3e6c9 100%);
+}
+
+/* ---- Ivory ---- */
+.site-chrome .about-history,
+.site-chrome .products-deposit,
+.site-chrome .loan-products-intro,
+.site-chrome .loan-detail-section,
+.site-chrome .careers-why,
+.site-chrome .events-highlights,
+.site-chrome .highlights-page,
+.site-chrome .contact-assistance,
+.site-chrome .products-trust {
+  background-color: var(--band-ivory);
+}
+
+.site-chrome .properties-listings {
+  background:
+    radial-gradient(circle at 8% 26%, rgba(176, 138, 63, 0.055), transparent 384px),
+    var(--band-ivory);
+}
+
+/* careers-why keeps its soft gold glow, now over ivory */
+.site-chrome .careers-why {
+  background-color: var(--band-ivory);
+}
+
+/* ---- Steel tint ---- */
+.site-chrome .about-board,
+.site-chrome .products-loans,
+.site-chrome .loan-products-cta,
+.site-chrome .careers-jobs,
+.site-chrome .contact-branches,
+.site-chrome .events-timeline {
+  background: var(--band-steel);
+}
+
+/* the Board banner's wave melts into the section below it */
+.site-chrome .about-board__wave path:not([class]) {
+  fill: var(--band-steel);
+}
+
+/* the two service panels on Products & Services (one was pale yellow) */
+.site-chrome .products-extra__box--digital {
+  background-color: var(--band-ivory);
+}
+
+.site-chrome .products-extra__box--other {
+  background-color: var(--band-steel);
+}
+
+/* ---- White ---- */
+.site-chrome .about-values,
+.site-chrome .products-extra,
+.site-chrome .careers-apply,
+.site-chrome .contact-info,
+.site-chrome .contact-map,
+.site-chrome .legal-content {
+  background: var(--color-white);
+}
+
+/* ---- Deep Navy: page title bands ---- */
+.site-chrome .contact-title,
+.site-chrome .legal-title {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--band-navy);
+}
+
+.site-chrome .contact-title::before,
+.site-chrome .legal-title::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--color-gold);
+  opacity: 0.1;
+  -webkit-mask: url("../images/shared/backgrounds/contours.svg") no-repeat center / cover;
+  mask: url("../images/shared/backgrounds/contours.svg") no-repeat center / cover;
+  pointer-events: none;
+}
+
+.site-chrome .contact-title__heading,
+.site-chrome .legal-title__heading {
+  color: #fff;
+}
+
+.site-chrome .legal-title__meta {
+  color: var(--color-text-inverse-muted);
+}
+
+/* ---- Deep Navy: feature bands ---- */
+.site-chrome .about-mission {
+  background: var(--band-navy);
+}
+
+/* ---- Photographic navy bands (2026-12-03, user's photography brief):
+   architecture for stability, a Philippine landscape for the rural-banking
+   heritage, golden-hour warmth for optimism, under a dark navy overlay with
+   a restrained gold accent. Real photos only: the Main Office
+   (rbtbuilding.webp) behind the page-title bands, the golden-hour rice
+   terraces (product-agricultural.jpg) behind About's mission band. The
+   contour texture these bands used is switched off in their favour. ---- */
+.site-chrome {
+  --band-photo-overlay:
+    radial-gradient(60% 110% at 88% 0%, rgba(232, 178, 92, 0.34) 0%, rgba(232, 178, 92, 0) 62%),
+    linear-gradient(100deg, rgba(10, 28, 50, 0.95) 0%, rgba(16, 44, 75, 0.88) 45%, rgba(16, 44, 75, 0.72) 100%),
+    linear-gradient(0deg, rgba(197, 161, 91, 0.16), rgba(197, 161, 91, 0.16));
+}
+
+.site-chrome .contact-title,
+.site-chrome .legal-title,
+.site-chrome .loan-products-title {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    var(--band-photo-overlay),
+    url("../images/shared/backgrounds/rbtbuilding.webp") right 30% / cover no-repeat,
+    var(--color-navy);
+}
+
+.site-chrome .about-mission {
+  position: relative;
+  isolation: isolate;
+  background:
+    var(--band-photo-overlay),
+    url("../images/about/product-agricultural.jpg") center 70% / cover no-repeat,
+    var(--color-navy);
+}
+
+.site-chrome .contact-title::before,
+.site-chrome .legal-title::before,
+.site-chrome .loan-products-title::before {
+  display: none;
+}
+
+/* restrained gold accent: a fine gold line along the band's foot */
+.site-chrome .contact-title::after,
+.site-chrome .legal-title::after,
+.site-chrome .loan-products-title::after,
+.site-chrome .about-mission::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent 0%, #c8923c 20%, #efc771 50%, #c8923c 80%, transparent 100%);
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   60 years of service mark beside the logo (2026-12-03, user request; the
+   bank was founded in 1966). Kept small on purpose - a fuller seal with a
+   divider crowded the header, so this is the laurel "60" icon with the
+   "Years of Service / Since 1966" title (which the user asked to keep)
+   beside it, no divider, and the title dropped where space runs out.
+   ========================================================================== */
+.site-chrome .site-nav__logo {
+  align-items: center;
+}
+
+.site-chrome .hm-logo__years {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-left: 0.9rem;
+  line-height: 1;
+  color: #c8923c;
+}
+
+.site-chrome .hm-logo__years-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.05rem;
+}
+
+.site-chrome .hm-logo__years-laurel {
+  width: 0.62rem;
+  height: 1.3rem;
+  fill: currentColor;
+}
+
+.site-chrome .hm-logo__years-laurel--right {
+  transform: scaleX(-1);
+}
+
+.site-chrome .hm-logo__years-num {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 1.45rem;
+  font-style: italic;
+  font-weight: 700;
+  line-height: 1;
+  background: linear-gradient(170deg, #a87a30 0%, #e2b968 40%, #c8923c 60%, #f0c46a 80%, #a87a30 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.site-chrome .hm-logo__years-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+  white-space: nowrap;
+}
+
+.site-chrome .hm-logo__years-label {
+  color: var(--color-navy);
+  font-family: var(--font-heading);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.site-chrome .hm-logo__years-since {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 0.72rem;
+  font-style: italic;
+  font-weight: 600;
+  color: #a87a30;
+}
+
+/* homepage: the header turns navy on scroll, so brighten the mark */
+.page-home .site-header.is-scrolled .hm-logo__years {
+  color: #efc771;
+}
+
+.page-home .site-header.is-scrolled .hm-logo__years-num {
+  background-image: linear-gradient(170deg, #c8923c 0%, #ffe5a2 45%, #efc771 65%, #c8923c 100%);
+}
+
+.page-home .site-header.is-scrolled .hm-logo__years-label {
+  color: #fff;
+}
+
+.page-home .site-header.is-scrolled .hm-logo__years-since {
+  color: #efc771;
+}
+
+@media (max-width: 600px) {
+  .site-chrome .hm-logo__years {
+    margin-left: 0.55rem;
+  }
+
+  .site-chrome .hm-logo__years-num {
+    font-size: 1.2rem;
+  }
+
+  .site-chrome .hm-logo__years-laurel {
+    width: 0.5rem;
+    height: 1.05rem;
+  }
+
+  .site-chrome .hm-logo__years {
+    gap: 0.3rem;
+  }
+
+  .site-chrome .hm-logo__years-label {
+    font-size: 0.56rem;
+  }
+
+  .site-chrome .hm-logo__years-since {
+    font-size: 0.6rem;
+  }
+}
+
+/* where even the small mark would wrap the menu (1181-1365px) or the bank
+   name (phones under 390px), leave it out (measured 2026-12-03) */
+@media (min-width: 1181px) and (max-width: 1365px), (max-width: 389px) {
+  .site-chrome .hm-logo__years {
+    display: none;
+  }
+}
+
+/* the "Years of Service / Since 1966" title needs ~100px more: keep only the
+   laurel "60" at 1366-1439px and on phones under 480px (measured) */
+@media (min-width: 1366px) and (max-width: 1439px), (max-width: 479px) {
+  .site-chrome .hm-logo__years-text {
+    display: none;
+  }
+}
+
+/* ---- Brand palette on every section (2026-12-04, user request) ----
+   "The colours are the branding of this website": no plain white sections
+   any more. Every section takes one of the four palette colours: Deep Navy
+   (title/feature bands), Warm Ivory, the Steel Blue wash, and the
+   Champagne Gold wash (--band-gold, pale enough for navy text). Neighbouring
+   sections never share a colour. */
+.site-chrome .about-values,
+.site-chrome .products-extra,
+.site-chrome .careers-apply,
+.site-chrome .contact-assistance {
+  background: var(--band-gold);
+}
+
+.site-chrome .contact-info,
+.site-chrome .contact-map,
+.site-chrome .legal-content {
+  background: var(--band-ivory);
+}
+
+/* Careers: the banner section's padding under the photo was a white strip;
+   it takes the ivory of the section below so the two blend (2026-12-04) */
+.site-chrome .careers-hero {
+  background: var(--band-ivory);
+}
+
+/* Loan Products: the six loan sections cycle steel, champagne, ivory after
+   the ivory intro, ending before the steel "Ready to Apply?" band */
+.site-chrome .loan-detail-section:nth-of-type(3n + 3) {
+  background: var(--band-steel);
+}
+
+.site-chrome .loan-detail-section:nth-of-type(3n + 4) {
+  background: var(--band-gold);
+}
+
+.site-chrome .loan-detail-section:nth-of-type(3n + 5) {
+  background: var(--band-ivory);
+}
+
+/* ---- Every button is gold (2026-12-04, user request) ----
+   All page buttons (.btn in any variant, the homepage's own
+   .hm-btn-outline / .hm-btn-navy, and the page-specific call-to-action
+   buttons: Careers "Apply Now", Contact phone/email/BSP links, Events
+   "Learn more") share one look: the brand gold gradient,
+   navy text, a fine gold edge. Hover lifts and brightens slightly. */
+body.site-chrome :is(.btn, .hm-btn-outline, .hm-btn-navy, .job-card__apply-cta, .contact-assistance__action, .contact-assistance__bsp-link, .album-card__more) {
+  background: var(--rbt-gold-fill, var(--gold-grad));
+  color: var(--color-navy);
+  -webkit-text-fill-color: var(--color-navy);
+  border: 1px solid #d2a152;
+  box-shadow: inset 0 1px 0 rgb(255 247 214 / 65%), 0 3px 8px rgb(49 33 8 / 16%);
+}
+
+body.site-chrome :is(.btn, .hm-btn-outline, .hm-btn-navy, .job-card__apply-cta, .contact-assistance__action, .contact-assistance__bsp-link, .album-card__more):hover {
+  background: var(--rbt-gold-fill, var(--gold-grad));
+  color: var(--color-navy);
+  -webkit-text-fill-color: var(--color-navy);
+  border-color: #c8923c;
+  filter: brightness(1.05);
+  box-shadow: inset 0 1px 0 rgb(255 247 214 / 70%), 0 6px 14px rgb(49 33 8 / 22%);
+}
+
+body.site-chrome :is(.btn, .hm-btn-outline, .hm-btn-navy, .job-card__apply-cta, .contact-assistance__action, .contact-assistance__bsp-link, .album-card__more):focus-visible {
+  outline: 2px solid var(--color-navy);
+  outline-offset: 3px;
+}
+
+body.site-chrome :is(.btn, .hm-btn-outline, .hm-btn-navy, .job-card__apply-cta, .contact-assistance__action, .contact-assistance__bsp-link, .album-card__more) svg {
+  color: var(--color-navy);
+}
+
+
+
+/* ==========================================================================
+   Gold ribbon under every page hero (2026-12-09, user request: the same
+   curved ribbon as the homepage hero, for consistency). The SVG is a copy of
+   the homepage's .hm-hero__ribbon art; never change its shape. It sits
+   right after the hero section and overlaps the hero's foot by 90 of its
+   120 viewBox units, exactly like the homepage; its ivory matches the
+   ivory section that follows the hero on every page.
+   ========================================================================== */
+.page-ribbon {
+  position: relative;
+  z-index: 3;
+  margin-top: -6.51%;
+  aspect-ratio: 1440 / 125;
+  pointer-events: none;
+}
+
+.page-ribbon__art {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Text-only title bands: add the ribbon's overlap to their foot so it never
+   covers the title. The ribbon replaces their fine gold foot line. */
+.site-chrome .contact-title,
+.site-chrome .legal-title,
+.site-chrome .loan-products-title {
+  padding-bottom: calc(64px + 6.51vw);
+}
+
+.site-chrome .contact-title::after,
+.site-chrome .legal-title::after,
+.site-chrome .loan-products-title::after {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  .site-chrome .contact-title,
+  .site-chrome .legal-title,
+  .site-chrome .loan-products-title {
+    padding-bottom: calc(var(--space-10) + 6.51vw);
+  }
+}
+
+/* Banner heroes: the photo runs straight into the ribbon, as on the
+   homepage (no padding or empty single-slide dot row under it). */
+.site-chrome .careers-hero,
+.site-chrome .products-hero {
+  padding-bottom: 0;
+}
+
+.site-chrome .careers-hero .swiper-pagination-lock,
+.site-chrome .products-hero .swiper-pagination-lock {
+  display: none;
+}
+
+/* Phones: Products & Services shows its intro text under the banner, so
+   keep room under it for the ribbon's overlap. */
+@media (max-width: 600px) {
+  .site-chrome .products-hero {
+    padding-bottom: calc(var(--space-8) + 6.51vw);
+  }
+}
+
+/* A menu click closes the open dropdown at once (main.js adds .is-leaving
+   to the header), so it doesn't hang over the page change. */
+.site-header.is-leaving .hm-nav__has-menu .hm-nav__menu {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  transition: none !important;
+}
+
+/* While a page opens (main.js adds .nav-instant to <html> until it has
+   settled), the header switches between its white and compact navy looks
+   instantly, so nothing animates as the page appears. */
+html.nav-instant .site-header,
+html.nav-instant .site-header * {
+  transition: none !important;
+}
+
+/* A one-banner hero has no slide dots; hide their empty row from the start
+   so the ribbon doesn't jump up once the slider script runs. */
+.site-chrome .careers-hero .swiper-wrapper:has(> .swiper-slide:only-child) ~ .swiper-pagination,
+.site-chrome .products-hero .swiper-wrapper:has(> .swiper-slide:only-child) ~ .swiper-pagination {
+  display: none;
+}
+
+/* ==========================================================================
+   Section eyebrows match the homepage's (.hm-eyebrow) on every page
+   (2026-12-09, user request: one colour palette for text and buttons
+   across the site). Small bold uppercase letters in the deep gold gradient
+   used on light surfaces, after a short gold bar. Every page's eyebrows sit
+   on light bands; on a navy band use the bright --gold-grad instead.
+   ========================================================================== */
+body.site-chrome .section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-gold-600);
+}
+
+body.site-chrome .section-eyebrow::before {
+  content: "";
+  flex: none;
+  width: 28px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--gold-grad);
+}
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  body.site-chrome .section-eyebrow {
+    background: var(--gold-grad-deep);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+/* Page titles on the navy title bands in gold, like "About Us" (2026-12-09,
+   user request): the bright gold gradient, sized to the words. */
+body.site-chrome .contact-title__heading,
+body.site-chrome .loan-products-title__heading,
+body.site-chrome .legal-title__heading {
+  width: fit-content;
+  margin-inline: auto;
+  color: var(--color-gold);
+}
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  body.site-chrome .contact-title__heading,
+  body.site-chrome .loan-products-title__heading,
+  body.site-chrome .legal-title__heading {
+    background: var(--gold-grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+/* ==========================================================================
+   Section labels and titles on every page except the homepage (2026-12-10,
+   user request: "do the same for the other pages" as the About page). On
+   the site type scale (style.css): the small gold labels are 20px and the
+   main section titles 44px on desktop; tablets 16 / 33, phones 16 / 26.
+   Card and panel titles (loan names, the two Products service panels,
+   legal document headings, sitemap groups, Event Highlights entries) keep
+   their own smaller sizes. The homepage has its own heading system.
+   ========================================================================== */
+body.site-chrome:not(.page-home) main .section-eyebrow {
+  font-size: var(--font-size-lg);                                                         /* 20 */
+  letter-spacing: 0.14em;
+}
+
+body.site-chrome:not(.page-home) main .section-eyebrow::before {
+  width: 40px;
+}
+
+body.site-chrome:not(.page-home) main .section-heading h2,
+body.site-chrome:not(.page-home) main .careers-jobs__heading h2,
+body.site-chrome:not(.page-home) main .events-section-heading__title-wrap h2,
+body.site-chrome:not(.page-home) main .products-deposit__intro h2,
+body.site-chrome:not(.page-home) main .products-trust__intro h2 {
+  font-size: var(--font-size-3xl);                                                        /* 44 */
+  line-height: 1.15;
+}
+
+@media (max-width: 900px) {
+  body.site-chrome:not(.page-home) main .section-eyebrow {
+    font-size: var(--font-size-base);                                                     /* 16 */
+  }
+
+  body.site-chrome:not(.page-home) main .section-heading h2,
+  body.site-chrome:not(.page-home) main .careers-jobs__heading h2,
+  body.site-chrome:not(.page-home) main .events-section-heading__title-wrap h2,
+  body.site-chrome:not(.page-home) main .products-deposit__intro h2,
+  body.site-chrome:not(.page-home) main .products-trust__intro h2 {
+    font-size: var(--font-size-2xl);                                                      /* 33 */
+  }
+}
+
+@media (max-width: 600px) {
+  body.site-chrome:not(.page-home) main .section-heading h2,
+  body.site-chrome:not(.page-home) main .careers-jobs__heading h2,
+  body.site-chrome:not(.page-home) main .events-section-heading__title-wrap h2,
+  body.site-chrome:not(.page-home) main .products-deposit__intro h2,
+  body.site-chrome:not(.page-home) main .products-trust__intro h2 {
+    font-size: var(--font-size-xl);                                                       /* 26 */
+  }
+}
+
+/* ...and in normal capitalisation like the About page's titles (the type
+   brief avoids excessive uppercase; at 44px all-caps titles ran to three
+   lines). The Products trust card's heading is a card title: 33px. */
+body.site-chrome:not(.page-home) main .section-heading h2,
+body.site-chrome:not(.page-home) main .careers-jobs__heading h2,
+body.site-chrome:not(.page-home) main .events-section-heading__title-wrap h2,
+body.site-chrome:not(.page-home) main .products-deposit__intro h2,
+body.site-chrome:not(.page-home) main .products-trust__intro h2 {
+  text-transform: none;
+  letter-spacing: -0.005em;
+}
+
+body.site-chrome:not(.page-home) main .products-trust__intro h2 {
+  font-size: var(--font-size-2xl);                                                        /* 33 */
+}
+
+@media (max-width: 600px) {
+  body.site-chrome:not(.page-home) main .products-trust__intro h2 {
+    font-size: var(--font-size-xl);                                                       /* 26 */
+  }
+}
+
+/* Footer "Follow Us": the official Facebook logo (blue circle, white f),
+   shown as is with no tile or gold hover behind it (2026-12-11, user request). */
+.hm-footer__social a.hm-footer__fb,
+.hm-footer__social a.hm-footer__fb:hover {
+  width: 36px;
+  height: 36px;
+  background: none;
+  transition: opacity 0.2s ease;
+}
+
+.hm-footer__social a.hm-footer__fb:hover {
+  opacity: 0.85;
+}
+
+.hm-footer__fb svg {
+  display: block;
+  width: 36px;
+  height: 36px;
+}
+
+/* Lighter copies of the title bands' photo (2026-12-23, faster loading):
+   same picture, sized for the screen. Made by
+   scripts/build_responsive_images.py; large and high-density screens keep
+   the original above. */
+@media (max-width: 1600px) and (max-resolution: 1.5dppx) {
+  .site-chrome .contact-title,
+  .site-chrome .legal-title,
+  .site-chrome .loan-products-title {
+    background:
+      var(--band-photo-overlay),
+      url("../images/sized/shared-backgrounds/rbtbuilding-1600.webp") right 30% / cover no-repeat,
+      var(--color-navy);
+  }
+}
+
+@media (max-width: 600px) {
+  .site-chrome .contact-title,
+  .site-chrome .legal-title,
+  .site-chrome .loan-products-title {
+    background:
+      var(--band-photo-overlay),
+      url("../images/sized/shared-backgrounds/rbtbuilding-900.webp") right 30% / cover no-repeat,
+      var(--color-navy);
+  }
+}
+
+/* ==========================================================================
+   Centred section labels: a gold line on both sides (2026-12-23, user
+   request: the single line on the left looked unbalanced and pushed the
+   label off the title's centre). The negative margin cancels the letter
+   spacing after the last letter, so both gaps are equal.
+   ========================================================================== */
+body.site-chrome:not(.page-home) main .section-eyebrow::after {
+  content: "";
+  flex: none;
+  width: 40px;
+  height: 2px;
+  margin-left: -0.14em;
+  border-radius: 2px;
+  background: var(--gold-grad);
+}
+
+/* phones: shorter lines, so the longest label stays on one row */
+@media (max-width: 600px) {
+  body.site-chrome:not(.page-home) main .section-eyebrow {
+    gap: 8px;
+    white-space: nowrap;
+  }
+
+  body.site-chrome:not(.page-home) main .section-eyebrow::before,
+  body.site-chrome:not(.page-home) main .section-eyebrow::after {
+    width: 18px;
+  }
+}
+
+@media (max-width: 374px) {
+  body.site-chrome:not(.page-home) main .section-eyebrow {
+    gap: 7px;
+    font-size: var(--font-size-xs);
+    letter-spacing: 0.1em;
+  }
+}

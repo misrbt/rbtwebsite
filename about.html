@@ -1,18 +1,10 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <!-- Google tag (gtag.js) — replace G-XXXXXXXXXX with your real GA4 Measurement ID -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() { dataLayer.push(arguments); }
-      gtag("js", new Date());
-      gtag("config", "G-XXXXXXXXXX");
-    </script>
-
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>About Us — RBT Bank, Inc.</title>
+    <link rel="icon" type="image/png" href="assets/images/shared/brand/favicon.png" />
     <meta
       name="description"
       content="RBT Bank Inc. (formerly Rural Bank of Talisayan), est. 1966 — our story, mission and vision, core values, and Board of Directors."
@@ -29,7 +21,7 @@
       property="og:description"
       content="RBT Bank Inc. (formerly Rural Bank of Talisayan), est. 1966 — our story, mission and vision, core values, and Board of Directors."
     />
-    <meta property="og:image" content="https://rbtbank.com/assets/images/rbt-logo.png" />
+    <meta property="og:image" content="https://rbtbank.com/assets/images/shared/brand/rbt-logo.png" />
 
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content="About Us — RBT Bank, Inc." />
@@ -37,7 +29,7 @@
       name="twitter:description"
       content="RBT Bank Inc. (formerly Rural Bank of Talisayan), est. 1966 — our story, mission and vision, core values, and Board of Directors."
     />
-    <meta name="twitter:image" content="https://rbtbank.com/assets/images/rbt-logo.png" />
+    <meta name="twitter:image" content="https://rbtbank.com/assets/images/shared/brand/rbt-logo.png" />
 
     <script type="application/ld+json">
     {
@@ -52,103 +44,191 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" />
     <link
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;500;600;700;800&family=Inter:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Inter:wght@200;400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=DM+Serif+Display:ital@1&family=DM+Sans:ital@1&family=Tinos:ital,wght@1,700&family=Archivo+Black&family=Charm:wght@400;700&display=swap"
       rel="stylesheet"
     />
 
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css"
-    />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" media="print" onload="this.media='all'" />
 
-    <link rel="stylesheet" href="assets/css/style.css" />
-    <link rel="stylesheet" href="assets/css/nav.css" />
-    <link rel="stylesheet" href="assets/css/about.css" />
-    <link rel="stylesheet" href="assets/css/footer.css" />
-    <link rel="stylesheet" href="assets/css/chatbot.css" />
-    <link rel="stylesheet" href="assets/css/responsive.css" />
-    <link rel="stylesheet" href="assets/css/animations.css" />
+    <link rel="stylesheet" href="assets/css/style.css?v=20261203-type" />
+    <link rel="stylesheet" href="assets/css/nav.css?v=20261202-gold" />
+    <link rel="stylesheet" href="assets/css/footer.css?v=20261030-footer" />
+    <link rel="stylesheet" href="assets/css/site-chrome.css?v=20261223-lines3" />
+    <link rel="stylesheet" href="assets/css/chatbot.css?v=20261204-deploy" />
+    <link rel="stylesheet" href="assets/css/responsive.css?v=20261223-branches" />
+    <link rel="stylesheet" href="assets/css/about.css?v=20261223-board2" />
+    <link rel="stylesheet" href="assets/css/animations.css?v=20261209-steady" />
   </head>
-  <body>
+  <body class="site-chrome about-page">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
     <!-- ==================== Header / Navigation ==================== -->
-    <header class="site-header" data-site-header>
-      <nav class="site-nav container" aria-label="Primary">
-        <a href="index.html" class="site-nav__logo">
-          <img
-            src="assets/images/rbt-logo.png"
-            alt="RBT Bank, Inc. — A Rural Bank, est. 1966"
-          />
-          <span class="site-nav__logo-text">
-            <strong>RBT BANK INC.</strong>
-            <span>A Rural Bank</span>
-          </span>
+    <!-- Shared gold gradient for the line icons (all drawn on a 24x24 viewBox).
+       userSpaceOnUse so straight lines (zero-width boxes) still paint. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="hm-gold" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#c8923c" />
+        <stop offset=".45" stop-color="#ffe5a2" />
+        <stop offset=".7" stop-color="#efc771" />
+        <stop offset="1" stop-color="#b8873a" />
+      </linearGradient>
+      <linearGradient id="hm-gold-deep" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#7a5a22" />
+        <stop offset=".5" stop-color="#c39a4e" />
+        <stop offset="1" stop-color="#7a5a22" />
+      </linearGradient>
+    </defs>
+  </svg>
+  <!-- ==================== Top bar + Header ====================
+       Shared site header (2026-12-02), from the homepage redesign; styles in site-chrome.css.
+       All contact details are the real ones (see contact.html). -->
+  <div class="hm-topbar">
+    <div class="container hm-topbar__inner">
+      <p class="hm-topbar__item">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-7.58 7-12A7 7 0 0 0 5 9c0 4.42 7 12 7 12z" /><circle cx="12" cy="9" r="2.5" /></svg>
+        <span>Talisayan, Misamis Oriental<span class="hm-topbar__country">, Philippines</span></span>
+      </p>
+      <div class="hm-topbar__right">
+        <a class="hm-topbar__item" href="tel:+63885575115">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z" /></svg>
+          (088) 557-5115
         </a>
+        <a class="hm-topbar__item hm-topbar__email" href="mailto:headoffice@rbtbank.com">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 6-10 7L2 6" /></svg>
+          headoffice@rbtbank.com
+        </a>
+        <a class="hm-topbar__social" href="https://www.facebook.com/Rbtbankinc" target="_blank" rel="noopener" aria-label="RBT Bank on Facebook">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8.5V6.6c0-.9.6-1.1 1-1.1h2.6V1.6L14 1.6c-4 0-4.9 3-4.9 4.9v2H6.4v4h2.7V22H14v-9.5h3.3l.4-4H14z" /></svg>
+        </a>
+      </div>
+    </div>
+  </div>
 
-        <ul class="site-nav__links" data-nav-links>
-          <li><a href="index.html">Home</a></li>
-          <li><a href="about.html" aria-current="page">About Us</a></li>
-          <li><a href="products-services.html">Products &amp; Services</a></li>
-          <li><a href="properties.html">Properties</a></li>
-          <li><a href="careers.html">Careers</a></li>
-          <li><a href="events.html">Events</a></li>
-          <li><a href="contact.html">Contact</a></li>
-        </ul>
+  <header class="site-header hm-header" data-site-header>
+    <nav class="site-nav container" aria-label="Primary">
+      <a href="index.html" class="site-nav__logo hm-logo">
+        <img src="assets/images/shared/brand/rbt-logo.png" srcset="assets/images/sized/shared-brand/rbt-logo-96-d4b1abc4.webp 96w, assets/images/sized/shared-brand/rbt-logo-160-d4b1abc4.webp 160w" sizes="(max-width: 600px) 12vw, (max-width: 1100px) 6vw, 50px" alt="RBT Bank, Inc. — A Rural Bank, est. 1966" />
+        <!-- Lettering styled like the bank's logo artwork: Arial Black name,
+             Monotype Corsiva "A Rural Bank" indented under "BANK". -->
+        <span class="site-nav__logo-text hm-logo__text">
+          <strong>RBT BANK, INC.</strong>
+          <span>A Rural Bank</span>
+        </span>
+      </a>
 
-        <button
-          class="site-nav__toggle"
-          type="button"
-          data-nav-toggle
-          aria-label="Toggle menu"
-          aria-expanded="false"
-        >
-          <svg
-            width="26"
-            height="26"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-          >
-            <line
-              class="site-nav__toggle-line site-nav__toggle-line--top"
-              x1="3"
-              y1="6"
-              x2="21"
-              y2="6"
-            />
-            <line
-              class="site-nav__toggle-line site-nav__toggle-line--mid"
-              x1="3"
-              y1="12"
-              x2="21"
-              y2="12"
-            />
-            <line
-              class="site-nav__toggle-line site-nav__toggle-line--bottom"
-              x1="3"
-              y1="18"
-              x2="21"
-              y2="18"
-            />
-          </svg>
-        </button>
-      </nav>
-    </header>
+      <ul class="site-nav__links" data-nav-links>
+        <li><a href="index.html">Home</a></li>
+        <li class="hm-nav__has-menu">
+          <a href="about.html" aria-current="page">About Us
+            <svg class="hm-nav__chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+          </a>
+          <ul class="hm-nav__menu">
+            <li><a href="about.html#our-story">Our Story</a></li>
+            <li><a href="about.html#mission-vision">Mission &amp; Vision</a></li>
+            <li><a href="about.html#core-values">Core Values</a></li>
+            <li><a href="about.html#board">Board of Directors</a></li>
+          </ul>
+        </li>
+        <li class="hm-nav__has-menu">
+          <a href="products-services.html">Products &amp; Services
+            <svg class="hm-nav__chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+          </a>
+          <ul class="hm-nav__menu">
+            <li><a href="products-services.html#deposit-products">Deposit Products</a></li>
+            <li><a href="products-services.html#loan-products">Loan Products</a></li>
+            <li><a href="products-services.html#digital-services">Digital &amp; Payment Services</a></li>
+            <li><a href="products-services.html#other-services">Other Services</a></li>
+          </ul>
+        </li>
+        <li><a href="properties.html">Properties</a></li>
+        <li class="hm-nav__has-menu">
+          <a href="careers.html">Careers
+            <svg class="hm-nav__chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+          </a>
+          <ul class="hm-nav__menu">
+            <li><a href="careers.html#why-join">Why Join RBT Bank</a></li>
+            <li><a href="careers.html#open-positions">Open Positions</a></li>
+            <li><a href="careers.html#apply">How to Apply</a></li>
+          </ul>
+        </li>
+        <li class="hm-nav__has-menu">
+          <a href="events.html">Events
+            <svg class="hm-nav__chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+          </a>
+          <ul class="hm-nav__menu">
+            <li><a href="events.html#highlights">Event Highlights</a></li>
+            <li><a href="events.html#timeline">Timeline of Events</a></li>
+            <li><a href="event-highlights.html">All Highlights</a></li>
+          </ul>
+        </li>
+        <li class="hm-nav__has-menu">
+          <a href="contact.html">Contact
+            <svg class="hm-nav__chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+          </a>
+          <ul class="hm-nav__menu">
+            <li><a href="contact.html#get-in-touch">Get in Touch</a></li>
+            <li><a href="contact.html#consumer-assistance">Customer Assistance</a></li>
+            <li><a href="contact.html#branches">Our Branches</a></li>
+            <li><a href="contact.html#branch-map">Branch Map</a></li>
+          </ul>
+        </li>
+      </ul>
 
-    <main>
+      <button class="site-nav__toggle" type="button" data-nav-toggle aria-label="Open menu" aria-expanded="false">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round">
+          <line class="site-nav__toggle-line site-nav__toggle-line--top" x1="3" y1="6" x2="21" y2="6" />
+          <line class="site-nav__toggle-line site-nav__toggle-line--mid" x1="3" y1="12" x2="21" y2="12" />
+          <line class="site-nav__toggle-line site-nav__toggle-line--bottom" x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+    </nav>
+  </header>
+
+    <main id="main-content" tabindex="-1">
       <!-- ==================== About Hero ==================== -->
       <section class="about-hero">
-        <img
-          src="assets/images/about/newold-hero.jpg"
-          alt="RBT Bank, Inc. then and now — from the original Rural Bank of Talisayan building to today's main branch"
-          class="about-hero__bg"
-        />
+        <!-- Photo with the page ribbon lying on the one drawn in it. The
+             ribbon is inside the hero here (other pages have it after), so
+             phones can show the text below both. See the end of about.css. -->
+        <div class="about-hero__media">
+          <img fetchpriority="high"
+            src="assets/images/about/Sunset%20Bank%20Building%20Over%20Coastal%20Horizon.png" srcset="assets/images/sized/about/sunset-bank-building-over-coastal-horizon-640-54437dbb.jpg 640w, assets/images/sized/about/sunset-bank-building-over-coastal-horizon-900-54437dbb.jpg 900w, assets/images/sized/about/sunset-bank-building-over-coastal-horizon-1200-54437dbb.jpg 1200w, assets/images/sized/about/sunset-bank-building-over-coastal-horizon-1600-54437dbb.jpg 1600w, assets/images/sized/about/sunset-bank-building-over-coastal-horizon-2048-54437dbb.jpg 2048w" sizes="100vw"
+            alt="RBT Bank's red-and-cream main building at sunset, overlooking the bay and a green island"
+            class="about-hero__bg"
+            width="2048"
+            height="768"
+          />
+          <div class="page-ribbon" aria-hidden="true">
+            <svg class="page-ribbon__art" viewBox="0 0 1440 120" preserveAspectRatio="none" focusable="false">
+              <defs>
+                <linearGradient id="pg-ribbon-gold" x1="0" y1="0" x2="1440" y2="0" gradientUnits="userSpaceOnUse">
+                  <stop offset="0" stop-color="#a97c36" />
+                  <stop offset="0.22" stop-color="#e6c983" />
+                  <stop offset="0.45" stop-color="#c39a52" />
+                  <stop offset="0.7" stop-color="#f3dfa8" />
+                  <stop offset="0.88" stop-color="#d1ad66" />
+                  <stop offset="1" stop-color="#9f7432" />
+                </linearGradient>
+                <linearGradient id="pg-ribbon-wedge" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#0a1f38" />
+                  <stop offset="1" stop-color="#14365c" />
+                </linearGradient>
+              </defs>
+              <path d="M0 78 C120 66 240 56 337 57 C480 58 620 80 741 84 C820 87 870 90 910 90 C1150 88 1330 50 1440 3 L1440 120 L0 120 Z" fill="url(#pg-ribbon-gold)" />
+              <path d="M944 100 C1150 96 1330 60 1440 24 L1440 57 C1300 80 1120 98 944 100 Z" fill="url(#pg-ribbon-wedge)" />
+              <path d="M0 78 C120 66 240 56 337 57 C480 58 620 80 741 84 C820 87 870 90 910 90 C1150 88 1330 50 1440 3" fill="none" stroke="#fff4d2" stroke-opacity="0.8" stroke-width="1.2" vector-effect="non-scaling-stroke" />
+              <path d="M0 108 C120 96 240 80 337 78 C480 76 620 90 741 93 C860 96 940 108 1011 111 C1180 116 1330 92 1440 63 L1440 120 L0 120 Z" fill="#f6f4ef" />
+              <path d="M0 108 C120 96 240 80 337 78 C480 76 620 90 741 93 C860 96 940 108 1011 111 C1180 116 1330 92 1440 63" fill="none" stroke="#8a6526" stroke-opacity="0.35" stroke-width="1" vector-effect="non-scaling-stroke" />
+            </svg>
+          </div>
+        </div>
         <div class="about-hero__overlay" aria-hidden="true"></div>
 
-        <div class="container about-hero__content" data-aos="fade-up">
-          <h1 class="about-hero__title">About Us</h1>
+        <div class="container about-hero__content">
+          <h1 class="about-hero__title"><span class="about-hero__title-lead">About</span> Us</h1>
           <span class="about-hero__rule" aria-hidden="true"></span>
           <p class="about-hero__body">
             <strong>RBT Bank (formerly Rural Bank of Talisayan)</strong>
@@ -180,7 +260,7 @@
                 <path d="M9 21v-4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v4" />
               </svg>
               <div>
-                <div class="about-hero__stat-value">12</div>
+                <div class="about-hero__stat-value">13</div>
                 <p class="about-hero__stat-label">Offices &amp; Branches</p>
                 <p class="about-hero__stat-caption">Across strategic locations</p>
               </div>
@@ -206,7 +286,7 @@
       </section>
 
       <!-- ==================== Our History ==================== -->
-      <section class="about-history">
+      <section id="our-story" class="about-history">
         <div class="container">
           <div class="section-heading section-heading--center" data-aos="fade-up">
             <span class="section-eyebrow">Our History</span>
@@ -224,8 +304,8 @@
                 <h3>Sustaining Stage <span>(1966–1975)</span></h3>
                 <div class="about-history__card-body">
                   <div class="about-history__thumb">
-                    <img
-                      src="assets/images/about/IMG_7651.jpg"
+                    <img loading="lazy" decoding="async"
+                      src="assets/images/about/IMG_7651.jpg" srcset="assets/images/sized/about/img-7651-256-fa1c6c3b.webp 256w, assets/images/sized/about/img-7651-400-fa1c6c3b.webp 400w, assets/images/sized/about/img-7651-640-fa1c6c3b.webp 640w, assets/images/sized/about/img-7651-900-fa1c6c3b.webp 900w" sizes="(max-width: 600px) 36vw, (max-width: 1100px) 36vw, 275px"
                       alt="RBT Bank (formerly Rural Bank of Talisayan) staff receiving a Central Bank of the Philippines plaque of merit"
                     />
                   </div>
@@ -245,8 +325,8 @@
                 <h3>Survival Stage <span>(1976–1985)</span></h3>
                 <div class="about-history__card-body">
                   <div class="about-history__thumb about-history__thumb--contain">
-                    <img
-                      src="assets/images/about/IMG_7652.jpg"
+                    <img loading="lazy" decoding="async"
+                      src="assets/images/about/IMG_7652.jpg" srcset="assets/images/sized/about/img-7652-256-969ce411.webp 256w, assets/images/sized/about/img-7652-400-969ce411.webp 400w, assets/images/sized/about/img-7652-640-969ce411.webp 640w, assets/images/sized/about/img-7652-900-969ce411.webp 900w" sizes="(max-width: 600px) 38vw, (max-width: 1100px) 38vw, 292px"
                       alt="RBT Bank staff presenting the bank's financial position, June 1979"
                     />
                   </div>
@@ -265,8 +345,8 @@
                 <h3>Innovative Stage <span>(1986–1995)</span></h3>
                 <div class="about-history__card-body">
                   <div class="about-history__thumb">
-                    <img
-                      src="assets/images/about/IMG_7666.jpg"
+                    <img loading="lazy" decoding="async"
+                      src="assets/images/about/IMG_7666.jpg" srcset="assets/images/sized/about/img-7666-256-c1a624fb.webp 256w, assets/images/sized/about/img-7666-400-c1a624fb.webp 400w, assets/images/sized/about/img-7666-640-c1a624fb.webp 640w, assets/images/sized/about/img-7666-900-c1a624fb.webp 900w" sizes="(max-width: 600px) 39vw, (max-width: 1100px) 39vw, 298px"
                       alt="RBT Bank officers and staff group photo"
                     />
                   </div>
@@ -286,8 +366,8 @@
                 <h3>Expansion Stage <span>(1996–2005)</span></h3>
                 <div class="about-history__card-body">
                   <div class="about-history__thumb">
-                    <img
-                      src="assets/images/about/IMG_7662.jpg"
+                    <img loading="lazy" decoding="async"
+                      src="assets/images/about/IMG_7662.jpg" srcset="assets/images/sized/about/img-7662-256-ffb789d8.webp 256w, assets/images/sized/about/img-7662-400-ffb789d8.webp 400w, assets/images/sized/about/img-7662-640-ffb789d8.webp 640w, assets/images/sized/about/img-7662-900-ffb789d8.webp 900w" sizes="(max-width: 600px) 37vw, (max-width: 1100px) 36vw, 280px"
                       alt="Ribbon cutting at the opening of the Salay Branch, October 10, 2002"
                     />
                   </div>
@@ -314,8 +394,8 @@
                     resources.
                   </p>
                   <div class="about-history__thumb">
-                    <img
-                      src="assets/images/about/img20260226_15155592.png"
+                    <img loading="lazy" decoding="async"
+                      src="assets/images/about/img20260226_15155592.webp" srcset="assets/images/sized/about/img20260226-15155592-256-bf43df68.jpg 256w, assets/images/sized/about/img20260226-15155592-400-bf43df68.jpg 400w, assets/images/sized/about/img20260226-15155592-640-bf43df68.webp 640w, assets/images/sized/about/img20260226-15155592-950-bf43df68.webp 950w" sizes="(max-width: 600px) 37vw, (max-width: 1100px) 41vw, 314px"
                       alt="RBT Bank staff group photo in front of the Talisayan branch"
                     />
                   </div>
@@ -327,7 +407,19 @@
       </section>
 
       <!-- ==================== Mission & Vision ==================== -->
-      <section class="about-mission">
+      <section id="mission-vision" class="about-mission">
+        <!-- gold gradient for the Mission/Vision line icons (2026-12-09) -->
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="about-gold" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#c8923c" />
+              <stop offset="0.3" stop-color="#efc771" />
+              <stop offset="0.5" stop-color="#ffe5a2" />
+              <stop offset="0.72" stop-color="#f0c46a" />
+              <stop offset="1" stop-color="#c8923c" />
+            </linearGradient>
+          </defs>
+        </svg>
         <div class="container">
           <div class="about-mission__card" data-aos="fade-up">
             <div class="about-mission__col">
@@ -364,9 +456,7 @@
                 </span>
                 <p>
                   A strong and leading bank that creates a difference by
-                  adding value to its stakeholders and the communities it
-                  serves — enabling every Filipino to achieve financial
-                  stability and growth.
+                  adding value to its stakeholders and the communities.
                 </p>
               </div>
             </div>
@@ -375,7 +465,7 @@
       </section>
 
       <!-- ==================== Our Core Values ==================== -->
-      <section class="about-values">
+      <section id="core-values" class="about-values">
         <div class="about-values__header">
           <div class="container section-heading section-heading--center" data-aos="fade-up">
             <span class="section-eyebrow">Core Values</span>
@@ -397,10 +487,10 @@
                 </svg>
               </span>
               <div>
-                <h3>God Fearing</h3>
+                <h3>God fearing</h3>
                 <p>
-                  God centered; an institution that respects and reveres God
-                  in all its decisions and actions.
+                  God centered; an institution that respects and reveres
+                  God.
                 </p>
               </div>
             </div>
@@ -415,7 +505,7 @@
               <div>
                 <h3>Excellence</h3>
                 <p>
-                  Giving the best in everything we do — better than before,
+                  Giving the best in everything we do; better than before,
                   better than others and better than expected.
                 </p>
               </div>
@@ -431,8 +521,7 @@
               <div>
                 <h3>Accountability</h3>
                 <p>
-                  Being responsible to one's actions and decisions at all
-                  levels of the organization.
+                  Being responsible to one’s action.
                 </p>
               </div>
             </div>
@@ -447,8 +536,8 @@
               <div>
                 <h3>Commitment</h3>
                 <p>
-                  Dedication towards work; ability to sacrifice personal
-                  comfort for the common good.
+                  Dedication towards work/assignments; ability to sacrifice
+                  personal comfort for the common good.
                 </p>
               </div>
             </div>
@@ -467,7 +556,7 @@
                 <h3>Integrity</h3>
                 <p>
                   Having a sense of honesty and truthfulness; upholding
-                  trustworthiness in every transaction.
+                  trustworthiness.
                 </p>
               </div>
             </div>
@@ -475,15 +564,16 @@
             <div class="about-value" data-aos="fade-up" data-aos-delay="50">
               <span class="about-value__icon" aria-hidden="true">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="12" cy="12" r="9" />
-                  <path d="M12 7v10M9.5 9.5a2.5 2.5 0 0 1 2.5-1c1.4 0 2.5.9 2.5 2s-1 1.5-2.5 2-2.5.9-2.5 2 1.1 2 2.5 2a2.5 2.5 0 0 0 2.5-1" />
+                  <path d="M11 17h3v2a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-3a3.16 3.16 0 0 0 2-2h1a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1h-1a5 5 0 0 0-2-4V3a4 4 0 0 0-3.2 1.6l-.3.4H11a6 6 0 0 0-6 6v1a5 5 0 0 0 2 4v3a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1z" />
+                  <path d="M16 10h.01" />
+                  <path d="M2 8v1a2 2 0 0 0 2 2h1" />
                 </svg>
               </span>
               <div>
                 <h3>Thrift</h3>
                 <p>
                   Cost effectiveness; living within our means; efficient
-                  utilization of the company's resources.
+                  utilization of company’s resources.
                 </p>
               </div>
             </div>
@@ -499,8 +589,8 @@
               <div>
                 <h3>Professionalism</h3>
                 <p>
-                  Culture of people who take pride in their work; espouse
-                  productivity, transparency and ethical practices.
+                  Culture of people who takes pride in our work; espouses
+                  productivity, transparency and ethical business practices.
                 </p>
               </div>
             </div>
@@ -517,8 +607,7 @@
               <div>
                 <h3>Teamwork</h3>
                 <p>
-                  Unity of purpose; working together as one to achieve
-                  success and serve our clients.
+                  Unity of purpose; working together to succeed.
                 </p>
               </div>
             </div>
@@ -532,8 +621,8 @@
               <div>
                 <h3>Creativity</h3>
                 <p>
-                  Ability to think outside of the box; innovating to delight
-                  our customers with new solutions.
+                  Ability to think “outside of the box”; innovating to
+                  delight our customers.
                 </p>
               </div>
             </div>
@@ -547,8 +636,8 @@
               <div>
                 <h3>Responsiveness</h3>
                 <p>
-                  Prompt response and awareness to the needs of clients in
-                  the ever-changing environment.
+                  Prompt response &amp; awareness to the needs of our
+                  clients/organization in the ever changing environment.
                 </p>
               </div>
             </div>
@@ -557,23 +646,66 @@
       </section>
 
       <!-- ==================== Board of Directors ==================== -->
-      <section class="about-board">
-        <div class="container">
+      <section id="board" class="about-board">
+        <div class="about-board__banner">
+          <img loading="lazy"
+            class="about-board__banner-image"
+            src="assets/images/about/12.png" srcset="assets/images/sized/about/12-640-53207e79.webp 640w, assets/images/sized/about/12-900-53207e79.webp 900w, assets/images/sized/about/12-1200-53207e79.webp 1200w, assets/images/sized/about/12-1600-53207e79.webp 1600w, assets/images/sized/about/12-2048-53207e79.webp 2048w" sizes="100vw"
+            alt="RBT Bank boardroom with a long meeting table and the bank's name on the wall"
+            width="2048"
+            height="768"
+            decoding="async"
+          />
+          <div class="about-board__banner-content">
+            <h2>Board of <span>Directors</span></h2>
+            <span class="about-board__banner-rule" aria-hidden="true"></span>
+            <p>Leadership. Integrity. Stewardship.</p>
+          </div>
+          <svg class="about-board__wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <!-- the same gold as the gold buttons, repeated along the wave
+                   (matches the homepage Events/Apply ribbon) -->
+              <linearGradient id="board-wave-gold" x1="0" y1="0" x2="1440" y2="0" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#c8923c" />
+                <stop offset=".1" stop-color="#efc771" />
+                <stop offset=".2" stop-color="#ffe5a2" />
+                <stop offset=".3" stop-color="#f0c46a" />
+                <stop offset=".42" stop-color="#c8923c" />
+                <stop offset=".52" stop-color="#efc771" />
+                <stop offset=".62" stop-color="#ffe5a2" />
+                <stop offset=".72" stop-color="#f0c46a" />
+                <stop offset=".82" stop-color="#c8923c" />
+                <stop offset=".91" stop-color="#ffe5a2" />
+                <stop offset="1" stop-color="#d6a047" />
+              </linearGradient>
+              <linearGradient id="board-wave-sheen" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#ffe5a2" stop-opacity=".35" />
+                <stop offset=".45" stop-color="#ffe5a2" stop-opacity="0" />
+                <stop offset="1" stop-color="#5a3e14" stop-opacity=".35" />
+              </linearGradient>
+            </defs>
+            <!-- section colour below the gold ribbon -->
+            <path d="M0,72 C245,-15 465,22 690,73 C940,126 1180,134 1440,70 L1440,120 L0,120 Z"></path>
+            <!-- gold ribbon along the wave: hairline at the left, widening to the right -->
+            <path class="about-board__wave-gold" d="M0,72 C245,-20 465,14 690,62 C940,116 1180,126 1440,54 L1440,70 C1180,134 940,126 690,73 C465,22 245,-15 0,72 Z" fill="url(#board-wave-gold)" />
+            <path class="about-board__wave-gold" d="M0,72 C245,-20 465,14 690,62 C940,116 1180,126 1440,54 L1440,70 C1180,134 940,126 690,73 C465,22 245,-15 0,72 Z" fill="url(#board-wave-sheen)" />
+            <path class="about-board__wave-line" d="M0,72 C245,-20 465,14 690,62 C940,116 1180,126 1440,54" stroke="#ffe5a2" stroke-opacity=".9" stroke-width="1.4" />
+            <path class="about-board__wave-line" d="M0,72 C245,-15 465,22 690,73 C940,126 1180,134 1440,70" stroke="#7a5418" stroke-opacity=".6" stroke-width="1.2" />
+          </svg>
+        </div>
+
+        <div class="container about-board__people">
           <div class="section-heading section-heading--center" data-aos="fade-up">
-            <span class="section-eyebrow">Board of Directors</span>
             <h2>Driving our vision forward</h2>
             <p>
-              Guided by wisdom, integrity, and a shared commitment to our
-              communities, our Board of Directors provides strategic
-              leadership and sound governance to ensure the continued
-              stability of the bank.
+              The visionary leaders guiding RBT Bank towards continued
+              excellence.
             </p>
-            <span class="section-heading__rule" aria-hidden="true"></span>
           </div>
 
           <div class="about-board__chair" data-aos="fade-up">
             <div class="about-board__card about-board__card--chair">
-              <img class="about-board__avatar" src="assets/images/BOD/BELTRAN,%20C.png" alt="Christopher C. Beltran" />
+              <img loading="lazy" decoding="async" class="about-board__avatar" src="assets/images/about/board/BELTRAN,%20C.webp" alt="Christopher C. Beltran" />
               <div>
                 <h3>Christopher C. Beltran</h3>
                 <p>Chairman</p>
@@ -583,42 +715,42 @@
 
           <div class="about-board__grid" data-aos="fade-up">
             <div class="about-board__card">
-              <img class="about-board__avatar" src="assets/images/BOD/BELTRAN,%20J.png" alt="Jonathan C. Beltran" />
+              <img loading="lazy" decoding="async" class="about-board__avatar" src="assets/images/about/board/BELTRAN,%20J.webp" alt="Jonathan C. Beltran" />
               <div>
                 <h3>Jonathan C. Beltran</h3>
                 <p>Vice-Chairman</p>
               </div>
             </div>
             <div class="about-board__card">
-              <img class="about-board__avatar" src="assets/images/BOD/MAGALLANES.png" alt="Cesar G. Magallanes" />
+              <img loading="lazy" decoding="async" class="about-board__avatar" src="assets/images/about/board/MAGALLANES-portrait.webp" srcset="assets/images/sized/about-board/magallanes-portrait-160-47ed6b9a.webp 160w, assets/images/sized/about-board/magallanes-portrait-256-47ed6b9a.webp 256w, assets/images/sized/about-board/magallanes-portrait-400-47ed6b9a.webp 400w" sizes="(max-width: 600px) 24vw, (max-width: 1100px) 15vw, 116px" alt="Cesar G. Magallanes" />
               <div>
                 <h3>Cesar G. Magallanes</h3>
                 <p>Director / President / CEO</p>
               </div>
             </div>
             <div class="about-board__card">
-              <img class="about-board__avatar" src="assets/images/BOD/SIR%20WAP.jpg" alt="Wilner A. Palacios" />
+              <img loading="lazy" decoding="async" class="about-board__avatar" src="assets/images/about/board/WAP.png" srcset="assets/images/sized/about-board/wap-160-284830e7.webp 160w, assets/images/sized/about-board/wap-256-284830e7.webp 256w, assets/images/sized/about-board/wap-400-284830e7.webp 400w" sizes="(max-width: 600px) 24vw, (max-width: 1100px) 15vw, 116px" alt="Wilner A. Palacios" />
               <div>
                 <h3>Wilner A. Palacios</h3>
                 <p>Director</p>
               </div>
             </div>
             <div class="about-board__card">
-              <img class="about-board__avatar" src="assets/images/BOD/BELTRAN,%20A.png" alt="Alexander Christoph P. Beltran" />
+              <img loading="lazy" decoding="async" class="about-board__avatar" src="assets/images/about/board/BELTRAN,%20A.webp" srcset="assets/images/sized/about-board/beltran-a-160-8fcf9f00.webp 160w, assets/images/sized/about-board/beltran-a-256-8fcf9f00.webp 256w, assets/images/sized/about-board/beltran-a-400-8fcf9f00.webp 400w" sizes="(max-width: 600px) 24vw, (max-width: 1100px) 15vw, 116px" alt="Alexander Christoph P. Beltran" />
               <div>
                 <h3>Alexander Christoph P. Beltran</h3>
                 <p>Director</p>
               </div>
             </div>
             <div class="about-board__card">
-              <img class="about-board__avatar" src="assets/images/BOD/CHIONG.png" alt="Alonzo T. Chiong" />
+              <img loading="lazy" decoding="async" class="about-board__avatar" src="assets/images/about/board/CHIONG.webp" alt="Alonzo T. Chiong" />
               <div>
                 <h3>Alonzo T. Chiong</h3>
                 <p>Director</p>
               </div>
             </div>
             <div class="about-board__card">
-              <img class="about-board__avatar" src="assets/images/BOD/KU.png" alt="Francis U. Ku" />
+              <img loading="lazy" decoding="async" class="about-board__avatar" src="assets/images/about/board/KU.webp" alt="Francis U. Ku" />
               <div>
                 <h3>Francis U. Ku</h3>
                 <p>Independent Director</p>
@@ -629,141 +761,73 @@
       </section>
     </main>
 
-    <!-- ==================== Footer ==================== -->
-    <footer class="site-footer">
-      <div class="container site-footer__top">
-        <div class="site-footer__col">
-          <div class="site-footer__brand">
-            <img
-              src="assets/images/rbt-logo.png"
-              alt="RBT Bank, Inc. — A Rural Bank, est. 1966"
-              class="site-footer__seal"
-            />
-            <div>
-              <h4 class="site-footer__brand-name">RBT BANK INC., A Rural Bank</h4>
-              <p class="site-footer__tagline">We are blessed to bless</p>
-            </div>
-          </div>
-          <p>
-            RBT BANK INC., A Rural Bank is regulated by the Bangko Sentral ng
-            Pilipinas.
-            <a href="https://www.bsp.gov.ph" target="_blank" rel="noopener"
-              >https://www.bsp.gov.ph</a
-            >
-          </p>
-          <span class="site-footer__rule" aria-hidden="true"></span>
-          <p>
-            For concerns, please reach us through any of the channels listed in
-            the <a href="contact.html">RBT BANK</a> page
-          </p>
-          <a href="contact.html" class="btn btn--primary site-footer__contact-btn">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M4 13a8 8 0 0 1 16 0" />
-              <rect x="2" y="13" width="5" height="7" rx="1.5" />
-              <rect x="17" y="13" width="5" height="7" rx="1.5" />
-              <path d="M20 20v1a2 2 0 0 1-2 2h-4" />
-            </svg>
-            Contact Us <span aria-hidden="true">&gt;</span>
+    <!-- ==================== Footer ====================
+       Shared site footer (2026-12-02); styles in site-chrome.css. The BSP regulatory statement,
+       BSP consumer-assistance contacts and the PDIC line are required
+       disclosures: keep them visible at every screen size. -->
+  <footer class="hm-footer">
+    <div class="container hm-footer__top">
+      <div class="hm-footer__brand-col">
+        <a href="index.html" class="hm-footer__brand" aria-label="RBT Bank Inc., A Rural Bank, home">
+          <img loading="lazy" decoding="async" width="756" height="215" src="assets/images/shared/brand/logo-footer-white.webp" srcset="assets/images/sized/shared-brand/logo-footer-white-400-ae268bc6.webp 400w, assets/images/sized/shared-brand/logo-footer-white-640-ae268bc6.webp 640w, assets/images/shared/brand/logo-footer-white.webp 756w" sizes="(max-width: 600px) 70vw, (max-width: 1100px) 35vw, 268px" alt="RBT Bank Inc. — A Rural Bank, est. 1966" />
+        </a>
+        <p>RBT BANK INC., A Rural Bank is regulated by the Bangko Sentral ng Pilipinas (<a href="https://www.bsp.gov.ph" target="_blank" rel="noopener">www.bsp.gov.ph</a>). Deposits are insured by PDIC up to ₱1 Million per depositor.</p>
+        <p class="hm-footer__small">BSP Consumer Assistance: <a href="tel:+63253062584">(02) 5306-2584</a> · <a href="mailto:consumeraffairs@bsp.gov.ph">consumeraffairs@bsp.gov.ph</a> · <a href="https://m.me/BangkoSentralngPilipinas/" target="_blank" rel="noopener">BSP Online Buddy (Messenger)</a></p>
+        <p class="hm-footer__office">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-7.58 7-12A7 7 0 0 0 5 9c0 4.42 7 12 7 12z" /><circle cx="12" cy="9" r="2.5" /></svg>
+          <span><strong>Head Office</strong>Rizal St., Poblacion, Talisayan,<br />Misamis Oriental 9012</span>
+        </p>
+        <a href="contact.html" class="btn btn--gold hm-footer__contact">Contact Us <span aria-hidden="true">›</span></a>
+      </div>
+
+      <nav class="hm-footer__col" aria-label="Quick links">
+        <h2 class="hm-footer__heading">Quick Links</h2>
+        <ul class="hm-footer__links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="products-services.html">Products &amp; Services</a></li>
+          <li><a href="properties.html">Properties</a></li>
+          <li><a href="careers.html">Careers</a></li>
+          <li><a href="events.html">Events</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="hm-footer__col">
+        <h2 class="hm-footer__heading">Follow Us</h2>
+        <div class="hm-footer__social">
+          <a class="hm-footer__fb" href="https://www.facebook.com/Rbtbankinc" target="_blank" rel="noopener" aria-label="RBT Bank on Facebook">
+            <svg width="36" height="36" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff" /><path fill="#0866FF" d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z" /></svg>
           </a>
         </div>
-
-        <div class="site-footer__divider" aria-hidden="true"></div>
-
-        <div class="site-footer__col">
-          <h5>Quick Links</h5>
-          <span class="site-footer__rule" aria-hidden="true"></span>
-          <ul class="site-footer__links">
-            <li>
-              <a href="products-services.html">
-                Products &amp; Services
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
-              </a>
-            </li>
-            <li>
-              <a href="properties.html">
-                Properties
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
-              </a>
-            </li>
-            <li>
-              <a href="index.html#apply-online">
-                Apply for a loan online
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
-              </a>
-            </li>
-            <li>
-              <a href="careers.html">
-                Careers
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
-              </a>
-            </li>
-            <li>
-              <a href="events.html">
-                Events
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
-              </a>
-            </li>
-          </ul>
-        </div>
-
-        <div class="site-footer__divider" aria-hidden="true"></div>
-
-        <div class="site-footer__col">
-          <h5>Follow Us</h5>
-          <span class="site-footer__rule" aria-hidden="true"></span>
-          <div class="site-footer__social">
-            <a href="https://www.facebook.com/Rbtbankinc" target="_blank" rel="noopener" aria-label="Facebook">
-              <img
-                src="assets/icons/favebook.webp"
-                alt=""
-                class="site-footer__social-icon"
-              />
-              RBT BANK INC., A Rural Bank
-            </a>
-          </div>
-
-          <span class="site-footer__col-divider" aria-hidden="true"></span>
-
-          <h5>Regulated &amp; Insured By:</h5>
-          <span class="site-footer__rule" aria-hidden="true"></span>
-          <div class="site-footer__badges">
-            <figure>
-              <img
-                src="assets/images/bsp-logonew.png"
-                alt="Bangko Sentral ng Pilipinas"
-              />
-              <figcaption>Bangko Sentral ng Pilipinas</figcaption>
-            </figure>
-            <figure class="site-footer__badge--dpo">
-              <img
-                src="assets/images/dpo%20logo.png"
-                alt="National Privacy Commission — DPO/DPS Registered"
-              />
-              <figcaption>DPO/DPS Registered</figcaption>
-            </figure>
-            <figure>
-              <img
-                src="assets/images/pdic%20logo.png"
-                alt="PDIC — deposits insured up to ₱1 Million per depositor"
-              />
-              <figcaption>Deposits insured by PDIC</figcaption>
-            </figure>
-            <p class="site-footer__pdic-desc">Deposits are insured by PDIC up to ₱1 Million per depositor.</p>
-          </div>
+        <h2 class="hm-footer__heading">Regulated &amp; Insured By</h2>
+        <div class="hm-footer__badges">
+          <figure>
+            <img loading="lazy" decoding="async" width="512" height="511" src="assets/images/shared/badges/bsp-logonew.webp" srcset="assets/images/sized/shared-badges/bsp-logonew-96-86f9b2a3.webp 96w, assets/images/sized/shared-badges/bsp-logonew-160-86f9b2a3.webp 160w, assets/images/sized/shared-badges/bsp-logonew-256-86f9b2a3.webp 256w" sizes="(max-width: 600px) 15vw, (max-width: 1100px) 8vw, 56px" alt="Bangko Sentral ng Pilipinas" />
+            <figcaption>Bangko Sentral ng Pilipinas</figcaption>
+          </figure>
+          <figure>
+            <img loading="lazy" decoding="async" width="1867" height="1998" src="assets/images/shared/badges/pdic%20logo.webp" srcset="assets/images/sized/shared-badges/pdic-logo-96-ff99f911.webp 96w, assets/images/sized/shared-badges/pdic-logo-160-ff99f911.webp 160w, assets/images/sized/shared-badges/pdic-logo-256-ff99f911.webp 256w" sizes="(max-width: 600px) 14vw, (max-width: 1100px) 7vw, 52px" alt="PDIC — deposits insured up to ₱1 Million per depositor" />
+            <figcaption>Philippine Deposit Insurance Corporation</figcaption>
+          </figure>
+          <figure>
+            <img loading="lazy" decoding="async" width="450" height="839" src="assets/images/shared/badges/dpo-badge.webp" srcset="assets/images/sized/shared-badges/dpo-badge-96-c52aa497.webp 96w, assets/images/sized/shared-badges/dpo-badge-160-c52aa497.webp 160w" sizes="(max-width: 600px) 8vw, (max-width: 1100px) 4vw, 30px" alt="National Privacy Commission — DPO/DPS Registered" />
+            <figcaption>DPO/DPS Registered</figcaption>
+          </figure>
         </div>
       </div>
+    </div>
 
-      <div class="container site-footer__bottom">
-        <p>&copy; 2026 RBT Bank Inc. All rights reserved.</p>
-        <div class="site-footer__legal">
-          <a href="privacy-policy.html">Privacy Policy</a>
-          <span aria-hidden="true">|</span>
-          <a href="terms-conditions.html">Terms &amp; Conditions</a>
-          <span aria-hidden="true">|</span>
-          <a href="sitemap.html">Sitemap</a>
-        </div>
+    <div class="container hm-footer__bottom">
+      <p>&copy; 2026 RBT Bank, Inc. All Rights Reserved.</p>
+      <div class="hm-footer__legal">
+        <a href="contact.html#consumer-assistance">Customer Assistance</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms-conditions.html">Terms &amp; Conditions</a>
+        <a href="sitemap.html">Sitemap</a>
       </div>
-    </footer>
+    </div>
+  </footer>
 
     <button
       type="button"
@@ -837,10 +901,17 @@
       </div>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
-
-    <script src="assets/js/main.js"></script>
-    <script src="assets/js/chatbot.js"></script>
-    <script src="assets/js/animations.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js" defer></script>
+    <script src="assets/js/main.js?v=20261228-blu" defer></script>
+    <script src="assets/js/chatbot.js?v=20261228-surigao" defer></script>
+    <script src="assets/js/about-history-light.js?v=20261210-middle" defer></script>
+    <!-- The scroll films (about-story.js for the history, about-board-story.js
+         for the Board of Directors) were switched off on 2026-10-30 at the
+         user's request: less motion, and the whole board shown together
+         instead of one director at a time. Both sections now use the normal
+         one-time fade from animations.js. -->
+    <script src="assets/js/animations.js?v=20261209-steady" defer></script>
   </body>
 </html>

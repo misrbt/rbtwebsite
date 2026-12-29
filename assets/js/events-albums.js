@@ -9,6 +9,8 @@
 
    "Learn more" opens the album in a fullscreen viewer: one photo at a time,
    stepped through with the on-screen controls, arrow keys, or a swipe.
+   (Event Highlights don't use this viewer: since 2026-10-30 each highlight
+   has its own page, built by scripts/build_highlight_pages.py.)
    ========================================================================== */
 
 (function () {
@@ -36,19 +38,31 @@
     const VISIBLE_DEPTH = 2;
     let index = 0;
 
-    const dots = slides.map((slide, i) => {
+    /* One button per year. A year with two albums (2023) shares a
+       button: the first press opens its first album, the next press the other. */
+    const years = [];
+    slides.forEach((slide, i) => {
       const card = slide.querySelector("[data-album]");
       const year = card ? card.dataset.albumYear : String(i + 1);
       const place = card ? card.dataset.albumPlace : "";
+      let group = years.find((g) => g.year === year);
+      if (!group) years.push((group = { year, places: [], albums: [] }));
+      group.albums.push(i);
+      if (place) group.places.push(place);
+    });
 
+    const dots = years.map(({ year, places, albums }) => {
       const dot = document.createElement("button");
       dot.type = "button";
       dot.className = "events-albums__dot";
       dot.setAttribute("role", "tab");
-      dot.setAttribute("aria-label", place ? year + " — " + place : year);
+      dot.setAttribute("aria-label", places.length ? year + " — " + places.join(" / ") : year);
       dot.setAttribute("aria-selected", "false");
       dot.textContent = year;
-      dot.addEventListener("click", () => setIndex(i));
+      dot.addEventListener("click", () => {
+        const at = albums.indexOf(index); // -1 when another year is showing
+        setIndex(albums[(at + 1) % albums.length]);
+      });
 
       if (dotsWrap) dotsWrap.appendChild(dot);
       return dot;
@@ -89,7 +103,7 @@
       });
 
       dots.forEach((dot, i) => {
-        const active = i === index;
+        const active = years[i].albums.includes(index);
         dot.classList.toggle("is-active", active);
         dot.setAttribute("aria-selected", String(active));
       });
@@ -99,13 +113,18 @@
     if (prevBtn) prevBtn.addEventListener("click", () => setIndex(index - 1));
     if (nextBtn) nextBtn.addEventListener("click", () => setIndex(index + 1));
 
-    /* Clicking an off-centre album brings it to the front rather than
-       opening it — one tap to look at it, another to open it. */
+    /* "Learn more" opens its album on any visible card, not just the centre
+       one (user request); the card also moves to the centre behind the viewer.
+       Clicking anywhere else on an off-centre card only brings it forward. */
     slides.forEach((slide, i) => {
       slide.addEventListener(
         "click",
         (e) => {
           if (i === index) return;
+          if (e.target.closest("[data-album-open]")) {
+            setIndex(i);
+            return;
+          }
           e.preventDefault();
           e.stopPropagation();
           setIndex(i);
@@ -186,19 +205,19 @@
    */
   const ALBUM_DESCS = {
     "2015|Singapore":
-      "The Bank's first overseas incentive trip brought officers and employees to the iconic Gardens by the Bay and the thrilling Universal Studios Singapore — an unforgettable milestone that sparked a tradition of rewarding excellence.",
-    "2017|Hong Kong":
-      "A second incentive trip took the team across Victoria Harbour and through Hong Kong's landmark attractions, celebrating another year of outstanding performance and dedication.",
+      "This meaningful initiative began in 2015, when members of the Board of Directors and key officers visited Singapore, one of Asia's most progressive financial centers. The exposure to the country's discipline, innovation, and efficient systems provided valuable insights and inspiration.",
+    "2017|Hong Kong & Macau":
+      "In 2017, the learning journey continued with visits to Hong Kong and Macau, where participants witnessed vibrant economic activity, world-class infrastructure, and a blend of Eastern and Western cultures.",
     "2019|South Korea":
-      "Employees explored traditional Korean villages, colourful cultural sites, and breathtaking landscapes — broadening perspectives and creating lasting memories beyond Philippine shores.",
+      "After a brief pause, the program resumed in 2019 with a trip to South Korea, offering the participants a glimpse of a nation known for its rapid development, technological advancement, and rich cultural heritage.",
     "2023|Japan":
-      "After a pandemic pause, RBT Bank resumed its overseas trips with a milestone journey to Japan. The team experienced the unique blend of tradition and modernity that Japan is renowned for.",
+      "In 2023, the Bank's officers experienced the beauty and efficiency of Japan, where they observed the country's remarkable balance of tradition, discipline, and modern innovation.",
     "2023|Bohol, Philippines":
-      "A local getaway to Bohol gave the team time to recharge among pristine beaches and the famous Chocolate Hills, celebrating the year's milestones together.",
+      "RBT Bank also believes that recognition and appreciation should extend to the hardworking employees who contribute daily to the Bank's success. In line with this, the Microfinance Unit (MFU) Account Officers were given the opportunity to travel to Bohol in 2023.",
     "2024|Da Nang, Vietnam":
-      "The team travelled to Sun World Ba Na Hills in Da Nang — crossing the iconic Golden Bridge and exploring the French Village — as a reward for another year of dedicated service.",
-    "2025|Account Officers' Trip":
-      "The Bank's account officers were recognised with a dedicated trip for their exceptional fieldwork and commitment to serving clients across all areas of operation.",
+      "Most recently, in 2024, the officers traveled to Da Nang, Vietnam, where they explored the country's growing tourism industry and dynamic culture while strengthening camaraderie among the Bank's leadership team.",
+    "2025|Cebu and Dapitan":
+      "RBT Bank also believes that recognition and appreciation should extend to the hardworking employees who contribute daily to the Bank's success. In line with this, the Microfinance Unit (MFU) Account Officers were given the opportunity to travel to Cebu in 2025, and the Bank's staff traveled to Dapitan that same year.",
   };
 
   /* Returns the year as a plain label, e.g. "2015". */
@@ -275,6 +294,7 @@
       const single = photos.length < 2;
       if (prevBtn) prevBtn.hidden = single;
       if (nextBtn) nextBtn.hidden = single;
+      if (dotsWrap) dotsWrap.hidden = single;
 
       updateDots();
     }
@@ -286,19 +306,29 @@
       const place = card.dataset.albumPlace || "";
       const key   = year + "|" + place;
       const source = card.querySelector("[data-album-gallery]");
+      const imageSource = source?.content ?? source;
 
-      photos = source
-        ? Array.from(source.querySelectorAll("img")).map((img) => ({
-            src: img.getAttribute("src"),
-            alt: img.getAttribute("alt") || "",
-          }))
-        : [];
+      show({
+        photos: imageSource
+          ? Array.from(imageSource.querySelectorAll("img")).map((img) => ({
+              src: img.getAttribute("src"),
+              alt: img.getAttribute("alt") || "",
+            }))
+          : [],
+        title: place,
+        subtitle: relativeYear(year),
+        desc: ALBUM_DESCS[key] || "",
+      });
+    }
+
+    function show(post) {
+      photos = post.photos;
       if (!photos.length) return;
 
       // Populate right panel
-      if (titleEl)    titleEl.textContent    = place;
-      if (subtitleEl) subtitleEl.textContent = relativeYear(year);
-      if (descEl)     descEl.textContent     = ALBUM_DESCS[key] || "";
+      if (titleEl)    titleEl.textContent    = post.title;
+      if (subtitleEl) subtitleEl.textContent = post.subtitle;
+      if (descEl)     descEl.textContent     = post.desc;
 
       photoIndex = 0;
       buildDots();

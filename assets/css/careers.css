@@ -8,7 +8,7 @@
 
 .careers-why {
   background:
-    radial-gradient(52rem 26rem at 50% 0%, rgba(0, 180, 216, 0.08) 0%, transparent 70%),
+    radial-gradient(52rem 26rem at 50% 0%, rgba(197, 161, 91, 0.08) 0%, transparent 70%),
     var(--color-white);
 }
 
@@ -20,13 +20,17 @@
 
 .careers-why__item {
   text-align: center;
-  padding: var(--space-6) var(--space-4);
+  padding: var(--space-8) var(--space-5);
+  border: 1px solid transparent;
   border-radius: var(--radius-lg);
-  transition: background-color var(--duration-base) var(--ease-out);
+  transition:
+    background-color var(--duration-base) var(--ease-out),
+    border-color var(--duration-base) var(--ease-out);
 }
 
 .careers-why__item:hover {
   background: var(--color-section-tint);
+  border-color: var(--color-border);
 }
 
 /* The icons were bare 72px navy outlines floating in whitespace, which read
@@ -39,44 +43,40 @@
   width: 92px;
   height: 92px;
   border-radius: var(--radius-lg);
-  background: linear-gradient(135deg, rgba(0, 180, 216, 0.16) 0%, rgba(0, 119, 182, 0.1) 100%);
-  box-shadow: var(--ring), var(--shadow-sm);
+  /* Flat: a border, never a shadow (the user's rule for this page). */
+  border: 1px solid var(--color-border);
+  background: linear-gradient(135deg, rgba(197, 161, 91, 0.16) 0%, rgba(85, 113, 139, 0.1) 100%);
   color: var(--color-blue);
   margin-bottom: var(--space-5);
   transition:
-    transform var(--duration-base) var(--ease-spring),
+    transform var(--duration-base) var(--ease-out),
     background var(--duration-base) var(--ease-out),
-    color var(--duration-base) var(--ease-out),
-    box-shadow var(--duration-base) var(--ease-out);
+    color var(--duration-base) var(--ease-out);
 }
 
 .careers-why__item:hover .careers-why__icon {
   background: linear-gradient(135deg, var(--color-navy) 0%, var(--color-blue) 100%);
   color: var(--color-white);
-  box-shadow: var(--shadow-md);
-  transform: translateY(-6px) rotate(-4deg);
+  transform: translateY(-4px);
 }
 
 .careers-why__icon svg {
   width: 44px;
   height: 44px;
-  transition: transform var(--duration-base) var(--ease-spring);
-}
-
-.careers-why__item:hover .careers-why__icon svg {
-  transform: rotate(4deg) scale(1.08);
 }
 
 .careers-why__item h3 {
-  font-size: var(--font-size-base);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  font-size: var(--font-size-lg);
+  color: var(--color-navy);
   margin-bottom: var(--space-3);
 }
 
 .careers-why__item p {
+  max-width: 16rem;
+  margin-inline: auto;
   color: var(--color-text-muted);
-  font-size: var(--font-size-sm);
+  font-size: var(--font-size-base);
+  line-height: 1.6;
 }
 
 /* ---- Open Positions ---- */
@@ -99,7 +99,10 @@
   text-align: center;
   text-transform: uppercase;
   letter-spacing: 0.01em;
-  flex-shrink: 0;
+  /* Allowed to wrap: kept on one line it overflowed the page between
+     about 900 and 1100px wide. */
+  flex-shrink: 1;
+  min-width: 0;
 }
 
 .careers-jobs__rule {
@@ -118,26 +121,28 @@
 
 .careers-jobs__grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: var(--space-6);
 }
 
+/* The full recruitment poster IS the card — its own text already carries
+   the title, location, and qualifications, so no duplicate copy is set in
+   HTML/CSS here (a text card sitting under an identical image was pure
+   redundancy). The poster is always shown whole and nothing sits on top of
+   it; the two actions live in a slim footer under it. Flat surface — a
+   border, no shadow (both at the user's request, 2026-10-22). */
 .job-card {
   position: relative;
   display: flex;
   flex-direction: column;
-  background: var(--color-white);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
-  /* Extra top padding clears the accent bar below. */
-  padding: var(--space-10) var(--space-6) var(--space-8);
   overflow: hidden;
-  box-shadow: var(--ring), var(--shadow-sm);
-  transition: box-shadow var(--duration-base) var(--ease-out);
+  background: var(--color-white);
+  transition: border-color var(--duration-base) var(--ease-out);
 }
 
-/* Accent bar across the top of each card. Absolutely positioned, NOT a
-   flex item — .job-card is a flex column, so a static pseudo would be laid
-   out as a row at the end of the card instead. ::after because the
+/* Accent bar across the top of each card. ::after because the
    pointer-tracked spotlight in animations.css owns ::before here. */
 .job-card::after {
   content: "";
@@ -145,6 +150,7 @@
   inset-inline: 0;
   top: 0;
   height: 4px;
+  z-index: 2;
   background: linear-gradient(90deg, var(--color-navy) 0%, var(--color-blue) 50%, var(--color-gold) 100%);
   transform: scaleX(0);
   transform-origin: 0 50%;
@@ -155,91 +161,97 @@
   transform: scaleX(1);
 }
 
-/* Shadow deepens alongside the JS-driven lift (data-hover-lift, wired in
-   animations.js) — the transform is handled there, this is just the
-   matching shadow half of the effect. */
-.job-card[data-hover-lift]:hover,
-.job-card:hover {
-  box-shadow: var(--ring), var(--shadow-lg);
+.job-card:hover,
+.job-card:focus-within {
+  border-color: var(--color-blue);
 }
 
-/* The title was shrunk to 15px with white-space:nowrap purely so the
-   longest one ("Business Development Officer") couldn't wrap and throw the
-   card headers out of alignment. That traded the most important text on
-   the card for tidy rows. Restored to a proper heading size and allowed to
-   wrap — a min-height reserves two lines so every header still lines up. */
-.job-card h3 {
-  font-size: var(--font-size-lg);
-  line-height: var(--line-height-tight);
-  min-height: 4.25rem;
-  text-align: center;
-  color: var(--color-navy);
-  text-wrap: balance;
-  margin-bottom: var(--space-5);
-}
-
-/* Nested inside the heading (not a flex-item sibling) — .job-card is a
-   flex column, and a sibling <span> there was being cross-axis-centered
-   as its own flex item instead of sitting on its own line under the
-   heading text. Living inside the h3 avoids that entirely. */
-.job-card h3::after {
-  content: "";
+/* A <button> (not a plain figure) since it's the trigger for the
+   full-size lightbox. The image sets the height at its own proportions,
+   so the whole flyer always shows. */
+.job-card__flyer {
   display: block;
-  width: 40px;
-  height: 3px;
-  margin: var(--space-3) auto 0;
-  background: linear-gradient(90deg, var(--color-blue) 0%, var(--color-gold) 100%);
-  border-radius: var(--radius-full);
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: var(--color-section-tint);
+  cursor: zoom-in;
 }
 
-/* "Qualifications:" set as a tracked eyebrow rather than bold body text,
-   so it reads as a section label instead of the first line of the list. */
-.job-card__label {
-  padding-block: var(--space-2);
+.job-card__flyer img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.job-card__flyer:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: -2px;
+}
+
+.job-card__actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+  margin-top: auto;
+  padding: var(--space-4) var(--space-5);
+  border-top: 1px solid var(--color-border);
+}
+
+.job-card__view {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-blue);
+  font-family: var(--font-heading);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.job-card__view:hover,
+.job-card__view:focus-visible {
+  color: var(--color-navy);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.job-card__apply-cta {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: var(--space-2) var(--space-6);
+  border-radius: var(--radius-full);
+  background: var(--color-navy);
+  color: var(--color-white);
   font-family: var(--font-heading);
   font-weight: 700;
-  font-size: var(--font-size-2xs);
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  color: var(--color-gold-600);
-  margin-bottom: var(--space-3);
-}
-
-.job-card__list {
-  list-style: none;
-  margin: 0 0 var(--space-6);
-  padding: 0;
-  flex: 1;
-}
-
-.job-card__list li {
-  position: relative;
-  padding-left: var(--space-6);
-  margin-bottom: var(--space-3);
-  color: var(--color-text-muted);
   font-size: var(--font-size-sm);
-  line-height: 1.5;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
 }
 
-/* Ticks rather than dots: on a job ad each line is something you either
-   meet or you don't, and a checklist reads that way at a glance.
-   Drawn as a CSS mark so no markup changes are needed. */
-.job-card__list li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0.45em;
-  width: 6px;
-  height: 10px;
-  border: solid var(--color-blue);
-  border-width: 0 2px 2px 0;
-  transform: rotate(45deg);
-  border-radius: 1px;
+.job-card__apply-cta:hover,
+.job-card__apply-cta:focus-visible {
+  background: var(--color-blue);
 }
 
-.job-card__cta {
-  align-self: stretch;
-  margin-top: auto;
+.job-card__apply-cta:active {
+  transform: translateY(1px);
 }
 
 /* ---- How to Apply ---- */
@@ -249,19 +261,19 @@
 }
 
 /* Was centred text floating on white — the final step of the funnel with
-   no more presence than a caption. Boxed as a panel so it reads as the
-   instruction it is. */
+   no more presence than a caption. Boxed as a navy panel so it reads as
+   the instruction it is: the requirements as a checklist, then where to
+   send them. Flat — no drop shadow. */
 .careers-apply__body {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  max-width: 48rem;
+  max-width: 56rem;
   margin-inline: auto;
-  padding: var(--space-10) var(--space-12);
+  padding: var(--space-12);
   border-radius: var(--radius-lg);
-  background: linear-gradient(135deg, var(--color-navy) 0%, #023e6b 100%);
-  box-shadow: var(--shadow-lg);
-  text-align: center;
+  background: linear-gradient(135deg, var(--color-navy) 0%, #13355a 100%);
+  color: var(--color-text-inverse);
 }
 
 .careers-apply__body::before {
@@ -271,32 +283,476 @@
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(26rem 18rem at 15% 12%, rgba(0, 180, 216, 0.26) 0%, transparent 65%),
-    radial-gradient(24rem 16rem at 85% 88%, rgba(0, 119, 182, 0.3) 0%, transparent 65%);
+    radial-gradient(26rem 18rem at 15% 12%, rgba(197, 161, 91, 0.26) 0%, transparent 65%),
+    radial-gradient(24rem 16rem at 85% 88%, rgba(85, 113, 139, 0.3) 0%, transparent 65%);
 }
 
-.careers-apply__body p {
-  color: var(--color-text-inverse-muted);
-  margin-bottom: var(--space-4);
+.careers-apply__lead {
+  color: var(--color-text-inverse);
+  font-size: var(--font-size-lg);
+  line-height: 1.5;
+}
+
+.careers-apply__checklist,
+.careers-apply__contacts {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.careers-apply__checklist {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+}
+
+/* Each requirement centred in its box, so the two-line resume item and
+   the one-line items beside it line up. */
+.careers-apply__checklist li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--color-text-inverse);
+  font-size: var(--font-size-base);
+  line-height: 1.45;
+}
+
+.careers-apply__checklist svg {
+  flex-shrink: 0;
+  color: var(--color-tint-light);
 }
 
 .careers-apply__org {
-  display: inline-block;
+  margin-top: var(--space-10);
+  padding-top: var(--space-8);
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
   font-family: var(--font-heading);
   font-weight: 700;
   color: var(--color-text-inverse);
-  font-size: var(--font-size-lg);
+  font-size: var(--font-size-xl);
+}
+
+.careers-apply__contacts {
+  display: grid;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+
+.careers-apply__contacts li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  min-height: 44px;
+  color: var(--color-text-inverse-muted);
+  font-size: var(--font-size-base);
+}
+
+.careers-apply__contact-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: var(--radius-full);
+  color: var(--color-tint-light);
 }
 
 /* tint-light, not the cyan accent: cyan only manages ~3.3:1 against the
    lighter end of this gradient, below AA. */
 .careers-apply__body a {
+  display: inline-block;
+  padding-block: var(--space-2);
   font-weight: 700;
   color: var(--color-tint-light);
+  overflow-wrap: anywhere;
   transition: color var(--duration-fast) var(--ease-out);
 }
 
-.careers-apply__body a:hover {
+.careers-apply__body a:hover,
+.careers-apply__body a:focus-visible {
   color: var(--color-white);
   text-decoration: underline;
+}
+
+.careers-apply__note {
+  margin-top: var(--space-6);
+  padding-top: var(--space-5);
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: var(--font-size-sm);
+  font-style: italic;
+  color: var(--color-text-inverse-muted);
+}
+
+/* ---- Recruitment Flyer Modal ----
+   Same shape as .map-modal (contact.css/properties.css) — this page keeps
+   its own copy rather than cross-loading another page's stylesheet, same
+   pattern those two follow. Panel is sized for a portrait poster instead
+   of a wide map iframe. */
+
+.flyer-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-6);
+}
+
+.flyer-modal[hidden] {
+  display: none;
+}
+
+.flyer-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(16, 44, 75, 0.7);
+  backdrop-filter: blur(2px);
+}
+
+.flyer-modal__panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 26rem;
+  max-height: 90vh;
+  background: var(--color-white);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.flyer-modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-4) var(--space-6);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.flyer-modal__title {
+  font-size: var(--font-size-lg);
+  color: var(--color-navy);
+}
+
+.flyer-modal__close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--color-navy);
+  transition: background-color var(--duration-fast) var(--ease-out);
+}
+
+.flyer-modal__close:hover {
+  background: var(--color-section-tint);
+}
+
+.flyer-modal__body {
+  flex: 1;
+  overflow-y: auto;
+  background: var(--color-section-tint);
+}
+
+.flyer-modal__body img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ==========================================================================
+   Careers in the About / Products look (2026-12-09, user request: "do the
+   careers page the same style"). Section headings in the deep gold
+   gradient; the four "Why Join" benefits become Deep Navy cards in a
+   gold-gradient border with gold-coin icons, gold names and white text; the
+   job cards are navy-framed in gold (flyers still shown whole, nothing on
+   top of them); the How to Apply panel gets a gold border, gold ticks,
+   gold "Human Resources Department", gold contact icons and links. This
+   page stays flat: no drop shadows (its own rule).
+   ========================================================================== */
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  body.site-chrome .careers-why .section-heading h2,
+  body.site-chrome .careers-jobs__heading h2,
+  body.site-chrome .careers-apply .section-heading h2 {
+    background: var(--gold-grad-deep);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+body.site-chrome .careers-why .section-heading h2,
+body.site-chrome .careers-apply .section-heading h2 {
+  width: fit-content;
+  margin-inline: auto;
+}
+
+body.site-chrome .careers-jobs__rule {
+  background: linear-gradient(90deg, rgba(197, 161, 91, 0), rgba(197, 161, 91, 0.7));
+}
+
+body.site-chrome .careers-jobs__rule:last-child {
+  background: linear-gradient(90deg, rgba(197, 161, 91, 0.7), rgba(197, 161, 91, 0));
+}
+
+/* ---- Why Join: navy cards ---- */
+body.site-chrome .careers-why__item,
+body.site-chrome .careers-why__item:hover {
+  border: 2px solid transparent;
+  background:
+    radial-gradient(80% 70% at 100% 0%, rgba(232, 178, 92, 0.12) 0%, rgba(232, 178, 92, 0) 60%) padding-box,
+    linear-gradient(135deg, #12304f 0%, #102c4b 55%, #0d2541 100%) padding-box,
+    var(--gold-grad) border-box;
+}
+
+body.site-chrome .careers-why__icon,
+body.site-chrome .careers-why__item:hover .careers-why__icon {
+  border: 0;
+  border-radius: 50%;
+  color: var(--color-navy);
+  background:
+    radial-gradient(70% 60% at 35% 25%, rgba(255, 255, 255, 0.6) 0%, rgba(255, 255, 255, 0) 60%),
+    linear-gradient(135deg, #c8923c 0%, #efc771 35%, #ffe5a2 50%, #f0c46a 70%, #b8843a 100%);
+}
+
+body.site-chrome .careers-why__item h3 {
+  width: fit-content;
+  margin-inline: auto;
+  color: var(--color-gold);
+}
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  body.site-chrome .careers-why__item h3 {
+    background: var(--gold-grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+body.site-chrome .careers-why__item p {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+/* ---- Open positions: job cards framed in gold, navy footer ---- */
+body.site-chrome .job-card,
+body.site-chrome .job-card:hover,
+body.site-chrome .job-card:focus-within {
+  border: 2px solid transparent;
+  background:
+    linear-gradient(135deg, #12304f 0%, #102c4b 55%, #0d2541 100%) padding-box,
+    var(--gold-grad) border-box;
+}
+
+body.site-chrome .job-card::after {
+  display: none;
+}
+
+body.site-chrome .job-card__actions {
+  border-top-color: rgba(197, 161, 91, 0.35);
+}
+
+body.site-chrome .job-card__view {
+  color: var(--color-gold);
+}
+
+body.site-chrome .job-card__view:hover,
+body.site-chrome .job-card__view:focus-visible {
+  color: #ffe5a2;
+}
+
+/* ---- How to Apply panel ---- */
+body.site-chrome .careers-apply__body {
+  border: 2px solid transparent;
+  background:
+    linear-gradient(135deg, #12304f 0%, #102c4b 55%, #0d2541 100%) padding-box,
+    var(--gold-grad) border-box;
+}
+
+body.site-chrome .careers-apply__checklist li {
+  border-color: rgba(197, 161, 91, 0.35);
+}
+
+body.site-chrome .careers-apply__checklist svg,
+body.site-chrome .careers-apply__contact-icon {
+  color: var(--color-gold);
+}
+
+body.site-chrome .careers-apply__contact-icon {
+  border-color: rgba(197, 161, 91, 0.5);
+}
+
+body.site-chrome .careers-apply__org {
+  width: fit-content;
+  color: var(--color-gold);
+  border-top-color: rgba(197, 161, 91, 0.3);
+}
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  body.site-chrome .careers-apply__org {
+    background: var(--gold-grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+body.site-chrome .careers-apply__body a {
+  color: var(--color-gold);
+}
+
+body.site-chrome .careers-apply__body a:hover,
+body.site-chrome .careers-apply__body a:focus-visible {
+  color: #ffe5a2;
+}
+
+body.site-chrome .careers-apply__note {
+  border-top-color: rgba(197, 161, 91, 0.3);
+}
+
+/* phones: the benefit cards are left-aligned rows, so the gold name sits
+   at the left like the text under it */
+@media (max-width: 600px) {
+  body.site-chrome .careers-why__item h3 {
+    margin-inline: 0;
+  }
+}
+
+/* ==========================================================================
+   Flat backgrounds (2026-12-10, user request: "do the same" as Properties).
+   Every background on the page is one flat brand colour; gold gradients stay
+   only on borders, headings and the gold-coin icons (brand rule).
+   - Why Join: flat Warm Ivory band (its soft gold glow removed; it must
+     match the hero ribbon's ivory), flat Deep Navy cards.
+   - Open positions: flat Steel Blue band (already), flat navy job cards.
+   - Make a Difference: flat pale Champagne band, flat Deep Navy panel
+     (its corner glows removed).
+   ========================================================================== */
+body.site-chrome .careers-why {
+  background: var(--color-light-gray);
+}
+
+body.site-chrome .careers-why__item,
+body.site-chrome .careers-why__item:hover,
+body.site-chrome .job-card,
+body.site-chrome .job-card:hover,
+body.site-chrome .job-card:focus-within,
+body.site-chrome .careers-apply__body {
+  background:
+    linear-gradient(var(--color-navy), var(--color-navy)) padding-box,
+    var(--gold-grad) border-box;
+}
+
+body.site-chrome .careers-jobs {
+  background: #e7ecf0;
+}
+
+body.site-chrome .careers-apply {
+  background: #f6ecd6;
+}
+
+body.site-chrome .careers-apply__body::before {
+  content: none;
+}
+
+/* ==========================================================================
+   Careers hero: team photo with live text (2026-12-23, user request), laid out
+   like the bank's mockup (assets/images/careers/careers.png). The photo is untouched
+   and whole at every width, with the usual page ribbon over its foot. The
+   caption is scaled in vw so phones keep the desktop design, as on About and Products.
+   ========================================================================== */
+body.site-chrome .careers-hero {
+  position: relative;
+  padding: 0;
+  overflow: hidden;
+  background: var(--color-navy);
+}
+
+.careers-hero__photo {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.careers-hero__content {
+  position: absolute;
+  z-index: 1;
+  top: 7.85vw;
+  left: 6.84vw;
+  width: 36vw;
+  color: var(--color-white);
+}
+
+body.site-chrome .careers-hero__title {
+  margin: 0 0 0 -0.45vw;
+  color: var(--color-white);
+  font-family: "Alike", Georgia, serif;
+  font-size: 5.55vw;
+  font-style: italic; /* Alike has no italic: the slant is the browser's, as in the mockup */
+  font-weight: 400;
+  letter-spacing: normal;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.careers-hero__title-gold {
+  margin-left: 0.4vw;
+  color: #f0c465;
+}
+
+.careers-hero__rule {
+  display: block;
+  width: 6.7vw;
+  height: max(1px, 0.28vw);
+  margin-block: 1.65vw 3.35vw;
+  background: #f0c465;
+}
+
+.careers-hero__body {
+  margin: 0;
+  font-family: "DM Sans", var(--font-body);
+  font-size: 1.08vw;
+  line-height: 1.27;
+}
+
+/* tablets: a little larger so the paragraph stays readable */
+@media (max-width: 1180px) {
+  .careers-hero__body {
+    font-size: 1.5vw;
+  }
+}
+
+/* phones: same design, lettering as large as the photo allows */
+@media (max-width: 767px) {
+  .careers-hero__content {
+    top: 5.4vw;
+    left: 4vw;
+    width: 47vw;
+  }
+
+  body.site-chrome .careers-hero__title {
+    font-size: 6.4vw;
+  }
+
+  .careers-hero__rule {
+    margin-block: 1.2vw 2vw;
+  }
+
+  .careers-hero__body {
+    font-size: 2.15vw;
+    line-height: 1.36;
+  }
 }
